@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FlowLab — Web Pembelajaran Interaktif Flowchart (Kasir Kantin Sekolah)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/flowchart-svg.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="32" height="32">
+            <rect x="2" y="2" width="32" height="32" rx="9" fill="#0F172A"/>
+            <rect x="9" y="7" width="18" height="6" rx="3" fill="#FFF1F2" stroke="#F43F5E" stroke-width="1.5"/>
+            <polygon points="18,16 27,21 18,26 9,21" fill="#FEFCE8" stroke="#EAB308" stroke-width="1.5"/>
+            <rect x="10" y="28" width="16" height="4" rx="1.5" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.3"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">FlowLab: Flowchart Interaktif</h1>
+          <p class="brand-subtitle">Studi Kasus Kasir Kantin &amp; Koperasi Sekolah</p>
+        </div>
+      </div>
+
+      <div class="topbar-progress">
+        <div class="progress-meta">
+          <span id="progress-label" class="progress-text">0/7 Modul Selesai</span>
+          <span id="progress-pct" class="progress-badge">0%</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-track">
+          <div class="progress-fill" id="progress-fill" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <button type="button" id="btn-reset-all" class="btn btn-ghost btn-sm" title="Hapus seluruh progres belajar">
+        Reset Progres
+      </button>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Navigasi Modul">
+      <div class="sidebar-card">
+        <div class="sidebar-heading">Peta Belajar (7 Modul)</div>
+        <nav id="module-nav" class="module-nav"></nav>
+      </div>
+
+      <div class="sidebar-card legend-card">
+        <div class="sidebar-heading">Legenda Warna UI</div>
+        <ul class="legend-list">
+          <li><span class="swatch swatch-terminator"></span> Terminator (Oval)</li>
+          <li><span class="swatch swatch-io"></span> Input/Output (Jajar Genjang)</li>
+          <li><span class="swatch swatch-process"></span> Process (Persegi Panjang)</li>
+          <li><span class="swatch swatch-decision"></span> Decision (Belah Ketupat)</li>
+          <li><span class="swatch swatch-flowline"></span> Flowline (Garis Panah)</li>
+        </ul>
+      </div>
+    </aside>
+
+    <main id="module-stage" class="module-stage">
+      <!-- MODUL 1: KONSEP IPO -->
+      <section class="module-panel active" data-module="1" id="module-1">
+        <div class="module-header">
+          <div class="module-kicker">Modul 1 • Fondasi Algoritma</div>
+          <h2>Konsep Dasar: Input–Process–Output (IPO)</h2>
+          <p class="module-lead">Sebelum menggambar flowchart, masalah nyata di kasir kantin harus dipetakan terlebih dahulu ke dalam tiga komponen utama: <strong>Input</strong>, <strong>Process</strong>, dan <strong>Output</strong>.</p>
+        </div>
+
+        <div class="ipo-overview-grid">
+          <article class="info-card info-io">
+            <div class="info-badge">1. INPUT (Masukan)</div>
+            <h3>Data Mentah</h3>
+            <p>Data yang diterima sistem dari pengguna/kasir sebelum diolah.</p>
+            <div class="code-chips">
+              <code>harga</code><code>jumlah</code><code>subtotal</code><code>uangBayar</code>
+            </div>
+          </article>
+          <article class="info-card info-process">
+            <div class="info-badge">2. PROCESS (Pengolahan)</div>
+            <h3>Perhitungan &amp; Logika</h3>
+            <p>Langkah menghitung rumus, menetapkan nilai, atau menguji syarat kondisi.</p>
+            <div class="code-chips">
+              <code>hitung diskon</code><code>cek syarat promo</code><code>hitung totalBayar</code>
+            </div>
+          </article>
+          <article class="info-card info-output">
+            <div class="info-badge">3. OUTPUT (Keluaran)</div>
+            <h3>Informasi Hasil Akhir</h3>
+            <p>Hasil pengolahan yang ditampilkan kepada pengguna, seperti struk transaksi.</p>
+            <div class="code-chips">
+              <code>subtotal</code><code>diskon</code><code>totalBayar</code><code>kembalian</code>
+            </div>
+          </article>
+        </div>
+
+        <div class="card interactive-card">
+          <div class="card-header-row">
+            <div>
+              <h3>Aktivitas 1: Klasifikasikan Komponen Kasir Kantin</h3>
+              <p class="muted">Pilih kartu di bank soal lalu klik kategori tujuan, atau seret (drag &amp; drop) kartu ke dalam kotak <strong>Input</strong>, <strong>Process</strong>, atau <strong>Output</strong>.</p>
+            </div>
+            <div class="action-group">
+              <button type="button" class="btn btn-secondary btn-sm" id="ipo-reset-btn">Acak Ulang</button>
+              <button type="button" class="btn btn-primary btn-sm" id="ipo-check-btn">Periksa Jawaban</button>
+            </div>
+          </div>
+
+          <div class="ipo-bank-wrap">
+            <div class="ipo-bank-label">Bank Kartu Komponen (8 Item):</div>
+            <div id="ipo-bank" class="ipo-bank" data-bucket="bank"></div>
+          </div>
+
+          <div class="ipo-buckets-grid">
+            <div class="ipo-bucket bucket-input" data-bucket="input">
+              <div class="bucket-title">INPUT (Masukan)</div>
+              <div class="bucket-hint">Data mentah dari pengguna</div>
+              <div class="bucket-items" id="ipo-bucket-input"></div>
+            </div>
+            <div class="ipo-bucket bucket-process" data-bucket="process">
+              <div class="bucket-title">PROCESS (Pengolahan)</div>
+              <div class="bucket-hint">Rumus &amp; pengujian logika</div>
+              <div class="bucket-items" id="ipo-bucket-process"></div>
+            </div>
+            <div class="ipo-bucket bucket-output" data-bucket="output">
+              <div class="bucket-title">OUTPUT (Keluaran)</div>
+              <div class="bucket-hint">Hasil akhir untuk pengguna</div>
+              <div class="bucket-items" id="ipo-bucket-output"></div>
+            </div>
+          </div>
+
+          <div id="ipo-feedback" class="feedback-box hidden" aria-live="polite"></div>
+        </div>
+
+        <div class="module-footer">
+          <span class="footer-note">Selesaikan 8/8 klasifikasi dengan benar untuk menandai Modul 1 selesai.</span>
+          <button type="button" class="btn btn-primary" data-goto="2">Lanjut ke Modul 2 →</button>
+        </div>
+      </section>
+
+      <!-- MODUL 2: 5 SIMBOL STANDAR -->
+      <section class="module-panel" data-module="2" id="module-2">
+        <div class="module-header">
+          <div class="module-kicker">Modul 2 • Bahasa Visual Standar</div>
+          <h2>Lima Simbol Standar Flowchart</h2>
+          <p class="module-lead">Setiap aktivitas dalam algoritma wajib menggunakan simbol baku agar alurnya mudah dibaca secara universal.</p>
+        </div>
+
+        <div class="symbol-gallery-layout">
+          <div id="symbol-cards" class="symbol-cards-grid"></div>
+          <div class="card symbol-detail-card" id="symbol-detail-panel">
+            <!-- Diisi dinamis oleh app.js -->
+          </div>
+        </div>
+
+        <div class="card interactive-card">
+          <div class="card-header-row">
+            <div>
+              <h3>Aktivitas 2: Tantangan Tebak Simbol Cepat</h3>
+              <p class="muted">Pilih simbol standar yang paling tepat untuk setiap instruksi algoritma Kasir Kantin berikut.</p>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="symbol-quiz-reset">Ulangi Kuis Simbol</button>
+          </div>
+
+          <div id="symbol-quiz-list" class="symbol-quiz-list"></div>
+          <div id="symbol-quiz-feedback" class="feedback-box hidden" aria-live="polite"></div>
+        </div>
+
+        <div class="module-footer">
+          <button type="button" class="btn btn-secondary" data-goto="1">← Modul 1</button>
+          <button type="button" class="btn btn-primary" data-goto="3">Lanjut ke Modul 3 →</button>
+        </div>
+      </section>
+
+      <!-- MODUL 3: ALUR SEKUENSIAL -->
+      <section class="module-panel" data-module="3" id="module-3">
+        <div class="module-header">
+          <div class="module-kicker">Modul 3 • Eksekusi Berurutan</div>
+          <h2>Alur Sekuensial (Kasir Reguler Tanpa Diskon)</h2>
+          <p class="module-lead">Alur sekuensial mengeksekusi perintah satu per satu dari atas ke bawah tanpa percabangan. Variabel wajib memiliki nilai sebelum dipakai pada perhitungan berikutnya.</p>
+        </div>
+
+        <div class="callout callout-info">
+          <strong>Aturan Utama:</strong> Proses yang saling bergantung tidak boleh tertukar. Misalnya, <code>totalBayar</code> harus dihitung sebelum <code>kembalian = uangBayar - totalBayar</code>, dan semua input harus dibaca terlebih dahulu.
+        </div>
+
+        <div class="two-col-lab">
+          <div class="card">
+            <div class="card-header-row">
+              <div>
+                <h3>Aktivitas 3A: Susun 6 Langkah Flowchart</h3>
+                <p class="muted">Urutkan kartu dari langkah 1 (atas) hingga langkah 6 (bawah) menggunakan tombol ↑ ↓ atau drag &amp; drop.</p>
+              </div>
+              <div class="action-group">
+                <button type="button" class="btn btn-secondary btn-sm" id="seq-shuffle-btn">Acak Lagi</button>
+                <button type="button" class="btn btn-primary btn-sm" id="seq-check-btn">Periksa Urutan</button>
+              </div>
+            </div>
+            <ol id="seq-sortable-list" class="seq-sortable-list"></ol>
+            <div id="seq-feedback" class="feedback-box hidden" aria-live="polite"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header-row">
+              <div>
+                <h3>Aktivitas 3B: Simulasi Eksekusi Sekuensial</h3>
+                <p class="muted">Uji jalannya aliran data langkah demi langkah pada diagram baku.</p>
+              </div>
+            </div>
+
+            <div class="sim-inputs-row">
+              <label class="field">
+                <span>harga (Rp)</span>
+                <input type="number" id="seq-input-harga" value="12000" min="500" step="500">
+              </label>
+              <label class="field">
+                <span>jumlah</span>
+                <input type="number" id="seq-input-jumlah" value="2" min="1" step="1">
+              </label>
+              <label class="field">
+                <span>uangBayar (Rp)</span>
+                <input type="number" id="seq-input-uang" value="30000" min="0" step="500">
+              </label>
+            </div>
+
+            <div class="sim-controls">
+              <button type="button" class="btn btn-primary btn-sm" id="seq-step-btn">Langkah Berikutnya</button>
+              <button type="button" class="btn btn-success btn-sm" id="seq-play-btn">Jalankan Otomatis</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="seq-sim-reset-btn">Reset Simulasi</button>
+            </div>
+
+            <div class="sim-stage-split">
+              <div id="seq-svg-wrap" class="svg-canvas-wrap"></div>
+              <div class="sim-inspector">
+                <div class="inspector-box">
+                  <div class="inspector-title">Narasi Langkah Aktif</div>
+                  <p id="seq-step-narration" class="narration-text">Tekan "Langkah Berikutnya" atau "Jalankan Otomatis" untuk memulai eksekusi dari MULAI.</p>
+                </div>
+                <div class="inspector-box">
+                  <div class="inspector-title">Memori Variabel</div>
+                  <div id="seq-vars" class="vars-grid"></div>
+                </div>
+                <div class="receipt-card" id="seq-receipt">
+                  <div class="receipt-head">STRUK KASIR KANTIN</div>
+                  <div class="receipt-body muted">Menunggu langkah TAMPILKAN...</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="module-footer">
+          <button type="button" class="btn btn-secondary" data-goto="2">← Modul 2</button>
+          <button type="button" class="btn btn-primary" data-goto="4">Lanjut ke Modul 4 →</button>
+        </div>
+      </section>
+
+      <!-- MODUL 4: PERCABANGAN DECISION -->
+      <section class="module-panel" data-module="4" id="module-4">
+        <div class="module-header">
+          <div class="module-kicker">Modul 4 • Logika IF – ELSE IF – ELSE</div>
+          <h2>Percabangan Logika Bertingkat (Promo Diskon Kantin)</h2>
+          <p class="module-lead">Syarat percabangan harus diurutkan dari <strong>batas tertinggi</strong> (≥ Rp50.000 lebih dulu daripada ≥ Rp25.000) dan jalur cabang harus <strong>saling meniadakan</strong> agar satu transaksi hanya mendapat satu jenis diskon.</p>
+        </div>
+
+        <div class="rules-banner">
+          <div class="rule-pill rule-gold">subtotal ≥ Rp50.000 → Diskon 20%</div>
+          <div class="rule-pill rule-blue">subtotal ≥ Rp25.000 → Diskon 10%</div>
+          <div class="rule-pill rule-slate">subtotal &lt; Rp25.000 → Diskon 0%</div>
+        </div>
+
+        <div class="card">
+          <div class="mode-switch-bar">
+            <div class="segmented" role="tablist" aria-label="Mode Flowchart Percabangan">
+              <button type="button" class="seg-btn active" data-branch-mode="promo">Studi Kasus Utama: Promo Diskon</button>
+              <button type="button" class="seg-btn" data-branch-mode="lanjutan">Tantangan Lanjutan: + Kecukupan Uang Bayar</button>
+            </div>
+          </div>
+
+          <div class="branch-controls-panel">
+            <div class="preset-row">
+              <span class="preset-label">Uji Cepat Nilai:</span>
+              <button type="button" class="btn btn-chip" data-preset-sub="20000" data-preset-uang="25000">Rp20.000 (0%)</button>
+              <button type="button" class="btn btn-chip" data-preset-sub="25000" data-preset-uang="25000">Rp25.000 (10%)</button>
+              <button type="button" class="btn btn-chip" data-preset-sub="49500" data-preset-uang="50000">Rp49.500 (10%)</button>
+              <button type="button" class="btn btn-chip" data-preset-sub="50000" data-preset-uang="40000">Rp50.000 (20%)</button>
+              <button type="button" class="btn btn-chip" data-preset-sub="60000" data-preset-uang="35000">Rp60.000 (20%)</button>
+            </div>
+
+            <div class="sim-inputs-row">
+              <label class="field">
+                <span>Input subtotal (Rp)</span>
+                <input type="number" id="branch-input-subtotal" value="50000" min="0" step="500">
+              </label>
+              <label class="field hidden" id="branch-uang-field">
+                <span>Input uangBayar (Rp)</span>
+                <input type="number" id="branch-input-uang" value="50000" min="0" step="500">
+              </label>
+              <div class="sim-controls align-end">
+                <button type="button" class="btn btn-primary btn-sm" id="branch-step-btn">Langkah Berikutnya</button>
+                <button type="button" class="btn btn-success btn-sm" id="branch-play-btn">Jalankan Otomatis</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="branch-reset-btn">Reset</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="branch-lab-grid">
+            <div id="branch-svg-wrap" class="svg-canvas-wrap svg-tall"></div>
+            <div class="sim-inspector">
+              <div class="inspector-box">
+                <div class="inspector-title">Penelusuran Keputusan (Decision Trace)</div>
+                <p id="branch-narration" class="narration-text">Pilih nilai uji atau masukkan nominal <code>subtotal</code>, lalu tekan <strong>Langkah Berikutnya</strong> atau <strong>Jalankan Otomatis</strong>.</p>
+              </div>
+              <div class="inspector-box">
+                <div class="inspector-title">Memori Variabel Saat Ini</div>
+                <div id="branch-vars" class="vars-grid"></div>
+              </div>
+              <div class="receipt-card" id="branch-receipt">
+                <div class="receipt-head">STRUK KANTIN SEKOLAH</div>
+                <div class="receipt-body muted">Struk akan tampil saat mencapai blok TAMPILKAN.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="module-footer">
+          <button type="button" class="btn btn-secondary" data-goto="3">← Modul 3</button>
+          <button type="button" class="btn btn-primary" data-goto="5">Lanjut ke Modul 5 →</button>
+        </div>
+      </section>
+
+      <!-- MODUL 5: TRACE TABLE -->
+      <section class="module-panel" data-module="5" id="module-5">
+        <div class="module-header">
+          <div class="module-kicker">Modul 5 • Boundary Value Testing</div>
+          <h2>Pengujian Logika dengan Trace Table</h2>
+          <p class="module-lead"><em>Trace Table</em> adalah penelusuran manual (<em>dry-run</em>) untuk memverifikasi keakuratan flowchart, terutama pada titik-titik nilai batas promo (Rp24.500 vs Rp25.000 dan Rp49.500 vs Rp50.000).</p>
+        </div>
+
+        <div class="card interactive-card">
+          <div class="card-header-row">
+            <div>
+              <h3>Tabel Uji 1: 6 Nilai Batas Kasus Promo Diskon</h3>
+              <p class="muted">Hitung nilai <code>diskon</code> dan <code>totalBayar</code> secara manual (ketik angka seperti <code>2500</code> atau <code>2.500</code>).</p>
+            </div>
+            <div class="action-group">
+              <button type="button" class="btn btn-secondary btn-sm" id="trace1-reset-btn">Kosongkan</button>
+              <button type="button" class="btn btn-primary btn-sm" id="trace1-check-btn">Periksa Tabel 1</button>
+            </div>
+          </div>
+
+          <div class="table-scroll">
+            <table class="trace-table" id="trace-table-1">
+              <thead>
+                <tr>
+                  <th>No</th>
+                  <th>Input <code>subtotal</code></th>
+                  <th>Alasan Pengujian</th>
+                  <th><code>diskon</code> (Rp)</th>
+                  <th><code>totalBayar</code> (Rp)</th>
+                  <th>Jalur</th>
+                </tr>
+              </thead>
+              <tbody id="trace1-tbody"></tbody>
+            </table>
+          </div>
+          <div id="trace1-path-preview" class="path-preview hidden"></div>
+          <div id="trace1-feedback" class="feedback-box hidden" aria-live="polite"></div>
+        </div>
+
+        <div class="card interactive-card">
+          <div class="card-header-row">
+            <div>
+              <h3>Tabel Uji 2: Pengujian Kecukupan Uang Bayar</h3>
+              <p class="muted">Asumsi hasil transaksi sebelumnya menghasilkan <code>totalBayar = Rp40.000</code>. Lengkapi hasil keputusan <code>uangBayar &gt;= totalBayar?</code> dan nominal outputnya.</p>
+            </div>
+            <div class="action-group">
+              <button type="button" class="btn btn-secondary btn-sm" id="trace2-reset-btn">Kosongkan</button>
+              <button type="button" class="btn btn-primary btn-sm" id="trace2-check-btn">Periksa Tabel 2</button>
+            </div>
+          </div>
+
+          <div class="table-scroll">
+            <table class="trace-table" id="trace-table-2">
+              <thead>
+                <tr>
+                  <th><code>totalBayar</code></th>
+                  <th>Input <code>uangBayar</code></th>
+                  <th>Hasil Kondisi</th>
+                  <th>Status Output</th>
+                  <th>Nominal Selisih (Rp)</th>
+                </tr>
+              </thead>
+              <tbody id="trace2-tbody"></tbody>
+            </table>
+          </div>
+          <div id="trace2-feedback" class="feedback-box hidden" aria-live="polite"></div>
+        </div>
+
+        <div class="module-footer">
+          <button type="button" class="btn btn-secondary" data-goto="4">← Modul 4</button>
+          <button type="button" class="btn btn-primary" data-goto="6">Lanjut ke Modul 6 →</button>
+        </div>
+      </section>
+
+      <!-- MODUL 6: DEBUGGING 5 BUG -->
+      <section class="module-panel" data-module="6" id="module-6">
+        <div class="module-header">
+          <div class="module-kicker">Modul 6 • Lab Analisis Kesalahan</div>
+          <h2>Lima Kesalahan Umum (Bug) pada Flowchart</h2>
+          <p class="module-lead">Uji diagram alir yang bermasalah menggunakan data uji pembanding, amati dampak kesalahannya pada struk transaksi, lalu pilih perbaikan yang tepat.</p>
+        </div>
+
+        <div id="bug-tabs" class="bug-tabs" role="tablist"></div>
+
+        <div class="card bug-lab-card">
+          <div class="bug-lab-grid">
+            <div class="bug-diagram-col">
+              <div class="bug-diagram-header">
+                <span id="bug-diagram-badge" class="badge badge-danger">Diagram Mengandung Bug</span>
+                <span id="bug-title-label" class="bug-title-text"></span>
+              </div>
+              <div id="bug-svg-wrap" class="svg-canvas-wrap"></div>
+            </div>
+
+            <div class="bug-control-col">
+              <div class="inspector-box">
+                <div class="inspector-title">1. Jalankan Kasus Uji Pembanding</div>
+                <p id="bug-case-desc" class="muted"></p>
+                <button type="button" class="btn btn-primary btn-sm" id="bug-run-test-btn">Uji Bug dengan Data Ini</button>
+
+                <div id="bug-comparison-box" class="bug-compare hidden">
+                  <div class="compare-card compare-bad">
+                    <div class="compare-label">Output Diagram Buggy</div>
+                    <div id="bug-output-bad" class="compare-val"></div>
+                  </div>
+                  <div class="compare-card compare-good">
+                    <div class="compare-label">Output Seharusnya</div>
+                    <div id="bug-output-good" class="compare-val"></div>
+                  </div>
+                </div>
+                <p id="bug-impact-note" class="impact-note hidden"></p>
+              </div>
+
+              <div class="inspector-box">
+                <div class="inspector-title">2. Diagnosis &amp; Pilih Perbaikan yang Tepat</div>
+                <div id="bug-options-list" class="bug-options-list"></div>
+                <div id="bug-fix-feedback" class="feedback-box hidden" aria-live="polite"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="module-footer">
+          <button type="button" class="btn btn-secondary" data-goto="5">← Modul 5</button>
+          <button type="button" class="btn btn-primary" data-goto="7">Lanjut ke Modul 7 →</button>
+        </div>
+      </section>
+
+      <!-- MODUL 7: KOPERASI SEKOLAH & EVALUASI -->
+      <section class="module-panel" data-module="7" id="module-7">
+        <div class="module-header">
+          <div class="module-kicker">Modul 7 • Tantangan Mandiri &amp; Evaluasi</div>
+          <h2>Studi Kasus Koperasi Sekolah &amp; Kuis Akhir</h2>
+          <p class="module-lead">Terapkan seluruh konsep IPO, simbol baku, percabangan bertingkat, dan validasi pembayaran pada kasus baru: <strong>Koperasi Sekolah</strong>.</p>
+        </div>
+
+        <div class="rules-banner">
+          <div class="rule-pill rule-gold">Minimal Rp40.000 → Diskon 15%</div>
+          <div class="rule-pill rule-blue">Minimal Rp20.000 → Diskon 5%</div>
+          <div class="rule-pill rule-slate">Selain itu → Diskon 0%</div>
+          <div class="rule-pill rule-green">+ Cek Kecukupan uangBayar</div>
+        </div>
+
+        <div class="card">
+          <div class="card-header-row">
+            <div>
+              <h3>Bagian A: Lengkapi &amp; Simulasikan Flowchart Koperasi Sekolah</h3>
+              <p class="muted">Isi 4 bagian kosong pada diagram Koperasi Sekolah, periksa logika Anda, lalu jalankan simulasi uji.</p>
+            </div>
+            <div class="action-group">
+              <button type="button" class="btn btn-secondary btn-sm" id="kop-reset-slots-btn">Reset Isian</button>
+              <button type="button" class="btn btn-primary btn-sm" id="kop-check-slots-btn">Periksa Flowchart</button>
+            </div>
+          </div>
+
+          <div class="kop-layout">
+            <div id="kop-svg-wrap" class="svg-canvas-wrap svg-tall"></div>
+            <div class="kop-side">
+              <div class="inspector-box">
+                <div class="inspector-title">Isi 4 Blok Kosong pada Diagram</div>
+                <div id="kop-slots-form" class="kop-slots-form"></div>
+                <div id="kop-slot-feedback" class="feedback-box hidden" aria-live="polite"></div>
+              </div>
+
+              <div class="inspector-box">
+                <div class="inspector-title">Simulator Kasus Uji Koperasi</div>
+                <div class="sim-inputs-row">
+                  <label class="field">
+                    <span>subtotal (Rp)</span>
+                    <input type="number" id="kop-input-sub" value="40000" min="0" step="1000">
+                  </label>
+                  <label class="field">
+                    <span>uangBayar (Rp)</span>
+                    <input type="number" id="kop-input-uang" value="30000" min="0" step="1000">
+                  </label>
+                </div>
+                <div class="sim-controls">
+                  <button type="button" class="btn btn-chip" id="kop-preset-ref">Uji Referensi (40rb / 30rb)</button>
+                  <button type="button" class="btn btn-success btn-sm" id="kop-sim-run-btn">Jalankan Simulasi</button>
+                </div>
+                <div id="kop-sim-result" class="receipt-card" style="margin-top: 10px;">
+                  <div class="receipt-head">STRUK KOPERASI SEKOLAH</div>
+                  <div class="receipt-body muted">Lengkapi flowchart lalu klik "Jalankan Simulasi".</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card interactive-card">
+          <div class="card-header-row">
+            <div>
+              <h3>Bagian B: Kuis Evaluasi Akhir (6 Soal)</h3>
+              <p class="muted">Jawab seluruh soal di bawah ini. Minimal skor <strong>4 dari 6</strong> untuk menuntaskan Modul 7.</p>
+            </div>
+            <div class="action-group">
+              <button type="button" class="btn btn-secondary btn-sm" id="final-quiz-reset">Ulangi Kuis</button>
+              <button type="button" class="btn btn-primary btn-sm" id="final-quiz-submit">Nilai Jawaban Kuis</button>
+            </div>
+          </div>
+
+          <div id="final-quiz-list" class="final-quiz-list"></div>
+          <div id="final-quiz-feedback" class="feedback-box hidden" aria-live="polite"></div>
+        </div>
+
+        <div id="completion-banner" class="completion-banner hidden">
+          <div class="completion-icon">🏆</div>
+          <div>
+            <h3>Selamat! Seluruh Materi Flowchart Kantin &amp; Koperasi Telah Dikuasai</h3>
+            <p id="completion-summary"></p>
+          </div>
+        </div>
+
+        <div class="module-footer">
+          <button type="button" class="btn btn-secondary" data-goto="6">← Modul 6</button>
+          <button type="button" class="btn btn-success" data-goto="1">Kembali ke Awal (Modul 1)</button>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
