@@ -1,109 +1,126 @@
-# Acuan Materi Web Pembelajaran Interaktif: Flowchart (Diagram Alir)
+# Acuan Materi Web Pembelajaran Interaktif: Flowchart Standar ISO 5807
 
-Dokumen ini berisi rangkuman inti materi **Flowchart (Diagram Alir)** yang dirancang sebagai referensi konten untuk membangun web pembelajaran interaktif. Fokus utama materi adalah pemecahan masalah algoritma menggunakan studi kasus **Kasir Kantin Sekolah**.
+Dokumen ini berisi rangkuman inti materi **Flowchart (Diagram Alir)** berdasarkan modul ajar terbaru yang berfokus eksklusif pada **dokumentasi teknis standar ISO 5807:1985**. Konten ini siap digunakan sebagai acuan pembuatan fitur materi, simulasi, audit diagram (*debugging*), dan kuis pada web pembelajaran interaktif.
 
----
-
-## 1. Konsep Dasar: Input–Process–Output (IPO)
-
-Sebelum menggambar flowchart, masalah nyata harus dipetakan ke dalam tiga komponen utama:
-* **Input (Masukan):** Data mentah yang diterima sistem dari pengguna (contoh: `harga`, `jumlah`, `subtotal`, `uangBayar`).
-* **Process (Pengolahan):** Langkah perhitungan atau pengujian logika terhadap data masukan (contoh: menghitung diskon, menghitung total bayar, mengecek syarat promo).
-* **Output (Keluaran):** Informasi hasil akhir yang ditampilkan ke pengguna (contoh: struk berisi `subtotal`, `diskon`, `totalBayar`, `kembalian`).
+> **Batasan Fokus Materi:** Materi berfokus murni pada konsep visualisasi prosedur, klasifikasi jenis diagram alir, katalog 10 simbol standar ISO 5807, serta kaidah tata letak dan audit diagram. Materi pemrograman (seperti percabangan logika `IF-ELSE`, variabel, operator aritmatika, atau *Trace Table*) tidak termasuk dalam cakupan ini.
 
 ---
 
-## 2. Lima Simbol Standar Flowchart
+## 1. Pengertian dan Fungsi Flowchart
 
-Setiap aktivitas dalam algoritma wajib menggunakan simbol baku agar mudah dibaca secara universal:
+**Flowchart (Diagram Alir)** adalah representasi grafis yang menggambarkan tahapan suatu prosedur, sistem, atau aliran dokumen menggunakan simbol-simbol geometris standar yang dihubungkan oleh garis berpanah (*flowline*).
 
-| Simbol | Bentuk | Rekomendasi Warna UI | Fungsi Utama | Contoh Teks di Dalam Simbol |
+Dalam bidang Pengembangan Perangkat Lunak dan Gim (PPLG), flowchart memiliki tiga fungsi utama:
+1. **Alat Dokumentasi Standar:** Menyediakan bahasa visual yang seragam dan mudah dipahami oleh seluruh tim pengembang.
+2. **Media Komunikasi:** Menjembatani pemahaman antara analis sistem, desainer, dan pemangku kepentingan (*stakeholder*).
+3. **Alat Audit Prosedur:** Memudahkan deteksi langkah yang hilang, berulang tanpa perlu, atau tidak jelas arah alurnya sebelum sistem dibangun.
+
+---
+
+## 2. Lima Jenis Flowchart
+
+Peserta didik perlu memahami perbedaan penggunaan kelima jenis flowchart berikut sesuai konteks dokumentasinya:
+
+| No | Jenis Flowchart | Fokus Utama | Contoh Penerapan di Bidang PPLG |
+| :--- | :--- | :--- | :--- |
+| 1 | **System Flowchart** | Menggambarkan alur kerja sistem secara makro (hubungan antar-perangkat, basis data, berkas, dan keluaran). | Alur kerja sistem manajemen arsip LMS sekolah secara keseluruhan. |
+| 2 | **Program Flowchart** | Menggambarkan rincian langkah internal suatu modul perangkat lunak secara terperinci. | Diagram alir rinci modul unggah berkas (*file upload*) pada aplikasi web. |
+| 3 | **Process Flowchart** | Menggambarkan urutan langkah prosedur kerja operasional atau rekayasa. | Prosedur pembuatan, peninjauan, dan revisi dokumen flowchart di Lab PPLG. |
+| 4 | **Document Flowchart** | Melacak perpindahan dokumen/formulir (cetak maupun digital) antar-bagian atau peran. | Alur formulir persetujuan rancangan antarmuka dari desainer ke koordinator proyek hingga arsip. |
+| 5 | **Schematic Flowchart** | Memadukan simbol standar flowchart dengan ikon/gambar perangkat fisik agar mudah dipahami orang awam. | Bagan alur hubungan fisik PC, proyektor, dan printer di laboratorium komputer. |
+
+---
+
+## 3. Katalog 10 Simbol Standar ISO 5807:1985
+
+Setiap elemen dalam diagram alir wajib menggunakan bentuk baku ISO 5807 serta label aksesibilitas yang jelas:
+
+| No | Nama Simbol | Bentuk Visual | Fungsi Standar ISO 5807 | Contoh Label Teks |
 | :--- | :--- | :--- | :--- | :--- |
-| **Terminator** | Oval | Putih / Merah Muda | Menandai titik awal dan akhir algoritma. | `MULAI`, `SELESAI` |
-| **Input / Output** | Jajar Genjang | Hijau | Menerima data masukan atau menampilkan hasil. | `INPUT subtotal`, `TAMPILKAN totalBayar` |
-| **Process** | Persegi Panjang | Biru | Melakukan perhitungan rumus atau penetapan nilai. | `diskon = subtotal * 0.20` |
-| **Decision** | Belah Ketupat | Kuning | Menguji syarat kondisi yang bercabang ke jalur **Ya (*True*)** dan **Tidak (*False*)**. | `subtotal >= 50000?` |
-| **Flowline** | Garis Panah | Hitam / Gelap | Menunjukkan arah urutan eksekusi algoritma. | Panah berlabel `Ya` / `Tidak` |
+| 1 | **Terminator** | Oval / Kapsul | Menandai titik awal (*Start*) dan titik akhir (*End*) suatu diagram alir. | `MULAI`, `SELESAI` |
+| 2 | **Flowline** | Garis berpanah | Menghubungkan antar-simbol dan menunjukkan arah urutan aliran proses. | Panah berlabel `Ya` / `Tidak` |
+| 3 | **Process** | Persegi panjang | Menyatakan satu aktivitas, tindakan, atau pengolahan kerja langsung. | `Buat diagram alir` |
+| 4 | **Input / Output (Data)** | Jajar genjang | Menyatakan proses masukan (menerima data/bahan) atau keluaran (menampilkan/mengirim hasil). | `INPUT draf prosedur` |
+| 5 | **Decision** | Belah ketupat | Menyatakan titik pemeriksaan/pertanyaan dengan jalur keluar berlabel jelas. | `Sesuai standar?` |
+| 6 | **Preparation** | Segi enam (Heksagon) | Menyatakan langkah persiapan awal, penyiapan perangkat, templat, atau pengaturan sebelum aktivitas utama. | `Siapkan templat Draw.io` |
+| 7 | **Predefined Process** | Persegi panjang bergaris tepi ganda | Merujuk pada prosedur atau sub-diagram terpisah yang langkah detailnya sudah didefinisikan di tempat lain. | `Jalankan audit checklist` |
+| 8 | **Document** | Persegi panjang berdasar gelombang | Menyatakan dokumen tunggal (cetak atau berkas PDF/laporan) sebagai masukan atau keluaran. | `Cetak dokumen PDF` |
+| 9 | **On-page Connector** | Lingkaran kecil berlabel huruf | Menyambungkan aliran diagram yang terpisah pada **halaman yang sama** agar garis panah tidak panjang atau bersilangan. | `A` $\rightarrow$ `A` |
+| 10 | **Off-page Connector** | Segilima mengarah ke bawah berlabel angka | Menyambungkan aliran diagram yang berlanjut ke **halaman berbeda**. | `1` $\rightarrow$ `1` |
 
 ---
 
-## 3. Alur Sekuensial (Berurutan)
+## 4. Kaidah Penyusunan & Keterbacaan Flowchart Profesional
 
-Alur sekuensial mengeksekusi perintah satu per satu secara berurutan dari atas ke bawah tanpa percabangan.
+Acuan aturan tata letak (*layout*) yang dapat dijadikan validasi otomatis di dalam web interaktif:
 
-* **Aturan Utama:** Proses yang saling bergantung tidak boleh tertukar urutannya. Variabel harus memiliki nilai (dari *Input* atau *Process* sebelumnya) sebelum digunakan dalam perhitungan lain.
-* **Contoh Kasus (Kasir Reguler Tanpa Diskon):**
-  1. `MULAI` *(Oval)*
-  2. `INPUT harga, jumlah, uangBayar` *(Jajar Genjang)*
-  3. `totalBayar = harga * jumlah` *(Persegi Panjang)*
-  4. `kembalian = uangBayar - totalBayar` *(Persegi Panjang)*
-  5. `TAMPILKAN totalBayar, kembalian` *(Jajar Genjang)*
-  6. `SELESAI` *(Oval)*
+1. **Arah Aliran Konsisten:** Susun aliran utama dari atas ke bawah (*top-to-bottom*) atau kiri ke kanan (*left-to-right*) secara seragam.
+2. **Bebas Garis Bersilangan:** Hindari garis *Flowline* yang menabrak simbol atau saling menyilang. Gunakan **On-page Connector** (lingkaran berlabel huruf berpasangan) bila alur perlu kembali ke langkah sebelumnya di halaman yang sama.
+3. **Label Ringkas dan Padat:** Tulis instruksi di dalam simbol menggunakan frasa kata kerja singkat (**3–5 kata**), bukan kalimat panjang berbentuk paragraf.
+4. **Kejelasan Jalur Keputusan:** Setiap jalur keluar dari simbol *Decision* wajib diberi label tegas (misalnya `Ya` dan `Tidak`).
+5. **Proporsi & Keselarasan Grid:** Gunakan ukuran simbol yang proporsional, sejajar pada *grid*, serta diawali dan diakhiri dengan simbol *Terminator*.
 
 ---
 
-## 4. Percabangan Logika Bertingkat (*Decision*)
+## 5. Studi Kasus Utama: Audit & Perancangan Ulang Prosedur Dokumen
 
-Digunakan ketika sistem harus memilih satu jalur eksekusi dari beberapa kondisi berbeda (setara dengan struktur `IF – ELSE IF – ELSE`).
+Studi kasus autentik yang digunakan untuk simulasi audit dan perancangan diagram alir adalah **"Prosedur Pembuatan, Peninjauan, dan Revisi Dokumen Flowchart di Lab PPLG"** (termasuk kategori *Process Flowchart*).
 
-### Studi Kasus Utama: Promo Diskon Kasir Kantin
-Aturan promo yang harus diterjemahkan ke dalam flowchart:
-1. Jika `subtotal` $\ge \text{Rp}50.000 \rightarrow$ Diskon $20\%$ (`diskon = subtotal * 0.20`)
-2. Selain itu, jika `subtotal` $\ge \text{Rp}25.000 \rightarrow$ Diskon $10\%$ (`diskon = subtotal * 0.10`)
-3. Selain itu (`subtotal` $< \text{Rp}25.000$) $\rightarrow$ Diskon $0\%$ (`diskon = 0`)
-4. Setelah cabang digabungkan kembali: `totalBayar = subtotal - diskon`, lalu tampilkan hasil.
+### A. Draf Flowchart Bermasalah (Bahan Fitur *Audit / Flowchart Clinic*)
+Pengguna diminta menemukan **8 pelanggaran standar ISO 5807** pada draf mentah berikut:
+1. Tidak diawali simbol *Terminator* (`MULAI`).
+2. Garis penghubung tidak memiliki kepala anak panah (*Flowline* tidak jelas arahnya).
+3. Aktivitas persiapan (*"Siswa duduk di lab lalu membuka komputer dan menyiapkan lembar kerja serta membaca panduan standar ISO 5807..."*) memakai simbol *Process* (seharusnya *Preparation*) dan teksnya terlalu panjang seperti paragraf.
+4. Penerimaan draf narasi prosedur memakai simbol *Process* (seharusnya *Input/Output* jajar genjang).
+5. Aktivitas menggambar ulang di Draw.io memakai simbol *Input/Output* jajar genjang (seharusnya *Process* persegi panjang).
+6. Pemanggilan prosedur pemeriksaan standar (*Checklist ISO 5807*) memakai simbol *Process* biasa (seharusnya *Predefined Process* persegi panjang bergaris tepi ganda).
+7. Jalur keluar simbol *Decision* (`Apakah sudah sesuai standar?`) tidak memiliki label arah (`Ya` / `Tidak`), dan panah kembali dari langkah perbaikan ditarik melintang menabrak 3 simbol di atasnya (seharusnya memakai *On-page Connector*).
+8. Keluaran berkas PDF memakai simbol *Process* (seharusnya *Document*), serta diagram berhenti begitu saja tanpa ditutup simbol *Terminator* (`SELESAI`).
 
-* **Prinsip Penting:** Syarat harus diurutkan dari **batas tertinggi** ($\ge 50.000$ lebih dulu daripada $\ge 25.000$) dan jalur cabang harus **saling meniadakan** agar satu transaksi hanya mendapat satu jenis diskon.
-
-### Studi Kasus Lanjutan (Tantangan Tambahan)
-Menambahkan pengecekan kecukupan uang bayar setelah `totalBayar` dihitung:
-* `INPUT uangBayar`
-* Cek kondisi `uangBayar >= totalBayar?`
-  * **Ya (*True*):** `kembalian = uangBayar - totalBayar` $\rightarrow$ Tampilkan `"Kembalian"` + nominalnya.
-  * **Tidak (*False*):** `kurang = totalBayar - uangBayar` $\rightarrow$ Tampilkan `"Uang Kurang"` + nominal kekurangannya.
-
----
-
-## 5. Pengujian Logika dengan *Trace Table*
-
-*Trace Table* adalah teknik penelusuran manual (*dry-run*) untuk menguji apakah alur flowchart sudah menghasilkan keluaran yang akurat, khususnya pada **nilai batas (*boundary value testing*)**.
-
-### Data Uji 6 Nilai Batas (Kasus Promo Diskon)
-
-| No | Input `subtotal` | Alasan Pengujian | Harapan `diskon` | Harapan `totalBayar` |
-| :---: | :--- | :--- | :--- | :--- |
-| 1 | Rp20.000 | Di bawah batas $10\%$ | Rp0 | Rp20.000 |
-| 2 | Rp24.500 | Tepat di bawah batas $10\%$ | Rp0 | Rp24.500 |
-| 3 | Rp25.000 | Tepat pada batas $10\%$ | Rp2.500 | Rp22.500 |
-| 4 | Rp49.500 | Tepat di bawah batas $20\%$ | Rp4.950 | Rp44.550 |
-| 5 | Rp50.000 | Tepat pada batas $20\%$ | Rp10.000 | Rp40.000 |
-| 6 | Rp60.000 | Di atas batas $20\%$ | Rp12.000 | Rp48.000 |
-
-### Data Uji Tambahan (Kasus Kecukupan Uang Bayar)
-Asumsi `totalBayar = Rp40.000`:
-* `uangBayar = Rp35.000` $\rightarrow$ *False* $\rightarrow$ `"Uang Kurang Rp5.000"`
-* `uangBayar = Rp40.000` $\rightarrow$ *True* $\rightarrow$ `"Kembalian Rp0"`
-* `uangBayar = Rp50.000` $\rightarrow$ *True* $\rightarrow$ `"Kembalian Rp10.000"`
+### B. Alur Standar ISO 5807 yang Benar (Kunci Validasi Web)
+1. **Terminator (Oval):** `MULAI`
+2. **Preparation (Heksagon):** `Siapkan templat & panduan`
+3. **Input/Output (Jajar Genjang):** `INPUT draf prosedur`
+4. **Process (Persegi Panjang):** `Buat diagram alir`
+5. **Predefined Process (Garis Tepi Ganda):** `Jalankan audit checklist` *(Terhubung dengan On-page Connector `A` untuk titik masuk revisi)*
+6. **Decision (Belah Ketupat):** `Sesuai standar?`
+   * Jalur **Tidak:** Menuju **Process** `Perbaiki diagram` $\rightarrow$ menuju **On-page Connector** `A` (kembali ke langkah `Jalankan audit checklist` tanpa garis bersilangan).
+   * Jalur **Ya:** Menuju **Document** `Cetak dokumen PDF`.
+7. **Terminator (Oval):** `SELESAI`
 
 ---
 
-## 6. Lima Kesalahan Umum (*Bug*) pada Flowchart
+## 6. Kriteria *Checklist* Audit Standar (10 Poin Validasi)
 
-Materi ini sangat cocok dijadikan fitur latihan *debugging* interaktif di dalam web:
+Dapat diimplementasikan sebagai fitur *Self-Audit Checklist* interaktif di akhir aktivitas merancang flowchart:
 
-| No | Jenis Kesalahan (*Bug*) | Contoh Keliru | Dampak Kesalahan | Cara Memperbaiki |
-| :---: | :--- | :--- | :--- | :--- |
-| 1 | **Urutan proses terbalik** | `totalBayar = subtotal - diskon` diletakkan sebelum hitung `diskon`. | Pembeli tetap membayar penuh karena `diskon` masih bernilai $0$. | Letakkan perhitungan `totalBayar` setelah penggabungan cabang diskon. |
-| 2 | **Urutan syarat terbalik** | Syarat $\ge 25.000$ diletakkan di atas $\ge 50.000$. | Belanja Rp60.000 terjebak di cabang pertama dan hanya mendapat diskon $10\%$. | Urutkan syarat percabangan dari batas tertinggi ke terendah. |
-| 3 | **Salah operator batas** | Menggunakan tanda $>$ alih-alih $\ge$ untuk aturan "minimal". | Belanja tepat Rp50.000 gagal mendapat diskon $20\%$ (turun ke $10\%$). | Gunakan operator $\ge$ untuk kata "minimal" atau "paling sedikit". |
-| 4 | **Cabang tidak saling meniadakan** | Panah *True* dari Decision 1 tetap masuk ke Decision 2. | Diskon $20\%$ tertimpa oleh perhitungan diskon $10\%$ di bawahnya. | Arahkan panah *True* langsung ke titik penggabungan akhir. |
-| 5 | **Panah *True/False* tertukar** | Label `Ya` dan `Tidak` terbalik arahnya. | Belanja Rp20.000 malah mendapat diskon, atau transaksi uang kurang lolos dengan kembalian negatif. | Telusuri ulang arah setiap panah keluar dari simbol *Decision*. |
+1. Diagram memiliki judul jelas dan jenis flowchart sesuai tujuan dokumentasi.
+2. Diawali dan diakhiri dengan simbol *Terminator* (oval/kapsul).
+3. Simbol *Preparation*, *Input/Output*, *Process*, dan *Document* digunakan tepat sesuai fungsinya.
+4. Pemanggilan prosedur terpisah menggunakan simbol *Predefined Process* (garis tepi ganda).
+5. Simbol *Decision* memiliki label arah keluar yang jelas (`Ya`/`Tidak`).
+6. Seluruh *Flowline* dilengkapi kepala anak panah yang menyambung rapi tanpa garis putus.
+7. Tidak ada garis *Flowline* yang saling bersilangan menabrak simbol (menggunakan *On-page Connector* bila perlu).
+8. Arah aliran utama konsisten (atas-ke-bawah atau kiri-ke-kanan).
+9. Teks di dalam setiap simbol singkat, padat (3–5 kata), tidak ambigu, dan mudah terbaca.
+10. Ukuran simbol proporsional, sejajar pada *grid*, dan siap diekspor ke format PNG/PDF.
 
 ---
 
-## 7. Contoh Kasus Latihan Mandiri (Untuk Fitur Kuis / Tantangan Web)
+## 7. Bank Soal Latihan & Tantangan Interaktif
 
-Sebagai variasi soal agar pengguna tidak hanya terpaku pada satu kasus kantin, dapat ditambahkan studi kasus **Koperasi Sekolah**:
-* **Aturan Promo:** Minimal belanja Rp40.000 diskon $15\%$, minimal Rp20.000 diskon $5\%$, selain itu $0\%$.
-* **Aturan Bayar:** Dilanjutkan `INPUT uangBayar` untuk menampilkan `"Kembalian"` atau `"Uang Kurang"`.
-* **Contoh Uji:** `subtotal = Rp40.000` dan `uangBayar = Rp30.000` $\rightarrow$ Diskon Rp6.000, `totalBayar` Rp34.000 $\rightarrow$ Output: `"Uang Kurang Rp4.000"`.
+### A. Latihan Klasifikasi 5 Jenis Flowchart (Tantangan Pengayaan)
+Cocokkan skenario dokumentasi PPLG berikut ke jenis flowchart yang tepat:
+* **Alur instalasi topologi jaringan PC, switch, dan proyektor lab** $\rightarrow$ *Schematic Flowchart*
+* **Alur perpindahan formulir cetak peminjaman alat lab dari siswa ke laboran** $\rightarrow$ *Document Flowchart*
+* **Arsitektur alur kerja sistem LMS sekolah beserta basis datanya** $\rightarrow$ *System Flowchart*
+* **Rincian langkah internal modul unggah berkas pada aplikasi** $\rightarrow$ *Program Flowchart*
+* **Prosedur standar operasional pembuatan dan revisi dokumen** $\rightarrow$ *Process Flowchart*
+
+### B. Latihan Audit Potongan Diagram
+* **Kasus:** *"Dimulai langsung dari kotak jajar genjang bertuliskan 'Susun tata letak simbol di Draw.io', lalu dihubungkan garis tanpa panah ke belah ketupat bertuliskan 'Cetak PDF Final', lalu berhenti."*
+* **4 Temuan Pelanggaran:**
+  1. Tidak ada simbol *Terminator* (`MULAI` dan `SELESAI`).
+  2. Simbol jajar genjang (*Input/Output*) keliru dipakai untuk aktivitas *Process* (`Susun tata letak simbol`).
+  3. Garis penghubung tidak memiliki kepala anak panah (*Flowline*).
+  4. Simbol belah ketupat (*Decision*) keliru dipakai untuk keluaran berkas *Document* (`Cetak PDF Final`).
