@@ -1,7 +1,7 @@
 (function () {
   'use strict';
 
-  var STORAGE_KEY = 'flowlab_iso5807_v2';
+  var STORAGE_KEY = 'flowlab_v3';
   var DATA = window.FlowLabData;
   var SVG = window.FlowLabSVG;
 
@@ -292,7 +292,7 @@
   }
 
   /* =========================================================
-     MODUL 2: KATALOG 10 SIMBOL ISO 5807
+     MODUL 2: KATALOG 10 SIMBOL BAKU FLOWCHART
      ========================================================= */
   var activeSymbolId = 'terminator';
   var symbolQuizAnswers = {};
@@ -323,7 +323,7 @@
       '<h3 style="margin-bottom:8px;">' + current.name + ' (' + current.shape + ')</h3>' +
       '<table class="symbol-meta-table">' +
       '<tr><th>Warna UI</th><td>' + current.categoryColor + '</td></tr>' +
-      '<tr><th>Fungsi ISO 5807</th><td>' + current.functionText + '</td></tr>' +
+      '<tr><th>Fungsi Standar</th><td>' + current.functionText + '</td></tr>' +
       '<tr><th>Contoh Label</th><td><code>' + current.exampleText + '</code></td></tr>' +
       '<tr><th>Catatan Praktis</th><td>' + current.tip + '</td></tr>' +
       '</table>';
@@ -386,7 +386,7 @@
     if (answeredCount === DATA.symbolQuiz.length) {
       if (correctCount === DATA.symbolQuiz.length) {
         markModuleDone(2);
-        setFeedback(fbEl, 'success', '<strong>Luar biasa! 8/8 simbol ISO 5807 dikuasai.</strong> Modul 2 selesai.');
+        setFeedback(fbEl, 'success', '<strong>Luar biasa! 8/8 simbol baku dikuasai.</strong> Modul 2 selesai.');
       } else {
         setFeedback(fbEl, 'info', 'Skor Identifikasi Simbol: <strong>' + correctCount + '/8</strong>. Perbaiki pilihan yang bertanda merah untuk menuntaskan Modul 2.');
       }
@@ -556,7 +556,7 @@
           setFeedback(document.getElementById('clinic-fix-feedback'), 'success', '<strong>Perbaikan Diterapkan!</strong> ' + v.fixExplain + ' (' + state.solvedClinicBugs.length + '/8 selesai)');
         } else {
           btn.classList.add('opt-wrong');
-          setFeedback(fbEl, 'error', 'Solusi tersebut belum memenuhi standar ISO 5807 untuk pelanggaran #' + v.num + '. Coba opsi lain.');
+          setFeedback(fbEl, 'error', 'Solusi tersebut belum memenuhi kaidah baku diagram alir untuk pelanggaran #' + v.num + '. Coba opsi lain.');
         }
       });
       optList.appendChild(btn);
@@ -600,7 +600,7 @@
   var SIM_TRACES = {
     pass: [
       { nodeId: 'start', edges: [], sym: 'Terminator (Oval)', status: 'Dimulai', text: 'Prosedur pembuatan & revisi dokumen flowchart di Lab PPLG dimulai (MULAI).' },
-      { nodeId: 'prep', edges: ['e-start-prep'], sym: 'Preparation (Segi Enam)', status: 'Persiapan', text: 'Menyiapkan templat Draw.io dan panduan standar ISO 5807:1985.' },
+      { nodeId: 'prep', edges: ['e-start-prep'], sym: 'Preparation (Segi Enam)', status: 'Persiapan', text: 'Menyiapkan perangkat, templat Draw.io, dan panduan simbol baku flowchart.' },
       { nodeId: 'io', edges: ['e-start-prep', 'e-prep-io'], sym: 'Input/Output (Jajar Genjang)', status: 'Masukan', text: 'Menerima masukan draf narasi prosedur (INPUT draf prosedur).' },
       { nodeId: 'proc', edges: ['e-start-prep', 'e-prep-io', 'e-io-proc'], sym: 'Process (Persegi Panjang)', status: 'Pengerjaan', text: 'Menyusun dan menggambar diagram alir sesuai simbol baku (Buat diagram alir).' },
       { nodeId: 'predef', edges: ['e-start-prep', 'e-prep-io', 'e-io-proc', 'e-proc-predef'], sym: 'Predefined Process (Garis Ganda)', status: 'Audit Sub-Prosedur', text: 'Memanggil sub-prosedur terpisah untuk pemeriksaan (Jalankan audit checklist).' },
@@ -610,7 +610,7 @@
     ],
     revisi: [
       { nodeId: 'start', edges: [], sym: 'Terminator (Oval)', status: 'Dimulai', text: 'Prosedur dimulai (MULAI).' },
-      { nodeId: 'prep', edges: ['e-start-prep'], sym: 'Preparation (Segi Enam)', status: 'Persiapan', text: 'Menyiapkan templat dan panduan ISO 5807.' },
+      { nodeId: 'prep', edges: ['e-start-prep'], sym: 'Preparation (Segi Enam)', status: 'Persiapan', text: 'Menyiapkan perangkat & panduan simbol baku flowchart.' },
       { nodeId: 'io', edges: ['e-start-prep', 'e-prep-io'], sym: 'Input/Output (Jajar Genjang)', status: 'Masukan', text: 'INPUT draf prosedur.' },
       { nodeId: 'proc', edges: ['e-start-prep', 'e-prep-io', 'e-io-proc'], sym: 'Process (Persegi Panjang)', status: 'Pengerjaan', text: 'Buat diagram alir.' },
       { nodeId: 'predef', edges: ['e-start-prep', 'e-prep-io', 'e-io-proc', 'e-proc-predef'], sym: 'Predefined Process (Garis Ganda)', status: 'Audit Pertama', text: 'Jalankan audit checklist untuk pemeriksaan draf pertama.' },
@@ -679,7 +679,7 @@
     if (okCount === DATA.redesignSlots.length) {
       state.redesignSolved = true;
       saveState();
-      setFeedback(fb, 'success', '<strong>Rancangan ISO 5807 Valid (5/5)!</strong> Sekarang jalankan simulator penelusuran di bawah hingga mencapai SELESAI.');
+      setFeedback(fb, 'success', '<strong>Rancangan Simbol Baku Valid (5/5)!</strong> Sekarang jalankan simulator penelusuran di bawah hingga mencapai SELESAI.');
       return true;
     } else {
       setFeedback(fb, 'error', '<strong>Benar ' + okCount + '/5 blok.</strong> Cocokkan bentuk simbol dengan fungsinya (Preparation = segi enam, Input/Output = jajar genjang, Predefined = garis ganda, On-page = A, Document = gelombang).');
@@ -782,7 +782,7 @@
   var snippetPreviewFixed = false;
 
   var COMPLETE_SLOTS = {
-    slot1: 'Preparation: Siapkan templat & panduan',
+    slot1: 'Preparation: Siapkan perangkat & panduan',
     slot2: 'Input/Output: INPUT draf prosedur',
     slot3: 'Predefined Process: Jalankan audit checklist',
     slot4: 'On-page Connector: A',
@@ -866,7 +866,7 @@
     }
 
     badge.className = 'badge ' + (snippetPreviewFixed ? 'badge-success' : 'badge-danger');
-    badge.textContent = snippetPreviewFixed ? 'Sudah Sesuai ISO 5807' : 'Potongan Bermasalah';
+    badge.textContent = snippetPreviewFixed ? 'Sudah Sesuai Kaidah Baku' : 'Potongan Bermasalah';
     document.getElementById('snippet-svg-wrap').innerHTML = SVG.renderSnippetAuditChart(snippetPreviewFixed);
 
     var optsEl = document.getElementById('snippet-options-list');
@@ -943,7 +943,7 @@
         saveState();
         renderSnippetAudit(true);
         checkModule6Completion();
-        setFeedback(fb, 'success', '<strong>Audit Potongan Tepat (4/4 Temuan)!</strong> Diagram di sebelah kiri kini menampilkan versi perbaikan sesuai standar ISO 5807 (MULAI -> Process -> Document -> SELESAI).');
+        setFeedback(fb, 'success', '<strong>Audit Potongan Tepat (4/4 Temuan)!</strong> Diagram di sebelah kiri kini menampilkan versi perbaikan sesuai kaidah baku (MULAI -> Process -> Document -> SELESAI).');
       } else {
         setFeedback(fb, 'error', '<strong>Ditemukan ' + correctPicked.length + '/4 pelanggaran benar</strong>' + (falsePicked.length > 0 ? ' dan terdapat ' + falsePicked.length + ' pilihan pengecoh yang keliru.' : '.') + ' Perhatikan simbol awal/akhir, jenis aktivitas Process, panah Flowline, serta simbol Document untuk PDF.');
       }
@@ -951,7 +951,7 @@
   }
 
   /* =========================================================
-     MODUL 7: EVALUASI AKHIR ISO 5807
+     MODUL 7: EVALUASI AKHIR
      ========================================================= */
   var finalQuizAnswers = {};
 

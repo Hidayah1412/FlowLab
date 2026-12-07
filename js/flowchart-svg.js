@@ -358,13 +358,13 @@
           svg += drawProcess('n2', 155, 132, 260, 108, [
             'Siswa duduk di lab lalu',
             'membuka komputer dan',
-            'menyiapkan templat ISO 5807'
+            'menyiapkan lembar kerja...'
           ], st, { isBug: true });
         } else {
           svg += '<line x1="155" y1="48" x2="155" y2="84" ' + edgeAttrs('g1', prefix, st) + '/>';
           svg += '<line x1="155" y1="138" x2="155" y2="174" ' + edgeAttrs('g2', prefix, st) + '/>';
           svg += drawTerminator('n1', 155, 30, 110, 32, ['MULAI'], st);
-          svg += drawPreparation('n2', 155, 112, 210, 52, ['Siapkan templat', '& panduan'], st);
+          svg += drawPreparation('n2', 155, 112, 210, 52, ['Siapkan perangkat', '& panduan'], st);
           svg += drawIO('n3', 155, 196, 200, 42, ['INPUT draf prosedur'], st);
         }
       } else if (ruleId === 'decision-label') {
@@ -428,26 +428,30 @@
       var f7 = isFixed('v7');
       var f8 = isFixed('v8');
 
-      var noArrow = !f2;
-
       // Edges
-      if (f1) {
-        svg += '<line x1="210" y1="44" x2="210" y2="70" ' + edgeAttrs('c-start', prefix, st, { noArrow: noArrow, clinicBug: f2 ? null : 2 }) + '/>';
+      if (f1 && f2) {
+        svg += '<line x1="210" y1="44" x2="210" y2="70" ' + edgeAttrs('c-start', prefix, st) + '/>';
+      } else if (!f2) {
+        // Bug 2: garis masuk pertama mengambang dari atas tanpa simbol asal yang jelas
+        svg += '<line x1="210" y1="4" x2="210" y2="68" ' + edgeAttrs('c-float', prefix, st, { isBugEdge: true, clinicBug: 2 }) + '/>';
+        svg += drawLabelBadge(334, 52, '[2] Garis masuk mengambang', 'tidak', 2);
+      } else if (f2 && !f1) {
+        svg += '<line x1="210" y1="44" x2="210" y2="70" ' + edgeAttrs('c-start-pending', prefix, st) + '/>';
       }
-      svg += '<line x1="210" y1="126" x2="210" y2="152" ' + edgeAttrs('c-12', prefix, st, { noArrow: noArrow, isBugEdge: noArrow, clinicBug: 2 }) + '/>';
-      svg += '<line x1="210" y1="196" x2="210" y2="224" ' + edgeAttrs('c-23', prefix, st, { noArrow: noArrow, isBugEdge: noArrow, clinicBug: 2 }) + '/>';
-      svg += '<line x1="210" y1="268" x2="210" y2="306" ' + edgeAttrs('c-34', prefix, st, { noArrow: noArrow, isBugEdge: noArrow, clinicBug: 2 }) + '/>';
-      svg += '<line x1="210" y1="354" x2="210" y2="384" ' + edgeAttrs('c-45', prefix, st, { noArrow: noArrow, isBugEdge: noArrow, clinicBug: 2 }) + '/>';
+      svg += '<line x1="210" y1="126" x2="210" y2="152" ' + edgeAttrs('c-12', prefix, st) + '/>';
+      svg += '<line x1="210" y1="196" x2="210" y2="224" ' + edgeAttrs('c-23', prefix, st) + '/>';
+      svg += '<line x1="210" y1="268" x2="210" y2="306" ' + edgeAttrs('c-34', prefix, st) + '/>';
+      svg += '<line x1="210" y1="354" x2="210" y2="384" ' + edgeAttrs('c-45', prefix, st) + '/>';
 
       // Decision -> Ya (down to PDF) & Tidak (right to Perbaiki)
-      svg += '<line x1="210" y1="472" x2="210" y2="524" ' + edgeAttrs('c-dec-ya', prefix, st, { noArrow: noArrow, isBugEdge: !f7, clinicBug: 7 }) + '/>';
+      svg += '<line x1="210" y1="472" x2="210" y2="524" ' + edgeAttrs('c-dec-ya', prefix, st, { isBugEdge: !f7, clinicBug: 7 }) + '/>';
       if (f7) {
         svg += drawLabelBadge(232, 496, 'Ya', 'ya', 7);
       } else {
         svg += drawLabelBadge(242, 496, '???', 'neutral', 7);
       }
 
-      svg += '<path d="M 300 428 L 455 428 L 455 466" ' + edgeAttrs('c-dec-no', prefix, st, { noArrow: noArrow, isBugEdge: !f7, clinicBug: 7 }) + '/>';
+      svg += '<path d="M 300 428 L 455 428 L 455 466" ' + edgeAttrs('c-dec-no', prefix, st, { isBugEdge: !f7, clinicBug: 7 }) + '/>';
       if (f7) {
         svg += drawLabelBadge(382, 416, 'Tidak', 'tidak', 7);
       } else {
@@ -455,8 +459,8 @@
       }
 
       if (!f7) {
-        // Bug 7: crossing red dashed line cutting across 3 upper nodes back into predef
-        svg += '<path d="M 455 466 L 545 466 L 545 246 L 125 246 L 125 330" ' + edgeAttrs('c-cross-bug', prefix, st, { isBugEdge: true, noArrow: noArrow, clinicBug: 7 }) + '/>';
+        // Bug 7: crossing red dashed line cutting across upper nodes back into predef
+        svg += '<path d="M 455 466 L 545 466 L 545 246 L 125 246 L 125 330" ' + edgeAttrs('c-cross-bug', prefix, st, { isBugEdge: true, clinicBug: 7 }) + '/>';
       } else {
         // Fixed 7: clean On-page Connector A from Perbaiki up to On-page Connector A beside Audit Checklist
         svg += '<line x1="455" y1="466" x2="455" y2="410" ' + edgeAttrs('c-rev-a', prefix, st) + '/>';
@@ -466,7 +470,7 @@
       }
 
       if (f8) {
-        svg += '<line x1="210" y1="580" x2="210" y2="626" ' + edgeAttrs('c-doc-end', prefix, st, { noArrow: noArrow }) + '/>';
+        svg += '<line x1="210" y1="580" x2="210" y2="626" ' + edgeAttrs('c-doc-end', prefix, st) + '/>';
       }
 
       // Bug 1: Missing MULAI
@@ -474,61 +478,60 @@
         svg += drawTerminator('n-start', 210, 26, 126, 36, ['MULAI'], st, { clinicBug: 1, isSelectedBug: activeBugNum === 1 });
       } else {
         svg += '<g class="fc-clickable" data-clinic-bug="1">' +
-          '<rect x="115" y="10" width="190" height="32" rx="8" fill="#FFF1F2" stroke="#E11D48" stroke-width="2" stroke-dasharray="5 3"/>' +
-          '<text x="210" y="30" text-anchor="middle" fill="#9F1239" font-size="11" font-weight="700">[1] Tanpa Terminator MULAI</text>' +
+          '<rect x="30" y="10" width="156" height="30" rx="8" fill="#FFF1F2" stroke="#E11D48" stroke-width="1.8" stroke-dasharray="5 3"/>' +
+          '<text x="108" y="29" text-anchor="middle" fill="#9F1239" font-size="10.2" font-weight="700">[1] Tanpa Terminator MULAI</text>' +
           '</g>';
       }
 
       // Bug 3: Preparation
       if (f3) {
-        svg += drawPreparation('n-prep', 210, 98, 224, 52, ['Siapkan templat', '& panduan'], st, { clinicBug: 3, isSelectedBug: activeBugNum === 3 });
+        svg += drawPreparation('n-prep', 210, 98, 224, 52, ['Siapkan perangkat', '& panduan'], st, { clinicBug: 3, isSelectedBug: activeBugNum === 3 });
       } else {
-        svg += drawProcess('n-prep', 210, 98, 286, 56, ['[3] Siswa duduk di lab lalu buka PC,', 'siapkan lembar & baca panduan ISO...'], st, { isBug: true, clinicBug: 3, isSelectedBug: activeBugNum === 3 });
+        svg += drawProcess('n-prep', 210, 98, 294, 56, ['[3] Siswa duduk di lab lalu buka PC,', 'siapkan lembar & baca panduan simbol...'], st, { isBug: true, clinicBug: 3, isSelectedBug: activeBugNum === 3 });
       }
 
       // Bug 4: Input/Output
       if (f4) {
         svg += drawIO('n-io', 210, 174, 210, 44, ['INPUT draf prosedur'], st, { clinicBug: 4, isSelectedBug: activeBugNum === 4 });
       } else {
-        svg += drawProcess('n-io', 210, 174, 220, 44, ['[4] Terima draf prosedur'], st, { isBug: true, clinicBug: 4, isSelectedBug: activeBugNum === 4 });
+        svg += drawProcess('n-io', 210, 174, 240, 44, ['[4] Terima draf narasi dari guru'], st, { isBug: true, clinicBug: 4, isSelectedBug: activeBugNum === 4 });
       }
 
       // Bug 5: Process (Draw.io)
       if (f5) {
         svg += drawProcess('n-proc', 210, 246, 200, 44, ['Buat diagram alir'], st, { clinicBug: 5, isSelectedBug: activeBugNum === 5 });
       } else {
-        svg += drawIO('n-proc', 210, 246, 226, 44, ['[5] Gambar ulang di Draw.io'], st, { isBug: true, clinicBug: 5, isSelectedBug: activeBugNum === 5 });
+        svg += drawIO('n-proc', 210, 246, 236, 44, ['[5] Gambar ulang di Draw.io'], st, { isBug: true, clinicBug: 5, isSelectedBug: activeBugNum === 5 });
       }
 
       // Bug 6: Predefined Process
       if (f6) {
         svg += drawPredefinedProcess('n-predef', 210, 330, 196, 48, ['Jalankan audit', 'checklist'], st, { clinicBug: 6, isSelectedBug: activeBugNum === 6 });
       } else {
-        svg += drawProcess('n-predef', 210, 330, 216, 46, ['[6] Cek checklist ISO 5807'], st, { isBug: true, clinicBug: 6, isSelectedBug: activeBugNum === 6 });
+        svg += drawProcess('n-predef', 210, 330, 238, 46, ['[6] Flowchart Standards Checklist'], st, { isBug: true, clinicBug: 6, isSelectedBug: activeBugNum === 6 });
       }
 
       // Bug 7: Decision + Perbaiki
       svg += drawDecision('n-dec', 210, 428, 180, 88, f7 ? ['Sesuai', 'standar?'] : ['[7] Sudah sesuai', 'standar?'], st, { isBug: !f7, clinicBug: 7, isSelectedBug: activeBugNum === 7 });
       svg += drawProcess('n-rev', 455, 488, 152, 44, ['Perbaiki diagram'], st, { isBug: !f7, clinicBug: 7, isSelectedBug: activeBugNum === 7 });
 
-      // Bug 8: Document PDF + SELESAI
+      // Bug 8 & Bug 1 end: Document PDF + SELESAI
       if (f8) {
         svg += drawDocument('n-doc', 210, 552, 196, 54, ['Cetak dokumen PDF'], st, { clinicBug: 8, isSelectedBug: activeBugNum === 8 });
-        svg += drawTerminator('n-end', 210, 646, 126, 36, ['SELESAI'], st, { clinicBug: 8, isSelectedBug: activeBugNum === 8 });
       } else {
-        svg += drawProcess('n-doc', 210, 548, 224, 46, ['[8] Keluarkan berkas PDF'], st, { isBug: true, clinicBug: 8, isSelectedBug: activeBugNum === 8 });
-        svg += '<g class="fc-clickable" data-clinic-bug="8">' +
-          '<rect x="115" y="616" width="190" height="32" rx="8" fill="#FFF1F2" stroke="#E11D48" stroke-width="2" stroke-dasharray="5 3"/>' +
-          '<text x="210" y="636" text-anchor="middle" fill="#9F1239" font-size="11" font-weight="700">[8] Tanpa Terminator SELESAI</text>' +
+        svg += drawProcess('n-doc', 210, 548, 242, 46, ['[8] Cetak PDF Flowchart Final'], st, { isBug: true, clinicBug: 8, isSelectedBug: activeBugNum === 8 });
+      }
+
+      if (f1 && f8) {
+        svg += drawTerminator('n-end', 210, 646, 126, 36, ['SELESAI'], st, { clinicBug: 1, isSelectedBug: activeBugNum === 1 });
+      } else {
+        svg += '<g class="fc-clickable" data-clinic-bug="1">' +
+          '<rect x="112" y="616" width="196" height="32" rx="8" fill="#FFF1F2" stroke="#E11D48" stroke-width="2" stroke-dasharray="5 3"/>' +
+          '<text x="210" y="636" text-anchor="middle" fill="#9F1239" font-size="11" font-weight="700">[1/8] Tanpa Terminator SELESAI</text>' +
           '</g>';
       }
 
-      // Highlight hint for Bug 2 clickable badge
-      if (!f2) {
-        svg += drawLabelBadge(268, 138, '[2] Garis tanpa panah', 'tidak', 2);
-      }
-
-      return '<svg viewBox="0 0 ' + w + ' ' + (f8 ? 684 : 670) + '" width="' + w + '" height="' + (f8 ? 684 : 670) + '" role="img" aria-label="Flowchart Clinic Audit 8 Pelanggaran ISO 5807">' + svg + '</svg>';
+      return '<svg viewBox="0 0 ' + w + ' ' + ((f1 && f8) ? 684 : 670) + '" width="' + w + '" height="' + ((f1 && f8) ? 684 : 670) + '" role="img" aria-label="Flowchart Clinic Audit 8 Pelanggaran Kaidah Baku">' + svg + '</svg>';
     },
 
     renderStandardChart: function (slotValues, state) {
@@ -549,7 +552,7 @@
       // Title banner if highlighted in Checklist 1
       if (isNodeHighlighted('title-banner', state)) {
         svg += '<rect x="65" y="4" width="460" height="24" rx="6" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>';
-        svg += '<text x="295" y="20" text-anchor="middle" fill="#1E40AF" font-size="11" font-weight="700">Process Flowchart: Pembuatan &amp; Revisi Dokumen (ISO 5807)</text>';
+        svg += '<text x="295" y="20" text-anchor="middle" fill="#1E40AF" font-size="11" font-weight="700">Process Flowchart: Pembuatan &amp; Revisi Dokumen (Simbol Baku)</text>';
       }
 
       // Edges
@@ -588,7 +591,7 @@
       svg += drawDocument('doc', 210, 556, 202, 54, labelFor('slot5', '??? (Document)'), state);
       svg += drawTerminator('end', 210, 648, 126, 36, ['SELESAI'], state);
 
-      return '<svg viewBox="0 0 ' + w + ' ' + h + '" width="' + w + '" height="' + h + '" role="img" aria-label="Flowchart Standar ISO 5807 Lab PPLG">' + svg + '</svg>';
+      return '<svg viewBox="0 0 ' + w + ' ' + h + '" width="' + w + '" height="' + h + '" role="img" aria-label="Flowchart Simbol Baku Lab PPLG">' + svg + '</svg>';
     },
 
     renderSnippetAuditChart: function (showFixed) {
