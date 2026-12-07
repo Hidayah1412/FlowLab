@@ -3,63 +3,109 @@
 
   window.FlowLabData = {
     modules: [
-      { id: 1, shortTitle: 'Konsep IPO', fullTitle: 'Konsep Dasar: Input–Process–Output (IPO)' },
-      { id: 2, shortTitle: '5 Simbol Baku', fullTitle: 'Lima Simbol Standar Flowchart' },
-      { id: 3, shortTitle: 'Alur Sekuensial', fullTitle: 'Alur Sekuensial (Kasir Reguler)' },
-      { id: 4, shortTitle: 'Percabangan Decision', fullTitle: 'Percabangan Logika Bertingkat' },
-      { id: 5, shortTitle: 'Trace Table', fullTitle: 'Pengujian Logika dengan Trace Table' },
-      { id: 6, shortTitle: 'Lab Debugging 5 Bug', fullTitle: 'Lima Kesalahan Umum (Bug) Flowchart' },
-      { id: 7, shortTitle: 'Koperasi & Evaluasi', fullTitle: 'Studi Kasus Koperasi & Kuis Akhir' }
+      { id: 1, shortTitle: 'Konsep & 5 Jenis', fullTitle: 'Pengertian, Fungsi & 5 Jenis Flowchart' },
+      { id: 2, shortTitle: '10 Simbol ISO 5807', fullTitle: 'Katalog 10 Simbol Standar ISO 5807:1985' },
+      { id: 3, shortTitle: 'Kaidah Tata Letak', fullTitle: 'Kaidah Penyusunan & Keterbacaan Profesional' },
+      { id: 4, shortTitle: 'Flowchart Clinic (8 Bug)', fullTitle: 'Audit 8 Pelanggaran ISO 5807 (Lab PPLG)' },
+      { id: 5, shortTitle: 'Rancang & Simulasi', fullTitle: 'Perancangan Ulang & Simulasi Alur ISO 5807' },
+      { id: 6, shortTitle: 'Checklist & Audit Mini', fullTitle: '10 Poin Self-Audit Checklist & Audit Potongan Diagram' },
+      { id: 7, shortTitle: 'Evaluasi ISO 5807', fullTitle: 'Evaluasi Akhir Standar ISO 5807:1985' }
     ],
 
-    ipoItems: [
+    functionsPplg: [
       {
-        id: 'ipo-harga',
-        label: 'harga (harga satuan menu)',
-        category: 'input',
-        reason: 'harga merupakan data mentah yang dimasukkan kasir sebelum transaksi dihitung.'
+        id: 'fn-doc',
+        badge: '1. Alat Dokumentasi Standar',
+        title: 'Bahasa Visual Seragam',
+        desc: 'Menyediakan bahasa visual berstandar ISO 5807:1985 yang seragam dan mudah dipahami oleh seluruh tim pengembang PPLG.'
       },
       {
-        id: 'ipo-jumlah',
-        label: 'jumlah (banyak item dibeli)',
-        category: 'input',
-        reason: 'jumlah adalah data mentah masukan pengguna dari transaksi pembelian.'
+        id: 'fn-comm',
+        badge: '2. Media Komunikasi',
+        title: 'Menjembatani Pemangku Kepentingan',
+        desc: 'Menjembatani pemahaman antara analis sistem, desainer antarmuka, dan pemangku kepentingan (stakeholder) proyek.'
       },
       {
-        id: 'ipo-subtotal',
-        label: 'subtotal (nominal belanja awal)',
-        category: 'input',
-        reason: 'Pada kasus promo diskon, subtotal adalah data masukan awal sebelum cek promo.'
+        id: 'fn-audit',
+        badge: '3. Alat Audit Prosedur',
+        title: 'Deteksi Dini Celah Alur',
+        desc: 'Memudahkan deteksi langkah yang hilang, berulang tanpa perlu, atau tidak jelas arah alurnya sebelum sistem dibangun.'
+      }
+    ],
+
+    flowchartTypes: [
+      {
+        id: 'system',
+        name: 'System Flowchart',
+        shortTag: 'Makro Sistem',
+        colorClass: 'type-system',
+        focus: 'Menggambarkan alur kerja sistem secara makro (hubungan antar-perangkat, basis data, berkas, dan keluaran).',
+        example: 'Alur kerja sistem manajemen arsip LMS sekolah secara keseluruhan.'
       },
       {
-        id: 'ipo-uang',
-        label: 'uangBayar (uang tunai pembeli)',
-        category: 'input',
-        reason: 'uangBayar diterima sistem dari pengguna saat proses pembayaran.'
+        id: 'program',
+        name: 'Program Flowchart',
+        shortTag: 'Rincian Modul',
+        colorClass: 'type-program',
+        focus: 'Menggambarkan rincian langkah internal suatu modul perangkat lunak secara terperinci.',
+        example: 'Diagram alir rinci modul unggah berkas (file upload) pada aplikasi web.'
       },
       {
-        id: 'ipo-cek-promo',
-        label: 'Mengecek syarat promo subtotal >= 50.000',
+        id: 'process',
+        name: 'Process Flowchart',
+        shortTag: 'Prosedur Kerja',
+        colorClass: 'type-process',
+        focus: 'Menggambarkan urutan langkah prosedur kerja operasional atau rekayasa.',
+        example: 'Prosedur pembuatan, peninjauan, dan revisi dokumen flowchart di Lab PPLG.'
+      },
+      {
+        id: 'document',
+        name: 'Document Flowchart',
+        shortTag: 'Aliran Formulir',
+        colorClass: 'type-document',
+        focus: 'Melacak perpindahan dokumen/formulir (cetak maupun digital) antar-bagian atau peran.',
+        example: 'Alur formulir persetujuan rancangan antarmuka dari desainer ke koordinator proyek hingga arsip.'
+      },
+      {
+        id: 'schematic',
+        name: 'Schematic Flowchart',
+        shortTag: 'Visual Perangkat',
+        colorClass: 'type-schematic',
+        focus: 'Memadukan simbol standar flowchart dengan ikon/gambar perangkat fisik agar mudah dipahami orang awam.',
+        example: 'Bagan alur hubungan fisik PC, proyektor, dan printer di laboratorium komputer.'
+      }
+    ],
+
+    typeClassificationItems: [
+      {
+        id: 'tc-schematic',
+        scenario: 'Alur instalasi topologi jaringan PC, switch, dan proyektor lab',
+        category: 'schematic',
+        reason: 'Memadukan hubungan fisik perangkat keras (PC, switch, proyektor) agar mudah dipahami sehingga termasuk Schematic Flowchart.'
+      },
+      {
+        id: 'tc-document',
+        scenario: 'Alur perpindahan formulir cetak peminjaman alat lab dari siswa ke laboran',
+        category: 'document',
+        reason: 'Melacak perpindahan formulir cetak antar-peran (siswa ke laboran) merupakan fokus Document Flowchart.'
+      },
+      {
+        id: 'tc-system',
+        scenario: 'Arsitektur alur kerja sistem LMS sekolah beserta basis datanya',
+        category: 'system',
+        reason: 'Menggambarkan arsitektur sistem secara makro termasuk hubungan basis data dan keluaran merupakan System Flowchart.'
+      },
+      {
+        id: 'tc-program',
+        scenario: 'Rincian langkah internal modul unggah berkas pada aplikasi',
+        category: 'program',
+        reason: 'Merinci langkah internal satu modul perangkat lunak secara spesifik termasuk Program Flowchart.'
+      },
+      {
+        id: 'tc-process',
+        scenario: 'Prosedur standar operasional pembuatan dan revisi dokumen',
         category: 'process',
-        reason: 'Pengujian logika kondisi termasuk tahap Process (pengolahan keputusan).'
-      },
-      {
-        id: 'ipo-hitung-diskon',
-        label: 'Menghitung diskon = subtotal * 0.20',
-        category: 'process',
-        reason: 'Perhitungan rumus diskon mengolah data masukan menjadi nilai baru.'
-      },
-      {
-        id: 'ipo-hitung-total',
-        label: 'Menghitung totalBayar = subtotal - diskon',
-        category: 'process',
-        reason: 'Penetapan nilai totalBayar merupakan bagian dari pengolahan data.'
-      },
-      {
-        id: 'ipo-struk',
-        label: 'Struk berisi subtotal, diskon, totalBayar, kembalian',
-        category: 'output',
-        reason: 'Struk transaksi adalah informasi hasil akhir yang ditampilkan kepada pengguna.'
+        reason: 'Mengurutkan langkah prosedur kerja operasional atau rekayasa merupakan ciri Process Flowchart.'
       }
     ],
 
@@ -67,470 +113,610 @@
       {
         id: 'terminator',
         name: 'Terminator',
-        shape: 'Oval',
-        colorLabel: 'Putih / Merah Muda',
-        functionText: 'Menandai titik awal dan akhir algoritma.',
+        shape: 'Oval / Kapsul',
+        categoryColor: 'Merah Muda (Rose)',
+        functionText: 'Menandai titik awal (Start) dan titik akhir (End) suatu diagram alir.',
         exampleText: 'MULAI, SELESAI',
-        tagClass: 'tag-terminator',
-        tip: 'Setiap flowchart wajib diawali satu Terminator MULAI dan diakhiri Terminator SELESAI.'
+        tip: 'Setiap diagram alir wajib diawali satu Terminator MULAI dan ditutup Terminator SELESAI.'
       },
       {
-        id: 'io',
-        name: 'Input / Output',
-        shape: 'Jajar Genjang',
-        colorLabel: 'Hijau',
-        functionText: 'Menerima data masukan atau menampilkan hasil.',
-        exampleText: 'INPUT subtotal, TAMPILKAN totalBayar',
-        tagClass: 'tag-io',
-        tip: 'Gunakan kata kerja jelas seperti INPUT / BACA untuk masukan, dan TAMPILKAN / CETAK untuk keluaran.'
+        id: 'flowline',
+        name: 'Flowline',
+        shape: 'Garis Berpanah',
+        categoryColor: 'Gelap / Slate',
+        functionText: 'Menghubungkan antar-simbol dan menunjukkan arah urutan aliran proses.',
+        exampleText: 'Panah berlabel Ya / Tidak',
+        tip: 'Seluruh garis penghubung wajib memiliki kepala panah yang jelas dan tidak saling bersilangan.'
       },
       {
         id: 'process',
         name: 'Process',
         shape: 'Persegi Panjang',
-        colorLabel: 'Biru',
-        functionText: 'Melakukan perhitungan rumus atau penetapan nilai.',
-        exampleText: 'diskon = subtotal * 0.20',
-        tagClass: 'tag-process',
-        tip: 'Semua operasi aritmetika dan assignment variabel ditulis di dalam persegi panjang.'
+        categoryColor: 'Biru (Blue)',
+        functionText: 'Menyatakan satu aktivitas, tindakan, atau pengolahan kerja langsung.',
+        exampleText: 'Buat diagram alir',
+        tip: 'Gunakan frasa kata kerja singkat (3–5 kata) untuk menggambarkan satu aktivitas operasional.'
+      },
+      {
+        id: 'io',
+        name: 'Input / Output (Data)',
+        shape: 'Jajar Genjang',
+        categoryColor: 'Hijau (Emerald)',
+        functionText: 'Menyatakan proses masukan (menerima data/bahan) atau keluaran (menampilkan/mengirim hasil).',
+        exampleText: 'INPUT draf prosedur',
+        tip: 'Bedakan dengan Document: Input/Output dipakai untuk data atau bahan prosedur secara umum.'
       },
       {
         id: 'decision',
         name: 'Decision',
         shape: 'Belah Ketupat',
-        colorLabel: 'Kuning',
-        functionText: 'Menguji syarat kondisi yang bercabang ke jalur Ya (True) dan Tidak (False).',
-        exampleText: 'subtotal >= 50000?',
-        tagClass: 'tag-decision',
-        tip: 'Selalu memiliki minimal 2 cabang keluar yang diberi label Ya dan Tidak secara tegas.'
+        categoryColor: 'Kuning (Amber)',
+        functionText: 'Menyatakan titik pemeriksaan/pertanyaan dengan jalur keluar berlabel jelas.',
+        exampleText: 'Sesuai standar?',
+        tip: 'Wajib memiliki label jalur keluar yang tegas, misalnya Ya dan Tidak.'
       },
       {
-        id: 'flowline',
-        name: 'Flowline',
-        shape: 'Garis Panah',
-        colorLabel: 'Hitam / Gelap',
-        functionText: 'Menunjukkan arah urutan eksekusi algoritma.',
-        exampleText: 'Panah berlabel Ya / Tidak',
-        tagClass: 'tag-process',
-        tip: 'Panah memperjelas alur eksekusi sehingga pembaca tidak bingung menentukan langkah berikutnya.'
+        id: 'preparation',
+        name: 'Preparation',
+        shape: 'Segi Enam (Heksagon)',
+        categoryColor: 'Ungu (Violet)',
+        functionText: 'Menyatakan langkah persiapan awal, penyiapan perangkat, templat, atau pengaturan sebelum aktivitas utama.',
+        exampleText: 'Siapkan templat Draw.io',
+        tip: 'Jangan memakai persegi panjang Process untuk langkah penyiapan templat atau perangkat awal.'
+      },
+      {
+        id: 'predefined',
+        name: 'Predefined Process',
+        shape: 'Persegi Panjang Bergaris Tepi Ganda',
+        categoryColor: 'Indigo',
+        functionText: 'Merujuk pada prosedur atau sub-diagram terpisah yang langkah detailnya sudah didefinisikan di tempat lain.',
+        exampleText: 'Jalankan audit checklist',
+        tip: 'Garis vertikal ganda di sisi kiri dan kanan menandakan sub-prosedur yang berdiri sendiri.'
+      },
+      {
+        id: 'document',
+        name: 'Document',
+        shape: 'Persegi Panjang Berdasar Gelombang',
+        categoryColor: 'Teal (Toska)',
+        functionText: 'Menyatakan dokumen tunggal (cetak atau berkas PDF/laporan) sebagai masukan atau keluaran.',
+        exampleText: 'Cetak dokumen PDF',
+        tip: 'Gunakan simbol ini khusus untuk berkas laporan, formulir cetak, atau dokumen PDF akhir.'
+      },
+      {
+        id: 'onpage',
+        name: 'On-page Connector',
+        shape: 'Lingkaran Kecil Berlabel Huruf',
+        categoryColor: 'Oranye (Orange)',
+        functionText: 'Menyambungkan aliran diagram yang terpisah pada halaman yang sama agar garis panah tidak panjang atau bersilangan.',
+        exampleText: 'A -> A',
+        tip: 'Pasangkan dua lingkaran berlabel huruf sama (misal A ke A) agar alur revisi tidak menabrak simbol lain.'
+      },
+      {
+        id: 'offpage',
+        name: 'Off-page Connector',
+        shape: 'Segilima Mengarah ke Bawah Berlabel Angka',
+        categoryColor: 'Oranye (Orange)',
+        functionText: 'Menyambungkan aliran diagram yang berlanjut ke halaman berbeda.',
+        exampleText: '1 -> 1',
+        tip: 'Gunakan label angka (misal 1) saat diagram alir terlalu panjang dan bersambung ke halaman berikutnya.'
       }
     ],
 
     symbolQuiz: [
       {
         id: 'sq1',
-        instruction: 'MULAI dan SELESAI',
-        answer: 'terminator',
-        explain: 'Titik awal dan akhir algoritma selalu memakai simbol Terminator (Oval).'
+        instruction: 'Siapkan templat Draw.io & panduan ISO 5807 sebelum menggambar',
+        answer: 'preparation',
+        explain: 'Penyiapan awal, templat, perangkat, atau pengaturan sebelum aktivitas utama memakai simbol Preparation (Segi Enam).'
       },
       {
         id: 'sq2',
-        instruction: 'INPUT subtotal dan TAMPILKAN totalBayar',
-        answer: 'io',
-        explain: 'Menerima masukan maupun menampilkan hasil keluaran memakai Input / Output (Jajar Genjang).'
+        instruction: 'Jalankan audit checklist (sub-prosedur terpisah yang detailnya ada di dokumen lain)',
+        answer: 'predefined',
+        explain: 'Pemanggilan prosedur atau sub-diagram terpisah memakai simbol Predefined Process (persegi panjang bergaris tepi ganda).'
       },
       {
         id: 'sq3',
-        instruction: 'diskon = subtotal * 0.20',
-        answer: 'process',
-        explain: 'Perhitungan rumus atau penetapan nilai variabel memakai simbol Process (Persegi Panjang).'
+        instruction: 'Cetak dokumen PDF laporan akhir prosedur',
+        answer: 'document',
+        explain: 'Keluaran atau masukan berupa dokumen tunggal (cetak/PDF/laporan) memakai simbol Document (berdasar gelombang).'
       },
       {
         id: 'sq4',
-        instruction: 'subtotal >= 50000?',
-        answer: 'decision',
-        explain: 'Pengujian kondisi Ya/Tidak memakai simbol Decision (Belah Ketupat).'
+        instruction: 'Menyambungkan jalur revisi ke langkah sebelumnya pada halaman yang sama tanpa garis bersilangan',
+        answer: 'onpage',
+        explain: 'Penyambungan aliran terpisah pada halaman yang sama memakai On-page Connector (lingkaran kecil berlabel huruf).'
       },
       {
         id: 'sq5',
-        instruction: 'Penghubung arah eksekusi berlabel Ya / Tidak',
-        answer: 'flowline',
-        explain: 'Arah urutan eksekusi dan label cabang ditunjukkan oleh Flowline (Garis Panah).'
+        instruction: 'Menyambungkan aliran diagram yang berlanjut ke halaman dokumen berikutnya',
+        answer: 'offpage',
+        explain: 'Penyambungan aliran ke halaman berbeda memakai Off-page Connector (segilima mengarah ke bawah berlabel angka).'
+      },
+      {
+        id: 'sq6',
+        instruction: 'Sesuai standar? (dengan jalur keluar Ya dan Tidak)',
+        answer: 'decision',
+        explain: 'Titik pemeriksaan/pertanyaan bercabang memakai simbol Decision (Belah Ketupat).'
+      },
+      {
+        id: 'sq7',
+        instruction: 'INPUT draf prosedur dari pengguna',
+        answer: 'io',
+        explain: 'Penerimaan masukan draf atau pengiriman data umum memakai Input / Output (Jajar Genjang).'
+      },
+      {
+        id: 'sq8',
+        instruction: 'Menandai titik MULAI dan SELESAI pada diagram alir',
+        answer: 'terminator',
+        explain: 'Titik awal dan titik akhir diagram selalu ditandai dengan Terminator (Oval / Kapsul).'
       }
     ],
 
-    sequentialSteps: [
+    layoutRules: [
       {
-        id: 'seq-1',
-        order: 1,
-        type: 'terminator',
-        typeLabel: 'Terminator (Oval)',
-        tagClass: 'tag-terminator',
-        text: 'MULAI'
+        id: 'flow-dir',
+        title: '1. Arah Aliran Konsisten',
+        summary: 'Susun aliran utama dari atas ke bawah (top-to-bottom) atau kiri ke kanan (left-to-right) secara seragam.',
+        badDesc: 'Arah alur bolak-balik acak: kanan, lalu naik ke kiri, lalu turun mendadak tanpa pola.',
+        goodDesc: 'Alur utama mengalir konsisten dari atas ke bawah dengan cabang samping yang terstruktur.'
       },
       {
-        id: 'seq-2',
-        order: 2,
-        type: 'io',
-        typeLabel: 'Input / Output',
-        tagClass: 'tag-io',
-        text: 'INPUT harga, jumlah, uangBayar'
+        id: 'no-cross',
+        title: '2. Bebas Garis Bersilangan',
+        summary: 'Hindari garis Flowline yang menabrak simbol atau saling menyilang. Gunakan On-page Connector (lingkaran berlabel huruf) bila alur perlu kembali ke langkah sebelumnya di halaman yang sama.',
+        badDesc: 'Panah kembali ditarik melintang menabrak 3 simbol di atasnya sehingga sulit dilacak.',
+        goodDesc: 'Alur revisi menggunakan pasangan On-page Connector berlabel huruf A -> A sehingga bersih tanpa silang.'
       },
       {
-        id: 'seq-3',
-        order: 3,
-        type: 'process',
-        typeLabel: 'Process',
-        tagClass: 'tag-process',
-        text: 'totalBayar = harga * jumlah'
+        id: 'concise-label',
+        title: '3. Label Ringkas & Padat (3–5 Kata)',
+        summary: 'Tulis instruksi di dalam simbol menggunakan frasa kata kerja singkat (3–5 kata), bukan kalimat panjang berbentuk paragraf.',
+        badDesc: 'Paragraf panjang: "Siswa duduk di lab lalu membuka komputer dan menyiapkan lembar kerja..."',
+        goodDesc: 'Frasa singkat & jelas: "Siapkan templat & panduan" (3–4 kata kerja aktif).'
       },
       {
-        id: 'seq-4',
-        order: 4,
-        type: 'process',
-        typeLabel: 'Process',
-        tagClass: 'tag-process',
-        text: 'kembalian = uangBayar - totalBayar'
+        id: 'decision-label',
+        title: '4. Kejelasan Jalur Keputusan',
+        summary: 'Setiap jalur keluar dari simbol Decision wajib diberi label tegas (misalnya Ya dan Tidak).',
+        badDesc: 'Dua panah keluar dari belah ketupat tanpa tulisan Ya atau Tidak sehingga pembaca menebak-nebak.',
+        goodDesc: 'Kedua panah keluar Decision diberi label tegas "Ya" dan "Tidak".'
       },
       {
-        id: 'seq-5',
-        order: 5,
-        type: 'io',
-        typeLabel: 'Input / Output',
-        tagClass: 'tag-io',
-        text: 'TAMPILKAN totalBayar, kembalian'
-      },
-      {
-        id: 'seq-6',
-        order: 6,
-        type: 'terminator',
-        typeLabel: 'Terminator (Oval)',
-        tagClass: 'tag-terminator',
-        text: 'SELESAI'
+        id: 'grid-terminator',
+        title: '5. Proporsi, Grid & Terminator',
+        summary: 'Gunakan ukuran simbol yang proporsional, sejajar pada grid, serta diawali dan diakhiri dengan simbol Terminator.',
+        badDesc: 'Ukuran simbol tidak seragam, miring dari sumbu grid, dan tidak ditutup Terminator SELESAI.',
+        goodDesc: 'Simbol sejajar rapi di sumbu grid, proporsional, dan ditutup Terminator MULAI hingga SELESAI.'
       }
     ],
 
-    traceDiscountCases: [
+    layoutQuiz: [
       {
-        no: 1,
-        subtotal: 20000,
-        reason: 'Di bawah batas 10%',
-        expectedDiskon: 0,
-        expectedTotal: 20000,
-        pathText: 'subtotal >= 50.000? (Tidak) -> subtotal >= 25.000? (Tidak) -> diskon = 0 -> totalBayar = Rp20.000'
+        id: 'lq1',
+        caseTitle: 'Kasus A: Teks dalam kotak Process berbunyi: "Siswa duduk di lab PPLG lalu menyalakan komputer dan membuka Draw.io untuk membaca panduan standar ISO 5807."',
+        options: [
+          { id: 'ok', text: 'Sudah sesuai kaidah tata letak profesional' },
+          { id: 'concise', text: 'Melanggar kaidah Label Ringkas (teks berbentuk paragraf, seharusnya 3–5 kata)' },
+          { id: 'cross', text: 'Melanggar kaidah Garis Bersilangan' }
+        ],
+        correct: 'concise',
+        explain: 'Label di dalam simbol wajib ringkas dan padat (3–5 kata kerja), bukan kalimat panjang berbentuk paragraf.'
       },
       {
-        no: 2,
-        subtotal: 24500,
-        reason: 'Tepat di bawah batas 10%',
-        expectedDiskon: 0,
-        expectedTotal: 24500,
-        pathText: 'subtotal >= 50.000? (Tidak) -> subtotal >= 25.000? (Tidak) -> diskon = 0 -> totalBayar = Rp24.500'
+        id: 'lq2',
+        caseTitle: 'Kasus B: Garis kembali dari langkah "Perbaiki diagram" ditarik panjang ke atas hingga menabrak dan memotong 3 simbol di jalur utama.',
+        options: [
+          { id: 'ok', text: 'Sudah sesuai kaidah tata letak profesional' },
+          { id: 'dir', text: 'Melanggar kaidah Arah Aliran Konsisten' },
+          { id: 'cross', text: 'Melanggar kaidah Bebas Garis Bersilangan (seharusnya pakai On-page Connector)' }
+        ],
+        correct: 'cross',
+        explain: 'Gunakan pasangan On-page Connector (lingkaran berlabel huruf) untuk mengembalikan alur di halaman yang sama tanpa menabrak simbol.'
       },
       {
-        no: 3,
-        subtotal: 25000,
-        reason: 'Tepat pada batas 10%',
-        expectedDiskon: 2500,
-        expectedTotal: 22500,
-        pathText: 'subtotal >= 50.000? (Tidak) -> subtotal >= 25.000? (Ya) -> diskon = 25.000 * 0.10 = Rp2.500 -> totalBayar = Rp22.500'
+        id: 'lq3',
+        caseTitle: 'Kasus C: Simbol Decision "Sesuai standar?" memiliki satu panah ke bawah dan satu panah ke kanan, tetapi keduanya polos tanpa label teks.',
+        options: [
+          { id: 'decision', text: 'Melanggar kaidah Kejelasan Jalur Keputusan (tidak ada label Ya / Tidak)' },
+          { id: 'grid', text: 'Melanggar kaidah Proporsi Grid' },
+          { id: 'ok', text: 'Sudah sesuai kaidah tata letak profesional' }
+        ],
+        correct: 'decision',
+        explain: 'Setiap jalur keluar dari simbol Decision wajib diberi label tegas seperti Ya dan Tidak.'
       },
       {
-        no: 4,
-        subtotal: 49500,
-        reason: 'Tepat di bawah batas 20%',
-        expectedDiskon: 4950,
-        expectedTotal: 44550,
-        pathText: 'subtotal >= 50.000? (Tidak) -> subtotal >= 25.000? (Ya) -> diskon = 49.500 * 0.10 = Rp4.950 -> totalBayar = Rp44.550'
+        id: 'lq4',
+        caseTitle: 'Kasus D: Diagram alir dimulai dengan Oval "MULAI", mengalir rapi dari atas ke bawah sejajar grid, setiap simbol berisi 3 kata, dan ditutup Oval "SELESAI".',
+        options: [
+          { id: 'concise', text: 'Melanggar kaidah Label Ringkas' },
+          { id: 'ok', text: 'Sudah sesuai seluruh kaidah tata letak profesional' },
+          { id: 'decision', text: 'Melanggar kaidah Kejelasan Jalur Keputusan' }
+        ],
+        correct: 'ok',
+        explain: 'Tepat! Diagram sudah memenuhi konsistensi arah atas-ke-bawah, keselarasan grid, label 3 kata, dan Terminator lengkap.'
       },
       {
-        no: 5,
-        subtotal: 50000,
-        reason: 'Tepat pada batas 20%',
-        expectedDiskon: 10000,
-        expectedTotal: 40000,
-        pathText: 'subtotal >= 50.000? (Ya) -> diskon = 50.000 * 0.20 = Rp10.000 -> totalBayar = Rp40.000'
-      },
-      {
-        no: 6,
-        subtotal: 60000,
-        reason: 'Di atas batas 20%',
-        expectedDiskon: 12000,
-        expectedTotal: 48000,
-        pathText: 'subtotal >= 50.000? (Ya) -> diskon = 60.000 * 0.20 = Rp12.000 -> totalBayar = Rp48.000'
+        id: 'lq5',
+        caseTitle: 'Kasus E: Diagram memiliki panah yang kadang mengalir ke bawah, lalu berbelok ke kiri, naik lagi tanpa konektor, dan berakhir di kotak Process tanpa Terminator SELESAI.',
+        options: [
+          { id: 'ok', text: 'Sudah sesuai kaidah tata letak profesional' },
+          { id: 'dir-term', text: 'Melanggar Arah Aliran Konsisten & kelengkapan Terminator SELESAI' },
+          { id: 'concise', text: 'Hanya melanggar batas 3–5 kata' }
+        ],
+        correct: 'dir-term',
+        explain: 'Alur utama wajib mengalir konsisten (atas-ke-bawah atau kiri-ke-kanan) serta diawali dan diakhiri Terminator.'
       }
     ],
 
-    tracePaymentCases: [
+    clinicViolations: [
       {
-        id: 'pay-1',
-        totalBayar: 40000,
-        uangBayar: 35000,
-        expectedCond: 'False',
-        expectedStatus: 'Uang Kurang',
-        expectedAmount: 5000
+        id: 'v1',
+        num: 1,
+        shortTitle: '1. Tanpa Terminator MULAI',
+        title: 'Pelanggaran 1: Tidak Diawali Simbol Terminator (MULAI)',
+        draftIssue: 'Draf langsung dimulai dengan langkah persiapan tanpa titik awal resmi sehingga pembaca tidak tahu di mana prosedur dimulai.',
+        options: [
+          { id: 'a', text: 'Tambahkan simbol Terminator (Oval/Kapsul) bertuliskan MULAI di paling atas diagram.', correct: true },
+          { id: 'b', text: 'Tambahkan simbol Document bertuliskan MULAI di paling atas.', correct: false },
+          { id: 'c', text: 'Ganti langkah pertama menjadi Off-page Connector angka 1.', correct: false }
+        ],
+        fixExplain: 'Setiap diagram alir standar ISO 5807 wajib diawali simbol Terminator (Oval/Kapsul) berlabel MULAI.'
       },
       {
-        id: 'pay-2',
-        totalBayar: 40000,
-        uangBayar: 40000,
-        expectedCond: 'True',
-        expectedStatus: 'Kembalian',
-        expectedAmount: 0
+        id: 'v2',
+        num: 2,
+        shortTitle: '2. Garis Tanpa Panah',
+        title: 'Pelanggaran 2: Garis Penghubung Tanpa Kepala Anak Panah',
+        draftIssue: 'Garis penghubung antar-simbol hanya berupa garis polos tanpa kepala panah, sehingga arah urutan eksekusi tidak jelas.',
+        options: [
+          { id: 'a', text: 'Hapus seluruh garis agar simbol berdiri sendiri-sendiri.', correct: false },
+          { id: 'b', text: 'Lengkapi seluruh garis Flowline dengan kepala anak panah yang menunjukkan arah aliran.', correct: true },
+          { id: 'c', text: 'Ubah warna garis menjadi kuning tanpa menambahkan panah.', correct: false }
+        ],
+        fixExplain: 'Standar ISO 5807 mewajibkan Flowline dilengkapi kepala panah yang menyambung rapi untuk mempertegas arah urutan prosedur.'
       },
       {
-        id: 'pay-3',
-        totalBayar: 40000,
-        uangBayar: 50000,
-        expectedCond: 'True',
-        expectedStatus: 'Kembalian',
-        expectedAmount: 10000
+        id: 'v3',
+        num: 3,
+        shortTitle: '3. Preparation & Teks Panjang',
+        title: 'Pelanggaran 3: Langkah Persiapan Pakai Process & Teks Paragraf',
+        draftIssue: 'Aktivitas "Siswa duduk di lab lalu membuka komputer dan menyiapkan lembar kerja serta membaca panduan standar ISO 5807..." memakai simbol Process dan terlalu panjang.',
+        options: [
+          { id: 'a', text: 'Pertahankan simbol Process dan tambahkan lebih banyak kalimat detail.', correct: false },
+          { id: 'b', text: 'Ubah menjadi simbol Preparation (Segi Enam) dengan label ringkas 3–5 kata: "Siapkan templat & panduan".', correct: true },
+          { id: 'c', text: 'Ubah menjadi simbol Decision (Belah Ketupat).', correct: false }
+        ],
+        fixExplain: 'Persiapan awal wajib memakai simbol Preparation (Segi Enam) dengan frasa kata kerja singkat 3–5 kata.'
+      },
+      {
+        id: 'v4',
+        num: 4,
+        shortTitle: '4. Masukan Pakai Process',
+        title: 'Pelanggaran 4: Penerimaan Draf Memakai Simbol Process',
+        draftIssue: 'Penerimaan draf narasi prosedur dari guru/klien digambar memakai persegi panjang Process, padahal merupakan masukan data/bahan.',
+        options: [
+          { id: 'a', text: 'Ubah menjadi simbol Input/Output (Jajar Genjang) berlabel "INPUT draf prosedur".', correct: true },
+          { id: 'b', text: 'Ubah menjadi simbol Terminator berlabel "DRAF".', correct: false },
+          { id: 'c', text: 'Ubah menjadi lingkaran On-page Connector.', correct: false }
+        ],
+        fixExplain: 'Menerima masukan draf prosedur adalah aktivitas input sehingga harus memakai simbol Input/Output (Jajar Genjang).'
+      },
+      {
+        id: 'v5',
+        num: 5,
+        shortTitle: '5. Aktivitas Pakai I/O',
+        title: 'Pelanggaran 5: Menggambar Diagram Pakai Simbol Input/Output',
+        draftIssue: 'Aktivitas menggambar diagram alir di Draw.io justru diletakkan di dalam simbol Jajar Genjang (Input/Output).',
+        options: [
+          { id: 'a', text: 'Ubah menjadi simbol Document karena hasilnya gambar.', correct: false },
+          { id: 'b', text: 'Ubah menjadi simbol Process (Persegi Panjang) berlabel "Buat diagram alir".', correct: true },
+          { id: 'c', text: 'Ubah menjadi simbol Off-page Connector.', correct: false }
+        ],
+        fixExplain: 'Tindakan atau aktivitas kerja langsung (membuat diagram alir) wajib menggunakan simbol Process (Persegi Panjang).'
+      },
+      {
+        id: 'v6',
+        num: 6,
+        shortTitle: '6. Checklist Pakai Process Biasa',
+        title: 'Pelanggaran 6: Audit Checklist Memakai Simbol Process Biasa',
+        draftIssue: 'Pemanggilan prosedur pemeriksaan standar (Checklist ISO 5807) memakai Process biasa, padahal merujuk ke sub-prosedur terpisah.',
+        options: [
+          { id: 'a', text: 'Ubah menjadi simbol Predefined Process (garis tepi ganda) berlabel "Jalankan audit checklist".', correct: true },
+          { id: 'b', text: 'Ubah menjadi simbol Preparation.', correct: false },
+          { id: 'c', text: 'Hapus langkah audit agar diagram lebih pendek.', correct: false }
+        ],
+        fixExplain: 'Merujuk prosedur/sub-diagram terpisah yang sudah didefinisikan di tempat lain wajib memakai Predefined Process (garis tepi ganda).'
+      },
+      {
+        id: 'v7',
+        num: 7,
+        shortTitle: '7. Decision Polos & Garis Nabrak',
+        title: 'Pelanggaran 7: Decision Tanpa Label & Garis Revisi Menabrak 3 Simbol',
+        draftIssue: 'Jalur keluar "Apakah sudah sesuai standar?" tidak berlabel Ya/Tidak, dan panah kembali dari perbaikan ditarik melintang menabrak 3 simbol di atasnya.',
+        options: [
+          { id: 'a', text: 'Biarkan garis menabrak simbol asalkan warnanya merah.', correct: false },
+          { id: 'b', text: 'Beri label tegas "Ya" & "Tidak" pada Decision, lalu pakai On-page Connector (A -> A) untuk jalur revisi.', correct: true },
+          { id: 'c', text: 'Ganti Decision dengan Jajar Genjang agar tidak perlu label cabang.', correct: false }
+        ],
+        fixExplain: 'Decision wajib berlabel Ya/Tidak, dan jalur balik pada halaman sama harus memakai On-page Connector A agar bebas garis bersilangan.'
+      },
+      {
+        id: 'v8',
+        num: 8,
+        shortTitle: '8. PDF Pakai Process & Tanpa SELESAI',
+        title: 'Pelanggaran 8: Keluaran PDF Pakai Process & Tanpa Terminator SELESAI',
+        draftIssue: 'Keluaran berkas PDF memakai simbol Process biasa, lalu diagram berhenti begitu saja tanpa ditutup Terminator SELESAI.',
+        options: [
+          { id: 'a', text: 'Ubah keluaran PDF menjadi simbol Document (berdasar gelombang) dan tutup dengan Terminator SELESAI.', correct: true },
+          { id: 'b', text: 'Ubah keluaran PDF menjadi simbol Preparation tanpa Terminator.', correct: false },
+          { id: 'c', text: 'Tambahkan panah kembali ke MULAI agar tidak pernah berhenti.', correct: false }
+        ],
+        fixExplain: 'Keluaran berupa berkas PDF tunggal memakai simbol Document, dan akhir prosedur wajib ditutup Terminator (Oval) SELESAI.'
       }
     ],
 
-    bugCases: [
-      {
-        id: 'bug-1',
-        shortTitle: '1. Urutan proses terbalik',
-        title: 'Bug 1: Urutan proses terbalik',
-        testDesc: 'Uji dengan subtotal = Rp50.000 (seharusnya mendapat diskon 20% = Rp10.000).',
-        buggyOutput: 'diskon = Rp10.000, tetapi totalBayar = Rp50.000!',
-        expectedOutput: 'diskon = Rp10.000 dan totalBayar = Rp40.000',
-        impact: 'Dampak: Pembeli tetap membayar penuh karena totalBayar dihitung sebelum diskon bernilai (masih 0).',
-        options: [
-          {
-            id: 'a',
-            text: 'Letakkan perhitungan totalBayar = subtotal - diskon setelah penggabungan cabang diskon.',
-            correct: true
-          },
-          {
-            id: 'b',
-            text: 'Ubah rumus diskon menjadi subtotal * 0.25.',
-            correct: false
-          },
-          {
-            id: 'c',
-            text: 'Pindahkan INPUT subtotal ke bagian paling akhir sebelum SELESAI.',
-            correct: false
-          }
-        ],
-        fixExplain: 'Tepat! totalBayar bergantung pada nilai diskon, sehingga wajib dihitung setelah semua cabang diskon digabungkan kembali.'
-      },
-      {
-        id: 'bug-2',
-        shortTitle: '2. Urutan syarat terbalik',
-        title: 'Bug 2: Urutan syarat terbalik',
-        testDesc: 'Uji dengan subtotal = Rp60.000 (seharusnya masuk promo >= 50.000 dengan diskon 20%).',
-        buggyOutput: 'diskon = Rp6.000 (10%), totalBayar = Rp54.000!',
-        expectedOutput: 'diskon = Rp12.000 (20%), totalBayar = Rp48.000',
-        impact: 'Dampak: Belanja Rp60.000 terjebak di syarat pertama (>= 25.000) dan hanya mendapat diskon 10%.',
-        options: [
-          {
-            id: 'a',
-            text: 'Hapus syarat subtotal >= 25.000 dari diagram.',
-            correct: false
-          },
-          {
-            id: 'b',
-            text: 'Urutkan syarat percabangan dari batas tertinggi (>= 50.000) ke terendah (>= 25.000).',
-            correct: true
-          },
-          {
-            id: 'c',
-            text: 'Ganti simbol Decision menjadi Process.',
-            correct: false
-          }
-        ],
-        fixExplain: 'Benar! Pada percabangan bertingkat, nilai batas tertinggi (>= 50.000) harus diuji lebih dulu agar tidak tertangkap oleh syarat yang lebih rendah.'
-      },
-      {
-        id: 'bug-3',
-        shortTitle: '3. Salah operator batas',
-        title: 'Bug 3: Salah operator batas (> vs >=)',
-        testDesc: 'Uji tepat pada nilai batas subtotal = Rp50.000 (aturan: minimal belanja Rp50.000 diskon 20%).',
-        buggyOutput: 'diskon = Rp5.000 (10%), totalBayar = Rp45.000!',
-        expectedOutput: 'diskon = Rp10.000 (20%), totalBayar = Rp40.000',
-        impact: 'Dampak: Belanja tepat Rp50.000 gagal memenuhi syarat "> 50000" sehingga turun ke diskon 10%.',
-        options: [
-          {
-            id: 'a',
-            text: 'Gunakan operator >= (subtotal >= 50000?) untuk kata "minimal" atau "paling sedikit".',
-            correct: true
-          },
-          {
-            id: 'b',
-            text: 'Gunakan operator == agar hanya Rp50.000 yang mendapat diskon.',
-            correct: false
-          },
-          {
-            id: 'c',
-            text: 'Ubah angka 50000 menjadi 40000 tanpa mengganti operator.',
-            correct: false
-          }
-        ],
-        fixExplain: 'Tepat! Kata kunci "minimal" atau "paling sedikit" berarti nilai batas ikut masuk, sehingga wajib memakai operator >=.'
-      },
-      {
-        id: 'bug-4',
-        shortTitle: '4. Cabang tidak saling meniadakan',
-        title: 'Bug 4: Cabang tidak saling meniadakan',
-        testDesc: 'Uji dengan subtotal = Rp50.000 pada diagram di mana panah Ya dari Decision 1 masih mengalir ke Decision 2.',
-        buggyOutput: 'diskon awal Rp10.000 lalu tertimpa menjadi Rp5.000 (10%)!',
-        expectedOutput: 'diskon = Rp10.000 (20%) dan totalBayar = Rp40.000',
-        impact: 'Dampak: Diskon 20% yang sudah dihitung tertimpa oleh proses diskon 10% di bawahnya.',
-        options: [
-          {
-            id: 'a',
-            text: 'Arahkan panah keluar dari diskon = subtotal * 0.20 langsung ke titik penggabungan akhir (sebelum totalBayar).',
-            correct: true
-          },
-          {
-            id: 'b',
-            text: 'Tambahkan proses baru untuk mengalikan diskon dua kali.',
-            correct: false
-          },
-          {
-            id: 'c',
-            text: 'Gabungkan kedua belah ketupat menjadi satu teks tanpa panah.',
-            correct: false
-          }
-        ],
-        fixExplain: 'Benar! Cabang IF–ELSE IF–ELSE harus saling meniadakan (mutually exclusive): setelah memilih satu cabang, alur langsung menuju titik penggabungan akhir.'
-      },
-      {
-        id: 'bug-5',
-        shortTitle: '5. Panah True/False tertukar',
-        title: 'Bug 5: Panah Ya (True) dan Tidak (False) tertukar',
-        testDesc: 'Uji transaksi dengan totalBayar = Rp40.000 dan uangBayar = Rp35.000 (uang kurang).',
-        buggyOutput: 'Masuk jalur hitung kembalian: "Kembalian Rp-5.000"!',
-        expectedOutput: 'Masuk jalur Tidak: "Uang Kurang Rp5.000"',
-        impact: 'Dampak: Transaksi dengan uang kurang malah lolos dianggap cukup dan menghasilkan kembalian negatif.',
-        options: [
-          {
-            id: 'a',
-            text: 'Hapus pengecekan uangBayar >= totalBayar?.',
-            correct: false
-          },
-          {
-            id: 'b',
-            text: 'Telusuri ulang dan tukar kembali label/arah panah Ya (kembalian) dan Tidak (Uang Kurang) dari Decision.',
-            correct: true
-          },
-          {
-            id: 'c',
-            text: 'Ubah teks SELESAI menjadi MULAI.',
-            correct: false
-          }
-        ],
-        fixExplain: 'Tepat! Ketika uangBayar >= totalBayar bernilai Ya (True), barulah kembalian dihitung; jika Tidak (False), sistem menghitung kekurangan.'
-      }
-    ],
-
-    koperasiSlots: [
+    redesignSlots: [
       {
         id: 'slot1',
-        label: 'Blok Decision 1 (Syarat Promo Tertinggi)',
-        correct: 'subtotal >= 40000?',
+        label: 'Blok 2 — Persiapan Awal (Segi Enam)',
+        correct: 'Preparation: Siapkan templat & panduan',
         choices: [
-          'subtotal >= 40000?',
-          'subtotal >= 20000?',
-          'subtotal > 40000?'
+          'Preparation: Siapkan templat & panduan',
+          'Process: Siswa duduk lalu siapkan lembar kerja',
+          'Document: Siapkan templat & panduan'
         ]
       },
       {
         id: 'slot2',
-        label: 'Blok Process Cabang Ya (Promo 1)',
-        correct: 'diskon = subtotal * 0.15',
+        label: 'Blok 3 — Masukan Draf (Jajar Genjang)',
+        correct: 'Input/Output: INPUT draf prosedur',
         choices: [
-          'diskon = subtotal * 0.15',
-          'diskon = subtotal * 0.05',
-          'diskon = subtotal * 0.20'
+          'Process: INPUT draf prosedur',
+          'Input/Output: INPUT draf prosedur',
+          'Decision: INPUT draf prosedur'
         ]
       },
       {
         id: 'slot3',
-        label: 'Blok Decision 2 (Syarat Promo Kedua)',
-        correct: 'subtotal >= 20000?',
+        label: 'Blok 5 — Sub-prosedur Cek (Garis Tepi Ganda)',
+        correct: 'Predefined Process: Jalankan audit checklist',
         choices: [
-          'subtotal >= 20000?',
-          'subtotal >= 40000?',
-          'subtotal < 20000?'
+          'Process: Jalankan audit checklist',
+          'Predefined Process: Jalankan audit checklist',
+          'Preparation: Jalankan audit checklist'
         ]
       },
       {
         id: 'slot4',
-        label: 'Blok Process Cabang Ya (Promo 2)',
-        correct: 'diskon = subtotal * 0.05',
+        label: 'Blok 7 — Penghubung Revisi Halaman Sama',
+        correct: 'On-page Connector: A',
         choices: [
-          'diskon = subtotal * 0.05',
-          'diskon = subtotal * 0.15',
-          'diskon = 0'
+          'On-page Connector: A',
+          'Off-page Connector: 1',
+          'Terminator: SELESAI'
         ]
+      },
+      {
+        id: 'slot5',
+        label: 'Blok 8 — Keluaran Berkas PDF (Gelombang)',
+        correct: 'Document: Cetak dokumen PDF',
+        choices: [
+          'Input/Output: Cetak dokumen PDF',
+          'Process: Cetak dokumen PDF',
+          'Document: Cetak dokumen PDF'
+        ]
+      }
+    ],
+
+    checklistItems: [
+      {
+        id: 'chk-1',
+        num: 1,
+        text: 'Diagram memiliki judul jelas dan jenis flowchart sesuai tujuan dokumentasi.',
+        highlightNodes: ['title-banner'],
+        hint: 'Pastikan judul prosedur & kategori (misal: Process Flowchart) tercantum jelas di bagian atas.'
+      },
+      {
+        id: 'chk-2',
+        num: 2,
+        text: 'Diawali dan diakhiri dengan simbol Terminator (oval/kapsul).',
+        highlightNodes: ['start', 'end'],
+        hint: 'Titik MULAI dan SELESAI menggunakan bentuk kapsul/oval.'
+      },
+      {
+        id: 'chk-3',
+        num: 3,
+        text: 'Simbol Preparation, Input/Output, Process, dan Document digunakan tepat sesuai fungsinya.',
+        highlightNodes: ['prep', 'io', 'proc', 'doc'],
+        hint: 'Heksagon untuk persiapan, jajar genjang untuk input, persegi panjang untuk proses, gelombang untuk PDF.'
+      },
+      {
+        id: 'chk-4',
+        num: 4,
+        text: 'Pemanggilan prosedur terpisah menggunakan simbol Predefined Process (garis tepi ganda).',
+        highlightNodes: ['predef'],
+        hint: 'Langkah "Jalankan audit checklist" memakai persegi panjang bergaris tepi ganda.'
+      },
+      {
+        id: 'chk-5',
+        num: 5,
+        text: 'Simbol Decision memiliki label arah keluar yang jelas (Ya/Tidak).',
+        highlightNodes: ['dec'],
+        hint: 'Setiap cabang keluar belah ketupat wajib berlabel Ya dan Tidak.'
+      },
+      {
+        id: 'chk-6',
+        num: 6,
+        text: 'Seluruh Flowline dilengkapi kepala anak panah yang menyambung rapi tanpa garis putus.',
+        highlightNodes: ['start', 'prep', 'io', 'proc', 'predef', 'dec', 'doc', 'end'],
+        hint: 'Semua garis penghubung memiliki ujung panah tegas menuju node berikutnya.'
+      },
+      {
+        id: 'chk-7',
+        num: 7,
+        text: 'Tidak ada garis Flowline yang saling bersilangan menabrak simbol (menggunakan On-page Connector bila perlu).',
+        highlightNodes: ['conn-in', 'conn-out', 'revisi'],
+        hint: 'Jalur revisi kembali menggunakan pasangan lingkaran On-page Connector A.'
+      },
+      {
+        id: 'chk-8',
+        num: 8,
+        text: 'Arah aliran utama konsisten (atas-ke-bawah atau kiri-ke-kanan).',
+        highlightNodes: ['start', 'prep', 'io', 'proc', 'predef', 'dec', 'doc', 'end'],
+        hint: 'Tulang punggung prosedur mengalir lurus dari atas ke bawah.'
+      },
+      {
+        id: 'chk-9',
+        num: 9,
+        text: 'Teks di dalam setiap simbol singkat, padat (3–5 kata), tidak ambigu, dan mudah terbaca.',
+        highlightNodes: ['prep', 'io', 'proc', 'predef', 'dec', 'revisi', 'doc'],
+        hint: 'Setiap blok memakai frasa kata kerja singkat 3–5 kata.'
+      },
+      {
+        id: 'chk-10',
+        num: 10,
+        text: 'Ukuran simbol proporsional, sejajar pada grid, dan siap diekspor ke format PNG/PDF.',
+        highlightNodes: ['start', 'prep', 'io', 'proc', 'predef', 'dec', 'doc', 'end'],
+        hint: 'Seluruh node sejajar pada sumbu grid vertikal yang simetris dan rapi.'
+      }
+    ],
+
+    snippetAuditOptions: [
+      {
+        id: 'sa-1',
+        text: 'Tidak ada simbol Terminator (MULAI dan SELESAI).',
+        isViolation: true,
+        explain: 'Benar! Potongan diagram langsung masuk ke jajar genjang dan berhenti tanpa Terminator MULAI maupun SELESAI.'
+      },
+      {
+        id: 'sa-2',
+        text: 'Simbol jajar genjang (Input/Output) keliru dipakai untuk aktivitas Process ("Susun tata letak simbol").',
+        isViolation: true,
+        explain: 'Benar! Menyusun tata letak simbol adalah aktivitas pengerjaan (Process), bukan input/output data.'
+      },
+      {
+        id: 'sa-3',
+        text: 'Garis penghubung tidak memiliki kepala anak panah (Flowline).',
+        isViolation: true,
+        explain: 'Benar! Garis penghubung polos tanpa panah melanggar aturan kejelasan arah Flowline ISO 5807.'
+      },
+      {
+        id: 'sa-4',
+        text: 'Simbol belah ketupat (Decision) keliru dipakai untuk keluaran berkas Document ("Cetak PDF Final").',
+        isViolation: true,
+        explain: 'Benar! "Cetak PDF Final" adalah keluaran dokumen tunggal sehingga seharusnya memakai simbol Document, bukan Decision.'
+      },
+      {
+        id: 'sa-5',
+        text: 'Seharusnya memakai Off-page Connector angka 1 di antara kedua simbol tersebut.',
+        isViolation: false,
+        explain: 'Bukan pelanggaran yang relevan: kedua langkah berada pada halaman yang sama dan berurutan langsung.'
+      },
+      {
+        id: 'sa-6',
+        text: 'Label "Susun tata letak simbol di Draw.io" wajib diperpanjang menjadi satu paragraf lengkap.',
+        isViolation: false,
+        explain: 'Justru keliru! Kaidah ISO 5807 menganjurkan label singkat 3–5 kata, bukan paragraf panjang.'
       }
     ],
 
     finalQuiz: [
       {
         id: 'fq1',
-        question: '1. Dalam pemetaan IPO kasus Kasir Kantin Sekolah, manakah yang termasuk komponen Process?',
+        question: '1. Dalam bidang PPLG, manakah yang termasuk tiga fungsi utama flowchart standar ISO 5807:1985?',
         options: [
-          'harga satuan dan jumlah barang yang dibeli',
-          'Menghitung diskon = subtotal * 0.20 dan menguji syarat promo',
-          'Struk berisi subtotal, diskon, totalBayar, dan kembalian',
-          'Uang tunai yang diserahkan pembeli'
+          'Menghitung pajak otomatis, menyimpan sandi pengguna, dan mengganti server',
+          'Alat dokumentasi standar, media komunikasi tim & stakeholder, dan alat audit prosedur',
+          'Compiler kode sumber, basis data relasional, dan antarmuka jaringan',
+          'Pengganti desain UI, penguji performa RAM, dan pencetak kode program'
         ],
         correctIndex: 1,
-        explain: 'Menghitung rumus dan menguji syarat kondisi termasuk Process, sedangkan harga/jumlah/uangBayar adalah Input dan struk adalah Output.'
+        explain: 'Flowchart berfungsi sebagai alat dokumentasi standar, media komunikasi antar-tim/stakeholder, dan alat audit prosedur sebelum sistem dibangun.'
       },
       {
         id: 'fq2',
-        question: '2. Simbol flowchart apa yang digunakan untuk menguji kondisi subtotal >= 50000? dengan cabang Ya dan Tidak?',
+        question: '2. Sebuah tim PPLG ingin mendokumentasikan alur perpindahan formulir cetak peminjaman alat lab dari siswa ke laboran hingga diarsipkan. Jenis flowchart apa yang paling tepat?',
         options: [
-          'Terminator (Oval)',
-          'Input / Output (Jajar Genjang)',
-          'Process (Persegi Panjang)',
-          'Decision (Belah Ketupat)'
+          'Program Flowchart',
+          'Schematic Flowchart',
+          'Document Flowchart',
+          'System Flowchart'
         ],
-        correctIndex: 3,
-        explain: 'Decision (Belah Ketupat) digunakan untuk menguji syarat kondisi bercabang Ya (True) dan Tidak (False).'
+        correctIndex: 2,
+        explain: 'Document Flowchart digunakan untuk melacak perpindahan dokumen atau formulir (cetak maupun digital) antar-bagian atau peran.'
       },
       {
         id: 'fq3',
-        question: '3. Mengapa pada alur sekuensial kasir reguler langkah kembalian = uangBayar - totalBayar tidak boleh diletakkan di atas totalBayar = harga * jumlah?',
+        question: '3. Simbol standar ISO 5807 manakah yang paling tepat untuk langkah "Siapkan templat Draw.io dan panduan standar"?',
         options: [
-          'Karena kembalian harus dihitung sebelum input dibaca',
-          'Karena variabel totalBayar belum memiliki nilai sebelum dihitung lebih dulu',
-          'Karena simbol Process tidak boleh berdekatan',
-          'Karena warna simbol Input berbeda dengan Process'
+          'Preparation (Segi enam / Heksagon)',
+          'Input / Output (Jajar genjang)',
+          'Predefined Process (Persegi panjang garis ganda)',
+          'Decision (Belah ketupat)'
         ],
-        correctIndex: 1,
-        explain: 'Variabel harus sudah memiliki nilai dari Input atau Process sebelumnya sebelum dipakai pada perhitungan lain.'
+        correctIndex: 0,
+        explain: 'Langkah persiapan awal, penyiapan perangkat, templat, atau pengaturan sebelum aktivitas utama wajib memakai simbol Preparation (Segi enam).'
       },
       {
         id: 'fq4',
-        question: '4. Pada kasus Promo Diskon Kantin (>= Rp50.000 diskon 20%, >= Rp25.000 diskon 10%), berapa diskon dan totalBayar untuk subtotal = Rp50.000?',
+        question: '4. Mengapa langkah "Jalankan audit checklist" pada studi kasus Lab PPLG digambarkan menggunakan persegi panjang bergaris tepi ganda?',
         options: [
-          'Diskon Rp5.000, totalBayar Rp45.000',
-          'Diskon Rp10.000, totalBayar Rp40.000',
-          'Diskon Rp0, totalBayar Rp50.000',
-          'Diskon Rp15.000, totalBayar Rp35.000'
+          'Karena itu merupakan keluaran berkas PDF final',
+          'Karena itu merujuk pada prosedur atau sub-diagram terpisah (Predefined Process)',
+          'Karena semua langkah pemeriksaan selalu berbentuk garis tepi ganda',
+          'Karena berfungsi menyambung halaman yang berbeda'
         ],
         correctIndex: 1,
-        explain: 'Rp50.000 tepat memenuhi batas >= Rp50.000 sehingga mendapat diskon 20% (Rp10.000) dan totalBayar menjadi Rp40.000.'
+        explain: 'Predefined Process (persegi panjang bergaris tepi ganda) merujuk pada sub-prosedur terpisah yang detailnya sudah didefinisikan di tempat lain.'
       },
       {
         id: 'fq5',
-        question: '5. Jika seorang siswa membuat syarat >= 25.000 di atas syarat >= 50.000, kesalahan apa yang terjadi ketika pembeli berbelanja Rp60.000?',
+        question: '5. Pada halaman yang sama, jalur revisi dari "Perbaiki diagram" perlu kembali ke "Jalankan audit checklist" tanpa garis yang menabrak simbol lain. Simbol apa yang digunakan?',
         options: [
-          'Pembeli tetap mendapat diskon 20%',
-          'Pembeli tidak mendapat diskon sama sekali',
-          'Pembeli terjebak di cabang pertama dan hanya mendapat diskon 10%',
-          'Program berhenti di simbol Terminator'
+          'Off-page Connector (segilima berlabel angka)',
+          'Terminator (oval berlabel MULAI)',
+          'On-page Connector (lingkaran kecil berlabel huruf berpasangan)',
+          'Document (persegi panjang berdasar gelombang)'
         ],
         correctIndex: 2,
-        explain: 'Ini adalah Bug Urutan Syarat Terbalik: Rp60.000 memenuhi >= 25.000 lebih dulu sehingga langsung masuk cabang diskon 10%.'
+        explain: 'On-page Connector (lingkaran kecil berlabel huruf, misal A -> A) menyambungkan alur terpisah pada halaman yang sama agar bebas garis bersilangan.'
       },
       {
         id: 'fq6',
-        question: '6. Pada studi kasus Koperasi Sekolah (minimal Rp40.000 diskon 15%, minimal Rp20.000 diskon 5%), jika subtotal = Rp40.000 dan uangBayar = Rp30.000, apa output akhirnya?',
+        question: '6. Berapa panjang label teks yang dianjurkan di dalam setiap simbol flowchart menurut kaidah keterbacaan profesional?',
         options: [
-          'Diskon Rp6.000, totalBayar Rp34.000 -> "Uang Kurang Rp4.000"',
-          'Diskon Rp2.000, totalBayar Rp38.000 -> "Uang Kurang Rp8.000"',
-          'Diskon Rp6.000, totalBayar Rp34.000 -> "Kembalian Rp4.000"',
-          'Diskon Rp0, totalBayar Rp40.000 -> "Uang Kurang Rp10.000"'
+          'Minimal 2 kalimat lengkap agar sangat detail',
+          'Frasa kata kerja singkat 3–5 kata',
+          'Satu paragraf utuh berisi langkah teknis',
+          'Hanya boleh 1 huruf tanpa kata kerja'
         ],
-        correctIndex: 0,
-        explain: 'Subtotal Rp40.000 mendapat diskon 15% = Rp6.000 sehingga totalBayar = Rp34.000. Karena uangBayar Rp30.000 < Rp34.000, hasilnya "Uang Kurang Rp4.000".'
+        correctIndex: 1,
+        explain: 'Kaidah tata letak profesional menyarankan penulisan frasa kata kerja singkat (3–5 kata) agar simbol ringkas, padat, dan mudah terbaca.'
+      },
+      {
+        id: 'fq7',
+        question: '7. Pada kasus keluaran akhir berupa berkas "Cetak dokumen PDF", simbol ISO 5807 apa yang wajib dipakai sebelum Terminator SELESAI?',
+        options: [
+          'Process (persegi panjang biasa)',
+          'Document (persegi panjang berdasar gelombang)',
+          'Preparation (heksagon)',
+          'Off-page Connector (segilima)'
+        ],
+        correctIndex: 1,
+        explain: 'Simbol Document (persegi panjang berdasar gelombang) menyatakan dokumen tunggal (cetak/PDF/laporan) sebagai masukan atau keluaran.'
+      },
+      {
+        id: 'fq8',
+        question: '8. Manakah pernyataan yang BENAR tentang perbedaan On-page Connector dan Off-page Connector?',
+        options: [
+          'On-page Connector berbentuk segilima berlabel angka untuk halaman berbeda',
+          'Off-page Connector berbentuk lingkaran berlabel huruf untuk halaman yang sama',
+          'On-page Connector berbentuk lingkaran berlabel huruf (halaman sama), sedangkan Off-page Connector berbentuk segilima berlabel angka (halaman berbeda)',
+          'Keduanya memiliki bentuk persegi panjang bergaris tepi ganda'
+        ],
+        correctIndex: 2,
+        explain: 'Sesuai katalog ISO 5807:1985, On-page Connector berupa lingkaran berlabel huruf (halaman sama) dan Off-page Connector berupa segilima mengarah ke bawah berlabel angka (halaman berbeda).'
       }
     ]
   };
