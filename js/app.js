@@ -50,7 +50,7 @@
       activeSimTimer = null;
     }
     var playBtn = document.getElementById('std-play-btn');
-    if (playBtn) playBtn.textContent = 'Jalankan Otomatis';
+    if (playBtn) playBtn.textContent = 'Putar Otomatis';
   }
 
   function shuffleArray(arr) {
@@ -160,7 +160,7 @@
         '<span class="type-ref-tag">' + t.shortTag + '</span>' +
         '</div>' +
         '<p class="type-ref-focus">' + t.focus + '</p>' +
-        '<p class="type-ref-ex"><strong>Contoh PPLG:</strong> ' + t.example + '</p>' +
+        '<p class="type-ref-ex"><strong>Contoh di PPLG:</strong> ' + t.example + '</p>' +
         '</div>'
       );
     }).join('');
@@ -267,7 +267,7 @@
       var unassigned = DATA.typeClassificationItems.filter(function (i) { return typeAssignments[i.id] === 'bank'; });
       if (unassigned.length > 0) {
         renderTypeClassification(false);
-        setFeedback(fb, 'info', 'Masih ada <strong>' + unassigned.length + ' skenario</strong> di bank soal. Pindahkan seluruhnya ke kategori jenis flowchart terlebih dahulu.');
+        setFeedback(fb, 'info', 'Masih ada <strong>' + unassigned.length + ' kartu kasus</strong> di atas. Pindahkan semuanya ke kotak jenis flowchart dulu ya!');
         return;
       }
 
@@ -284,9 +284,9 @@
       renderTypeClassification(true);
       if (correctCount === DATA.typeClassificationItems.length) {
         markModuleDone(1);
-        setFeedback(fb, 'success', '<strong>Sempurna! 5/5 skenario tepat.</strong> Anda menguasai perbedaan System, Program, Process, Document, dan Schematic Flowchart.');
+        setFeedback(fb, 'success', '<strong>Mantap! 5/5 kasus cocok semua.</strong> Kamu sudah paham beda System, Program, Process, Document, dan Schematic Flowchart.');
       } else {
-        setFeedback(fb, 'error', '<strong>Skor: ' + correctCount + '/5.</strong> Periksa penjelasan skenario yang bertanda merah:<ul style="margin:6px 0 0 18px;">' + wrongNotes.join('') + '</ul>');
+        setFeedback(fb, 'error', '<strong>Benar ' + correctCount + '/5.</strong> Cek lagi penjelasan kartu yang berwarna merah:<ul style="margin:6px 0 0 18px;">' + wrongNotes.join('') + '</ul>');
       }
     });
   }
@@ -322,10 +322,10 @@
       '<div class="symbol-detail-preview">' + SVG.renderSymbolIcon(current.id, true) + '</div>' +
       '<h3 style="margin-bottom:8px;">' + current.name + ' (' + current.shape + ')</h3>' +
       '<table class="symbol-meta-table">' +
-      '<tr><th>Warna UI</th><td>' + current.categoryColor + '</td></tr>' +
-      '<tr><th>Fungsi Standar</th><td>' + current.functionText + '</td></tr>' +
-      '<tr><th>Contoh Label</th><td><code>' + current.exampleText + '</code></td></tr>' +
-      '<tr><th>Catatan Praktis</th><td>' + current.tip + '</td></tr>' +
+      '<tr><th>Warna Kartu</th><td>' + current.categoryColor + '</td></tr>' +
+      '<tr><th>Kegunaan</th><td>' + current.functionText + '</td></tr>' +
+      '<tr><th>Contoh Teks</th><td><code>' + current.exampleText + '</code></td></tr>' +
+      '<tr><th>Cara Ingat</th><td>' + current.tip + '</td></tr>' +
       '</table>';
   }
 
@@ -386,9 +386,9 @@
     if (answeredCount === DATA.symbolQuiz.length) {
       if (correctCount === DATA.symbolQuiz.length) {
         markModuleDone(2);
-        setFeedback(fbEl, 'success', '<strong>Luar biasa! 8/8 simbol baku dikuasai.</strong> Modul 2 selesai.');
+        setFeedback(fbEl, 'success', '<strong>Keren! 8/8 simbol berhasil kamu tebak dengan benar.</strong> Modul 2 selesai!');
       } else {
-        setFeedback(fbEl, 'info', 'Skor Identifikasi Simbol: <strong>' + correctCount + '/8</strong>. Perbaiki pilihan yang bertanda merah untuk menuntaskan Modul 2.');
+        setFeedback(fbEl, 'info', 'Skor Tebak Simbol kamu: <strong>' + correctCount + '/8</strong>. Perbaiki pilihan yang masih merah supaya Modul 2 selesai.');
       }
     } else {
       hideFeedback(fbEl);
@@ -482,9 +482,9 @@
     if (answered === DATA.layoutQuiz.length) {
       if (correct === DATA.layoutQuiz.length) {
         markModuleDone(3);
-        setFeedback(fbEl, 'success', '<strong>Sempurna! 5/5 kasus kaidah tata letak terjawab tepat.</strong> Modul 3 selesai.');
+        setFeedback(fbEl, 'success', '<strong>Mantap! Semua 5 kasus tata letak terjawab benar.</strong> Modul 3 selesai!');
       } else {
-        setFeedback(fbEl, 'info', 'Skor Validator Tata Letak: <strong>' + correct + '/5</strong>. Perbaiki kasus yang bertanda merah untuk menuntaskan Modul 3.');
+        setFeedback(fbEl, 'info', 'Skor Cek Kerapian kamu: <strong>' + correct + '/5</strong>. Perbaiki jawaban yang masih merah supaya Modul 3 selesai.');
       }
     } else {
       hideFeedback(fbEl);
@@ -515,7 +515,7 @@
     });
 
     var pill = document.getElementById('clinic-progress-pill');
-    pill.textContent = state.solvedClinicBugs.length + '/8 Pelanggaran Diperbaiki';
+    pill.textContent = state.solvedClinicBugs.length + '/8 Kesalahan Diperbaiki';
     pill.className = 'rule-pill ' + (state.solvedClinicBugs.length === 8 ? 'rule-green' : 'rule-blue');
 
     var v = DATA.clinicViolations.find(function (x) { return x.id === activeClinicBugId; }) || DATA.clinicViolations[0];
@@ -523,7 +523,7 @@
 
     var badge = document.getElementById('clinic-diagram-badge');
     badge.className = 'badge ' + (solved && !clinicForceDraft ? 'badge-success' : 'badge-danger');
-    badge.textContent = clinicForceDraft ? 'Tampilan Draf Mentah (8 Bug)' : (solved ? 'Pelanggaran #' + v.num + ' Diperbaiki' : 'Mengandung Pelanggaran #' + v.num);
+    badge.textContent = clinicForceDraft ? 'Tampilan Draf Awal (8 Salah)' : (solved ? 'Kesalahan #' + v.num + ' Sudah Diperbaiki' : 'Masih Ada Kesalahan #' + v.num);
 
     document.getElementById('clinic-title-label').textContent = v.title;
     document.getElementById('clinic-svg-wrap').innerHTML = SVG.renderClinicChart(state.solvedClinicBugs, v.num, clinicForceDraft);
@@ -553,17 +553,17 @@
             markModuleDone(4);
           }
           renderClinic();
-          setFeedback(document.getElementById('clinic-fix-feedback'), 'success', '<strong>Perbaikan Diterapkan!</strong> ' + v.fixExplain + ' (' + state.solvedClinicBugs.length + '/8 selesai)');
+          setFeedback(document.getElementById('clinic-fix-feedback'), 'success', '<strong>Sip, diperbaiki!</strong> ' + v.fixExplain + ' (' + state.solvedClinicBugs.length + '/8 kesalahan beres)');
         } else {
           btn.classList.add('opt-wrong');
-          setFeedback(fbEl, 'error', 'Solusi tersebut belum memenuhi kaidah baku diagram alir untuk pelanggaran #' + v.num + '. Coba opsi lain.');
+          setFeedback(fbEl, 'error', 'Pilihan itu belum pas untuk memperbaiki kesalahan #' + v.num + '. Coba pilih opsi lain ya!');
         }
       });
       optList.appendChild(btn);
     });
 
     if (solved) {
-      setFeedback(fbEl, 'success', '<strong>Pelanggaran #' + v.num + ' Terselesaikan:</strong> ' + v.fixExplain + ' (' + state.solvedClinicBugs.length + '/8 selesai)');
+      setFeedback(fbEl, 'success', '<strong>Kesalahan #' + v.num + ' Beres:</strong> ' + v.fixExplain + ' (' + state.solvedClinicBugs.length + '/8 selesai)');
     } else {
       hideFeedback(fbEl);
     }
@@ -599,29 +599,29 @@
 
   var SIM_TRACES = {
     pass: [
-      { nodeId: 'start', edges: [], sym: 'Terminator (Oval)', status: 'Dimulai', text: 'Prosedur pembuatan & revisi dokumen flowchart di Lab PPLG dimulai (MULAI).' },
-      { nodeId: 'prep', edges: ['e-start-prep'], sym: 'Preparation (Segi Enam)', status: 'Persiapan', text: 'Menyiapkan perangkat, templat Draw.io, dan panduan simbol baku flowchart.' },
-      { nodeId: 'io', edges: ['e-start-prep', 'e-prep-io'], sym: 'Input/Output (Jajar Genjang)', status: 'Masukan', text: 'Menerima masukan draf narasi prosedur (INPUT draf prosedur).' },
-      { nodeId: 'proc', edges: ['e-start-prep', 'e-prep-io', 'e-io-proc'], sym: 'Process (Persegi Panjang)', status: 'Pengerjaan', text: 'Menyusun dan menggambar diagram alir sesuai simbol baku (Buat diagram alir).' },
-      { nodeId: 'predef', edges: ['e-start-prep', 'e-prep-io', 'e-io-proc', 'e-proc-predef'], sym: 'Predefined Process (Garis Ganda)', status: 'Audit Sub-Prosedur', text: 'Memanggil sub-prosedur terpisah untuk pemeriksaan (Jalankan audit checklist).' },
-      { nodeId: 'dec', edges: ['e-start-prep', 'e-prep-io', 'e-io-proc', 'e-proc-predef', 'e-predef-dec'], sym: 'Decision (Belah Ketupat)', status: 'Lolos: Ya', text: 'Memeriksa "Sesuai standar?": seluruh 10 poin checklist terpenuhi -> pilih jalur YA.' },
-      { nodeId: 'doc', edges: ['e-start-prep', 'e-prep-io', 'e-io-proc', 'e-proc-predef', 'e-predef-dec', 'e-dec-ya'], sym: 'Document (Dasar Gelombang)', status: 'Dokumen Final', text: 'Menghasilkan keluaran dokumen tunggal siap arsip (Cetak dokumen PDF).' },
-      { nodeId: 'end', edges: ['e-start-prep', 'e-prep-io', 'e-io-proc', 'e-proc-predef', 'e-predef-dec', 'e-dec-ya', 'e-doc-end'], sym: 'Terminator (Oval)', status: 'Selesai', text: 'Prosedur selesai dan ditutup resmi oleh Terminator SELESAI.' }
+      { nodeId: 'start', edges: [], sym: 'Terminator (Oval)', status: 'Mulai', text: 'Prosedur pembuatan & revisi dokumen flowchart di Lab PPLG resmi dimulai (MULAI).' },
+      { nodeId: 'prep', edges: ['e-start-prep'], sym: 'Preparation (Segi Enam)', status: 'Persiapan', text: 'Menyiapkan perangkat komputer, templat Draw.io, dan panduan simbol baku.' },
+      { nodeId: 'io', edges: ['e-start-prep', 'e-prep-io'], sym: 'Input/Output (Jajar Genjang)', status: 'Terima Masukan', text: 'Menerima bahan draf narasi prosedur dari guru (INPUT draf prosedur).' },
+      { nodeId: 'proc', edges: ['e-start-prep', 'e-prep-io', 'e-io-proc'], sym: 'Process (Persegi Panjang)', status: 'Menggambar', text: 'Menggambar diagram alir di Draw.io memakai simbol baku (Buat diagram alir).' },
+      { nodeId: 'predef', edges: ['e-start-prep', 'e-prep-io', 'e-io-proc', 'e-proc-predef'], sym: 'Predefined Process (Garis Ganda)', status: 'Cek Checklist', text: 'Memanggil prosedur pengecekan standar yang sudah disiapkan terpisah (Jalankan audit checklist).' },
+      { nodeId: 'dec', edges: ['e-start-prep', 'e-prep-io', 'e-io-proc', 'e-proc-predef', 'e-predef-dec'], sym: 'Decision (Belah Ketupat)', status: 'Lolos: Ya', text: 'Mengecek "Sesuai standar?": karena semua aturan sudah pas, alur langsung masuk cabang YA.' },
+      { nodeId: 'doc', edges: ['e-start-prep', 'e-prep-io', 'e-io-proc', 'e-proc-predef', 'e-predef-dec', 'e-dec-ya'], sym: 'Document (Dasar Gelombang)', status: 'Cetak PDF', text: 'Mencetak hasil akhir menjadi dokumen tunggal PDF (Cetak dokumen PDF).' },
+      { nodeId: 'end', edges: ['e-start-prep', 'e-prep-io', 'e-io-proc', 'e-proc-predef', 'e-predef-dec', 'e-dec-ya', 'e-doc-end'], sym: 'Terminator (Oval)', status: 'Selesai', text: 'Prosedur berakhir rapi dan ditutup oleh Terminator SELESAI.' }
     ],
     revisi: [
-      { nodeId: 'start', edges: [], sym: 'Terminator (Oval)', status: 'Dimulai', text: 'Prosedur dimulai (MULAI).' },
-      { nodeId: 'prep', edges: ['e-start-prep'], sym: 'Preparation (Segi Enam)', status: 'Persiapan', text: 'Menyiapkan perangkat & panduan simbol baku flowchart.' },
-      { nodeId: 'io', edges: ['e-start-prep', 'e-prep-io'], sym: 'Input/Output (Jajar Genjang)', status: 'Masukan', text: 'INPUT draf prosedur.' },
-      { nodeId: 'proc', edges: ['e-start-prep', 'e-prep-io', 'e-io-proc'], sym: 'Process (Persegi Panjang)', status: 'Pengerjaan', text: 'Buat diagram alir.' },
-      { nodeId: 'predef', edges: ['e-start-prep', 'e-prep-io', 'e-io-proc', 'e-proc-predef'], sym: 'Predefined Process (Garis Ganda)', status: 'Audit Pertama', text: 'Jalankan audit checklist untuk pemeriksaan draf pertama.' },
-      { nodeId: 'dec', edges: ['e-start-prep', 'e-prep-io', 'e-io-proc', 'e-proc-predef', 'e-predef-dec'], sym: 'Decision (Belah Ketupat)', status: 'Belum Lolos: Tidak', text: 'Hasil "Sesuai standar?" = TIDAK (ditemukan garis bersilangan). Masuk cabang perbaikan.' },
-      { nodeId: 'revisi', edges: ['e-start-prep', 'e-prep-io', 'e-io-proc', 'e-proc-predef', 'e-predef-dec', 'e-dec-tidak'], sym: 'Process (Persegi Panjang)', status: 'Revisi Diagram', text: 'Melakukan perbaikan tata letak dan simbol (Perbaiki diagram).' },
-      { nodeId: 'conn-out', edges: ['e-start-prep', 'e-prep-io', 'e-io-proc', 'e-proc-predef', 'e-predef-dec', 'e-dec-tidak', 'e-rev-conna'], sym: 'On-page Connector (A)', status: 'Lompat via Konektor A', text: 'Masuk On-page Connector A (keluar) agar tidak menarik garis menabrak simbol di atas.' },
-      { nodeId: 'conn-in', edges: ['e-start-prep', 'e-prep-io', 'e-io-proc', 'e-proc-predef', 'e-predef-dec', 'e-dec-tidak', 'e-rev-conna', 'e-conna-predef'], sym: 'On-page Connector (A)', status: 'Tersambung ke A', text: 'Melanjutkan tepat dari pasangan On-page Connector A (masuk) ke audit checklist.' },
-      { nodeId: 'predef', edges: ['e-start-prep', 'e-prep-io', 'e-io-proc', 'e-proc-predef', 'e-predef-dec', 'e-dec-tidak', 'e-rev-conna', 'e-conna-predef'], sym: 'Predefined Process (Garis Ganda)', status: 'Audit Ulang', text: 'Menjalankan kembali audit checklist setelah diagram diperbaiki.' },
-      { nodeId: 'dec', edges: ['e-start-prep', 'e-prep-io', 'e-io-proc', 'e-proc-predef', 'e-predef-dec', 'e-dec-tidak', 'e-rev-conna', 'e-conna-predef'], sym: 'Decision (Belah Ketupat)', status: 'Lolos: Ya', text: 'Hasil "Sesuai standar?" kini YA! Alur lanjut ke pencetakan PDF.' },
-      { nodeId: 'doc', edges: ['e-start-prep', 'e-prep-io', 'e-io-proc', 'e-proc-predef', 'e-predef-dec', 'e-dec-ya'], sym: 'Document (Dasar Gelombang)', status: 'Dokumen Final', text: 'Mencetak dokumen PDF final (Cetak dokumen PDF).' },
-      { nodeId: 'end', edges: ['e-start-prep', 'e-prep-io', 'e-io-proc', 'e-proc-predef', 'e-predef-dec', 'e-dec-ya', 'e-doc-end'], sym: 'Terminator (Oval)', status: 'Selesai', text: 'SELESAI. Alur revisi berjalan bersih tanpa garis bersilangan.' }
+      { nodeId: 'start', edges: [], sym: 'Terminator (Oval)', status: 'Mulai', text: 'Prosedur dimulai (MULAI).' },
+      { nodeId: 'prep', edges: ['e-start-prep'], sym: 'Preparation (Segi Enam)', status: 'Persiapan', text: 'Menyiapkan perangkat & panduan simbol baku.' },
+      { nodeId: 'io', edges: ['e-start-prep', 'e-prep-io'], sym: 'Input/Output (Jajar Genjang)', status: 'Terima Masukan', text: 'INPUT draf prosedur.' },
+      { nodeId: 'proc', edges: ['e-start-prep', 'e-prep-io', 'e-io-proc'], sym: 'Process (Persegi Panjang)', status: 'Menggambar', text: 'Buat diagram alir.' },
+      { nodeId: 'predef', edges: ['e-start-prep', 'e-prep-io', 'e-io-proc', 'e-proc-predef'], sym: 'Predefined Process (Garis Ganda)', status: 'Cek Pertama', text: 'Jalankan audit checklist untuk memeriksa draf pertama.' },
+      { nodeId: 'dec', edges: ['e-start-prep', 'e-prep-io', 'e-io-proc', 'e-proc-predef', 'e-predef-dec'], sym: 'Decision (Belah Ketupat)', status: 'Belum Lolos: Tidak', text: 'Hasil "Sesuai standar?" = TIDAK (misalnya masih ada garis bersilangan). Alur belok ke cabang perbaikan.' },
+      { nodeId: 'revisi', edges: ['e-start-prep', 'e-prep-io', 'e-io-proc', 'e-proc-predef', 'e-predef-dec', 'e-dec-tidak'], sym: 'Process (Persegi Panjang)', status: 'Perbaiki Diagram', text: 'Merapikan bagian diagram yang masih salah (Perbaiki diagram).' },
+      { nodeId: 'conn-out', edges: ['e-start-prep', 'e-prep-io', 'e-io-proc', 'e-proc-predef', 'e-predef-dec', 'e-dec-tidak', 'e-rev-conna'], sym: 'On-page Connector (A)', status: 'Masuk Konektor A', text: 'Masuk ke lingkaran On-page Connector A supaya tidak perlu menarik garis panjang menabrak kotak di atas.' },
+      { nodeId: 'conn-in', edges: ['e-start-prep', 'e-prep-io', 'e-io-proc', 'e-proc-predef', 'e-predef-dec', 'e-dec-tidak', 'e-rev-conna', 'e-conna-predef'], sym: 'On-page Connector (A)', status: 'Keluar di Konektor A', text: 'Alur langsung nyambung di pasangan lingkaran A di samping audit checklist.' },
+      { nodeId: 'predef', edges: ['e-start-prep', 'e-prep-io', 'e-io-proc', 'e-proc-predef', 'e-predef-dec', 'e-dec-tidak', 'e-rev-conna', 'e-conna-predef'], sym: 'Predefined Process (Garis Ganda)', status: 'Cek Ulang', text: 'Jalankan audit checklist lagi setelah diagram diperbaiki.' },
+      { nodeId: 'dec', edges: ['e-start-prep', 'e-prep-io', 'e-io-proc', 'e-proc-predef', 'e-predef-dec', 'e-dec-tidak', 'e-rev-conna', 'e-conna-predef'], sym: 'Decision (Belah Ketupat)', status: 'Lolos: Ya', text: 'Hasil "Sesuai standar?" sekarang YA! Lanjut mencetak dokumen PDF.' },
+      { nodeId: 'doc', edges: ['e-start-prep', 'e-prep-io', 'e-io-proc', 'e-proc-predef', 'e-predef-dec', 'e-dec-ya'], sym: 'Document (Dasar Gelombang)', status: 'Cetak PDF', text: 'Mencetak dokumen PDF final (Cetak dokumen PDF).' },
+      { nodeId: 'end', edges: ['e-start-prep', 'e-prep-io', 'e-io-proc', 'e-proc-predef', 'e-predef-dec', 'e-dec-ya', 'e-doc-end'], sym: 'Terminator (Oval)', status: 'Selesai', text: 'SELESAI! Jalur revisi tetap bersih tanpa ada satu pun garis yang bersilangan.' }
     ]
   };
 
@@ -679,10 +679,10 @@
     if (okCount === DATA.redesignSlots.length) {
       state.redesignSolved = true;
       saveState();
-      setFeedback(fb, 'success', '<strong>Rancangan Simbol Baku Valid (5/5)!</strong> Sekarang jalankan simulator penelusuran di bawah hingga mencapai SELESAI.');
+      setFeedback(fb, 'success', '<strong>Mantap! Semua 5 kotak sudah pas.</strong> Sekarang coba jalankan simulasi di bawah sampai mencapai SELESAI.');
       return true;
     } else {
-      setFeedback(fb, 'error', '<strong>Benar ' + okCount + '/5 blok.</strong> Cocokkan bentuk simbol dengan fungsinya (Preparation = segi enam, Input/Output = jajar genjang, Predefined = garis ganda, On-page = A, Document = gelombang).');
+      setFeedback(fb, 'error', '<strong>Benar ' + okCount + '/5 kotak.</strong> Ingat lagi bentuknya: persiapan = segi enam, masukan = jajar genjang, panggil checklist = garis ganda, konektor halaman sama = huruf A, file PDF = dasar gelombang.');
       return false;
     }
   }
@@ -705,9 +705,9 @@
         markModuleDone(5);
       }
     } else {
-      symBadge.textContent = 'Siap Menelusuri';
+      symBadge.textContent = 'Siap Mulai';
       statBadge.textContent = 'Status: Menunggu';
-      narr.innerHTML = 'Lengkapi 5 blok di atas terlebih dahulu, lalu tekan <strong>Langkah Berikutnya</strong> atau <strong>Jalankan Otomatis</strong>.';
+      narr.innerHTML = 'Lengkapi 5 kotak kosong di atas dulu, lalu tekan <strong>Langkah Berikutnya</strong> atau <strong>Putar Otomatis</strong>.';
     }
   }
 
@@ -843,7 +843,7 @@
 
     var count = state.checklistChecked.length;
     var pct = Math.round((count / DATA.checklistItems.length) * 100);
-    document.getElementById('chk-score-label').textContent = 'Kesiapan Ekspor PNG/PDF: ' + count + '/10 Kriteria Terpenuhi';
+    document.getElementById('chk-score-label').textContent = 'Kesiapan Simpan PNG/PDF: ' + count + '/10 Poin Terpenuhi';
     document.getElementById('chk-score-pct').textContent = pct + '%';
     document.getElementById('chk-score-fill').style.width = pct + '%';
 
@@ -859,14 +859,14 @@
 
     if (state.snippetAuditSolved) {
       toggleBtn.classList.remove('hidden');
-      toggleBtn.textContent = snippetPreviewFixed ? 'Lihat Potongan Bermasalah' : 'Tampilkan Perbaikan';
+      toggleBtn.textContent = snippetPreviewFixed ? 'Lihat Gambar yang Salah' : 'Lihat Perbaikan';
     } else {
       toggleBtn.classList.add('hidden');
       snippetPreviewFixed = false;
     }
 
     badge.className = 'badge ' + (snippetPreviewFixed ? 'badge-success' : 'badge-danger');
-    badge.textContent = snippetPreviewFixed ? 'Sudah Sesuai Kaidah Baku' : 'Potongan Bermasalah';
+    badge.textContent = snippetPreviewFixed ? 'Sudah Diperbaiki & Rapi' : 'Potongan Masih Salah';
     document.getElementById('snippet-svg-wrap').innerHTML = SVG.renderSnippetAuditChart(snippetPreviewFixed);
 
     var optsEl = document.getElementById('snippet-options-list');
@@ -943,9 +943,9 @@
         saveState();
         renderSnippetAudit(true);
         checkModule6Completion();
-        setFeedback(fb, 'success', '<strong>Audit Potongan Tepat (4/4 Temuan)!</strong> Diagram di sebelah kiri kini menampilkan versi perbaikan sesuai kaidah baku (MULAI -> Process -> Document -> SELESAI).');
+        setFeedback(fb, 'success', '<strong>Keren! Semua 4 kesalahan berhasil kamu temukan!</strong> Gambar di sebelah kiri sekarang menampilkan versi yang sudah benar (MULAI -> Process -> Document -> SELESAI).');
       } else {
-        setFeedback(fb, 'error', '<strong>Ditemukan ' + correctPicked.length + '/4 pelanggaran benar</strong>' + (falsePicked.length > 0 ? ' dan terdapat ' + falsePicked.length + ' pilihan pengecoh yang keliru.' : '.') + ' Perhatikan simbol awal/akhir, jenis aktivitas Process, panah Flowline, serta simbol Document untuk PDF.');
+        setFeedback(fb, 'error', '<strong>Kamu menemukan ' + correctPicked.length + '/4 kesalahan yang tepat</strong>' + (falsePicked.length > 0 ? ' dan ada ' + falsePicked.length + ' pilihan pengecoh yang kurang pas.' : '.') + ' Cek lagi bagian awal/akhir, simbol aktivitas Process, panah Flowline, dan simbol Document untuk PDF.');
       }
     });
   }
@@ -1017,7 +1017,7 @@
     if (state.finalQuizScore !== null && state.finalQuizScore >= 6) {
       markModuleDone(7);
       banner.classList.remove('hidden');
-      summary.textContent = 'Skor Evaluasi Akhir Anda: ' + state.finalQuizScore + '/8 • Modul selesai: ' + state.completedModules.length + '/7.';
+      summary.textContent = 'Nilai Kuis Akhir kamu: ' + state.finalQuizScore + '/8 • Total modul selesai: ' + state.completedModules.length + '/7.';
     } else {
       banner.classList.add('hidden');
     }
@@ -1037,7 +1037,7 @@
       var unanswered = DATA.finalQuiz.filter(function (q) { return finalQuizAnswers[q.id] === undefined; });
       var fb = document.getElementById('final-quiz-feedback');
       if (unanswered.length > 0) {
-        setFeedback(fb, 'info', 'Mohon jawab semua soal terlebih dahulu (' + unanswered.length + ' soal belum dijawab).');
+        setFeedback(fb, 'info', 'Yuk jawab semua soal dulu (masih ada ' + unanswered.length + ' soal yang belum dipilih).');
         return;
       }
 
@@ -1051,9 +1051,9 @@
       renderFinalQuiz(true);
 
       if (score >= 6) {
-        setFeedback(fb, 'success', '<strong>Skor Evaluasi Akhir: ' + score + '/8 (Lulus!).</strong> Modul 7 selesai.');
+        setFeedback(fb, 'success', '<strong>Mantap! Nilai Kuis Akhir kamu: ' + score + '/8 (Lulus!).</strong> Modul 7 selesai!');
       } else {
-        setFeedback(fb, 'error', '<strong>Skor Evaluasi Akhir: ' + score + '/8.</strong> Minimal skor 6/8 untuk lulus. Pelajari penjelasan di setiap soal lalu coba ulangi kuis.');
+        setFeedback(fb, 'error', '<strong>Nilai Kuis Akhir kamu: ' + score + '/8.</strong> Minimal benar 6/8 untuk lulus. Baca lagi penjelasan di tiap nomor lalu coba ulangi ya!');
       }
       checkModule7Completion();
     });

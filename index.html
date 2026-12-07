@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FlowLab — Web Pembelajaran Interaktif Flowchart (Simbol Baku &amp; Kaidah Penyusunan)</title>
+  <title>FlowLab — Belajar Flowchart Interaktif untuk Siswa SMA/SMK</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -26,7 +26,7 @@
         </div>
         <div>
           <h1 class="brand-title">FlowLab: Flowchart Interaktif</h1>
-          <p class="brand-subtitle">Simbol Baku, Kaidah Penyusunan &amp; Audit Diagram Alir (PPLG)</p>
+          <p class="brand-subtitle">Belajar Simbol Baku, Kerapian Tata Letak &amp; Cek Kesalahan Diagram Alir (SMK/SMA)</p>
         </div>
       </div>
 
@@ -40,7 +40,7 @@
         </div>
       </div>
 
-      <button type="button" id="btn-reset-all" class="btn btn-ghost btn-sm" title="Hapus seluruh progres belajar">
+      <button type="button" id="btn-reset-all" class="btn btn-ghost btn-sm" title="Hapus seluruh progres belajar kamu">
         Reset Progres
       </button>
     </div>
@@ -49,12 +49,12 @@
   <div class="app-shell">
     <aside class="sidebar" aria-label="Navigasi Modul">
       <div class="sidebar-card">
-        <div class="sidebar-heading">Peta Belajar (7 Modul)</div>
+        <div class="sidebar-heading">Daftar Materi (7 Modul)</div>
         <nav id="module-nav" class="module-nav"></nav>
       </div>
 
       <div class="sidebar-card legend-card">
-        <div class="sidebar-heading">Legenda 10 Simbol Baku</div>
+        <div class="sidebar-heading">Panduan Warna 10 Simbol</div>
         <ul class="legend-list">
           <li><span class="swatch swatch-terminator"></span> Terminator (Oval / Kapsul)</li>
           <li><span class="swatch swatch-io"></span> Input / Output (Jajar Genjang)</li>
@@ -70,12 +70,12 @@
     </aside>
 
     <main id="module-stage" class="module-stage">
-      <!-- MODUL 1: PENGERTIAN, FUNGSI & 5 JENIS FLOWCHART -->
+      <!-- MODUL 1: KENALAN DENGAN FLOWCHART & 5 JENIS -->
       <section class="module-panel active" data-module="1" id="module-1">
         <div class="module-header">
-          <div class="module-kicker">Modul 1 • Fondasi Diagram Alir</div>
-          <h2>Pengertian, Fungsi &amp; Lima Jenis Flowchart</h2>
-          <p class="module-lead"><strong>Flowchart (Diagram Alir)</strong> adalah representasi grafis yang menggambarkan tahapan suatu prosedur, sistem, atau aliran dokumen menggunakan simbol-simbol geometris baku yang dihubungkan oleh garis berpanah (<em>flowline</em>).</p>
+          <div class="module-kicker">Modul 1 • Kenalan dengan Flowchart</div>
+          <h2>Apa Itu Flowchart, Fungsinya &amp; 5 Jenisnya</h2>
+          <p class="module-lead"><strong>Flowchart (Diagram Alir)</strong> adalah gambar bagan yang menjelaskan urutan langkah kerja, cara kerja sistem, atau perjalanan dokumen memakai simbol-simbol baku dan tanda panah (<em>flowline</em>).</p>
         </div>
 
         <div id="pplg-functions-grid" class="three-col-grid"></div>
@@ -83,8 +83,8 @@
         <div class="card">
           <div class="card-header-row">
             <div>
-              <h3>Lima Jenis Flowchart Standar</h3>
-              <p class="muted">Setiap konteks dokumentasi di bidang PPLG memerlukan jenis diagram alir yang tepat.</p>
+              <h3>5 Jenis Flowchart yang Perlu Kamu Kenal</h3>
+              <p class="muted">Setiap kebutuhan di sekolah atau proyek PPLG punya jenis flowchart yang paling cocok.</p>
             </div>
           </div>
           <div id="flowchart-types-grid" class="types-overview-grid"></div>
@@ -93,17 +93,17 @@
         <div class="card interactive-card">
           <div class="card-header-row">
             <div>
-              <h3>Aktivitas 1: Klasifikasikan 5 Skenario Dokumentasi PPLG</h3>
-              <p class="muted">Pilih kartu skenario lalu klik kotak jenis flowchart tujuan, atau seret (<em>drag &amp; drop</em>) kartu ke kategori yang tepat.</p>
+              <h3>Latihan 1: Cocokkan 5 Contoh Kasus ke Jenis Flowchart</h3>
+              <p class="muted">Klik satu kartu kasus lalu klik kotak jenis flowchart tujuannya, atau seret (<em>drag &amp; drop</em>) langsung ke kotak yang pas.</p>
             </div>
             <div class="action-group">
               <button type="button" class="btn btn-secondary btn-sm" id="type-reset-btn">Acak Ulang</button>
-              <button type="button" class="btn btn-primary btn-sm" id="type-check-btn">Periksa Jawaban</button>
+              <button type="button" class="btn btn-primary btn-sm" id="type-check-btn">Cek Jawaban</button>
             </div>
           </div>
 
           <div class="bank-wrap">
-            <div class="bank-label">Bank Skenario Dokumentasi (5 Kasus):</div>
+            <div class="bank-label">Kartu Contoh Kasus (5 Soal):</div>
             <div id="type-bank" class="chip-bank" data-type-bucket="bank"></div>
           </div>
 
@@ -112,17 +112,17 @@
         </div>
 
         <div class="module-footer">
-          <span class="footer-note">Selesaikan 5/5 klasifikasi jenis flowchart untuk menandai Modul 1 selesai.</span>
+          <span class="footer-note">Cocokkan semua 5 kartu dengan benar supaya Modul 1 tercatat selesai.</span>
           <button type="button" class="btn btn-primary" data-goto="2">Lanjut ke Modul 2 →</button>
         </div>
       </section>
 
-      <!-- MODUL 2: KATALOG 10 SIMBOL BAKU -->
+      <!-- MODUL 2: 10 SIMBOL WAJIB TAHU -->
       <section class="module-panel" data-module="2" id="module-2">
         <div class="module-header">
-          <div class="module-kicker">Modul 2 • Bahasa Visual Baku</div>
+          <div class="module-kicker">Modul 2 • 10 Simbol Wajib Tahu</div>
           <h2>Katalog 10 Simbol Baku Flowchart</h2>
-          <p class="module-lead">Klik setiap kartu simbol di bawah ini untuk mempelajari bentuk visual baku, fungsi standar dalam diagram alir, serta contoh label teksnya.</p>
+          <p class="module-lead">Klik setiap kartu simbol di bawah ini untuk melihat bentuknya, kegunaannya, contoh tulisan di dalamnya, dan cara cepat mengingatnya.</p>
         </div>
 
         <div class="symbol-gallery-layout">
@@ -133,10 +133,10 @@
         <div class="card interactive-card">
           <div class="card-header-row">
             <div>
-              <h3>Aktivitas 2: Kuis Identifikasi 8 Simbol Baku Flowchart</h3>
-              <p class="muted">Pilih simbol baku flowchart yang paling tepat untuk setiap deskripsi langkah prosedur berikut.</p>
+              <h3>Latihan 2: Tebak Simbol yang Tepat (8 Soal)</h3>
+              <p class="muted">Baca setiap contoh langkah kerja berikut, lalu pilih simbol baku yang paling cocok.</p>
             </div>
-            <button type="button" class="btn btn-secondary btn-sm" id="symbol-quiz-reset">Ulangi Kuis Simbol</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="symbol-quiz-reset">Ulangi Latihan</button>
           </div>
 
           <div id="symbol-quiz-list" class="symbol-quiz-list"></div>
@@ -149,19 +149,19 @@
         </div>
       </section>
 
-      <!-- MODUL 3: KAIDAH TATA LETAK & KETERBACAAN -->
+      <!-- MODUL 3: BIKIN DIAGRAM RAPI & ENAK DIBACA -->
       <section class="module-panel" data-module="3" id="module-3">
         <div class="module-header">
-          <div class="module-kicker">Modul 3 • Standar Keterbacaan Diagram</div>
-          <h2>Kaidah Penyusunan &amp; Tata Letak Profesional</h2>
-          <p class="module-lead">Simbol yang benar tetap sulit dibaca bila tata letaknya berantakan. Bandingkan contoh pelanggaran dan penerapan yang memenuhi 5 kaidah profesional.</p>
+          <div class="module-kicker">Modul 3 • Bikin Diagram Rapi &amp; Enak Dibaca</div>
+          <h2>5 Aturan Kerapian &amp; Tata Letak Flowchart</h2>
+          <p class="module-lead">Simbol yang benar tetap bikin bingung kalau tata letaknya berantakan. Bandingkan contoh yang salah dan yang rapi pada 5 aturan utama berikut.</p>
         </div>
 
         <div class="card">
           <div class="card-header-row">
             <div>
-              <h3>Eksplorasi Visual: 5 Kaidah Tata Letak (Buruk vs Baik)</h3>
-              <p class="muted">Pilih salah satu kaidah untuk membandingkan diagram yang melanggar kaidah dengan diagram yang rapi.</p>
+              <h3>Bandingkan Langsung: Yang Salah vs Yang Rapi</h3>
+              <p class="muted">Klik salah satu aturan di bawah ini untuk melihat perbedaan visualnya.</p>
             </div>
           </div>
 
@@ -175,14 +175,14 @@
           <div class="compare-svg-grid">
             <div class="compare-svg-card compare-svg-bad">
               <div class="compare-svg-head">
-                <span class="badge badge-danger">✕ Contoh Melanggar Kaidah</span>
+                <span class="badge badge-danger">✕ Contoh Salah</span>
               </div>
               <div id="rule-svg-bad" class="svg-canvas-wrap"></div>
               <p id="rule-bad-desc" class="compare-svg-caption"></p>
             </div>
             <div class="compare-svg-card compare-svg-good">
               <div class="compare-svg-head">
-                <span class="badge badge-success">✓ Contoh Sesuai Standar</span>
+                <span class="badge badge-success">✓ Contoh Rapi &amp; Benar</span>
               </div>
               <div id="rule-svg-good" class="svg-canvas-wrap"></div>
               <p id="rule-good-desc" class="compare-svg-caption"></p>
@@ -193,8 +193,8 @@
         <div class="card interactive-card">
           <div class="card-header-row">
             <div>
-              <h3>Aktivitas 3: Validator Kaidah Tata Letak (5 Kasus)</h3>
-              <p class="muted">Tentukan apakah potongan kasus berikut sudah sesuai standar atau melanggar kaidah tertentu.</p>
+              <h3>Latihan 3: Cek Kerapian Diagram (5 Kasus)</h3>
+              <p class="muted">Tentukan apakah situasi diagram berikut sudah rapi atau masih melanggar aturan tata letak.</p>
             </div>
             <button type="button" class="btn btn-secondary btn-sm" id="layout-quiz-reset">Ulangi Latihan</button>
           </div>
@@ -209,20 +209,20 @@
         </div>
       </section>
 
-      <!-- MODUL 4: FLOWCHART CLINIC (8 PELANGGARAN LAB PPLG) -->
+      <!-- MODUL 4: KLINIK FLOWCHART (8 KESALAHAN LAB PPLG) -->
       <section class="module-panel" data-module="4" id="module-4">
         <div class="module-header">
-          <div class="module-kicker">Modul 4 • Flowchart Clinic (Process Flowchart)</div>
-          <h2>Audit 8 Pelanggaran Kaidah Baku: Prosedur Dokumen Lab PPLG</h2>
-          <p class="module-lead">Studi kasus: <strong>"Prosedur Pembuatan, Peninjauan, dan Revisi Dokumen Flowchart di Lab PPLG"</strong>. Klik langsung bagian bermasalah pada diagram atau pilih tab 1–8, lalu terapkan perbaikan yang tepat.</p>
+          <div class="module-kicker">Modul 4 • Klinik Flowchart (Studi Kasus Lab PPLG)</div>
+          <h2>Temukan &amp; Perbaiki 8 Kesalahan Flowchart di Lab PPLG</h2>
+          <p class="module-lead">Sekarang giliran kamu jadi "dokter diagram"! Ada 8 kesalahan pada draf <strong>"Prosedur Pembuatan, Peninjauan, dan Revisi Dokumen Flowchart di Lab PPLG"</strong>. Klik bagian bertanda <code>[1]</code>–<code>[8]</code> di gambar atau pilih tab 1–8 untuk memperbaikinya satu per satu.</p>
         </div>
 
         <div class="clinic-toolbar">
-          <div class="segmented" role="tablist" aria-label="Tampilan Diagram Clinic">
-            <button type="button" class="seg-btn active" data-clinic-view="progressive">Mode Progresif (Terapkan Perbaikan)</button>
-            <button type="button" class="seg-btn" data-clinic-view="draft">Lihat Draf Mentah (8 Bug)</button>
+          <div class="segmented" role="tablist" aria-label="Tampilan Diagram Klinik">
+            <button type="button" class="seg-btn active" data-clinic-view="progressive">Mode Perbaikan Langsung</button>
+            <button type="button" class="seg-btn" data-clinic-view="draft">Lihat Draf Awal (8 Salah)</button>
           </div>
-          <div id="clinic-progress-pill" class="rule-pill rule-blue">0/8 Pelanggaran Diperbaiki</div>
+          <div id="clinic-progress-pill" class="rule-pill rule-blue">0/8 Kesalahan Diperbaiki</div>
         </div>
 
         <div id="clinic-tabs" class="bug-tabs" role="tablist"></div>
@@ -231,21 +231,21 @@
           <div class="bug-lab-grid">
             <div class="bug-diagram-col">
               <div class="bug-diagram-header">
-                <span id="clinic-diagram-badge" class="badge badge-danger">Mengandung Pelanggaran</span>
+                <span id="clinic-diagram-badge" class="badge badge-danger">Masih Ada Kesalahan</span>
                 <span id="clinic-title-label" class="bug-title-text"></span>
               </div>
               <div id="clinic-svg-wrap" class="svg-canvas-wrap"></div>
-              <p class="muted" style="margin-top: 0.5rem;">Tip: Elemen bertanda <code>[1]</code>–<code>[8]</code> pada diagram dapat diklik langsung.</p>
+              <p class="muted" style="margin-top: 0.5rem;">Tips: Bagian bertanda <code>[1]</code>–<code>[8]</code> pada gambar bisa kamu klik langsung.</p>
             </div>
 
             <div class="bug-control-col">
               <div class="inspector-box">
-                <div class="inspector-title">1. Temuan Masalah pada Draf</div>
+                <div class="inspector-title">1. Apa yang Salah di Draf Ini?</div>
                 <p id="clinic-issue-desc" class="narration-text"></p>
               </div>
 
               <div class="inspector-box">
-                <div class="inspector-title">2. Pilih Solusi Sesuai Kaidah Baku</div>
+                <div class="inspector-title">2. Pilih Cara Perbaikan yang Benar</div>
                 <div id="clinic-options-list" class="bug-options-list"></div>
                 <div id="clinic-fix-feedback" class="feedback-box hidden" aria-live="polite"></div>
               </div>
@@ -259,23 +259,23 @@
         </div>
       </section>
 
-      <!-- MODUL 5: PERANCANGAN ULANG & SIMULASI ALUR -->
+      <!-- MODUL 5: SUSUN ULANG & COBA JALANKAN ALURNYA -->
       <section class="module-panel" data-module="5" id="module-5">
         <div class="module-header">
-          <div class="module-kicker">Modul 5 • Perancangan &amp; Penelusuran Prosedur</div>
-          <h2>Perancangan Ulang &amp; Simulasi Alur Simbol Baku</h2>
-          <p class="module-lead">Lengkapi 5 blok kunci pada <em>Process Flowchart</em> Lab PPLG sesuai kaidah baku diagram alir, lalu telusuri aliran prosedurnya langkah demi langkah (termasuk jalur revisi melalui <em>On-page Connector</em> <code>A</code>).</p>
+          <div class="module-kicker">Modul 5 • Susun Ulang &amp; Coba Jalankan Alurnya</div>
+          <h2>Lengkapi Diagram Baku &amp; Simulasi Alur Kerja</h2>
+          <p class="module-lead">Lengkapi 5 kotak kosong pada <em>Process Flowchart</em> Lab PPLG memakai simbol baku yang tepat. Setelah itu, coba jalankan simulasinya langkah demi langkah untuk melihat bagaimana alur revisi bekerja lewat <em>On-page Connector</em> <code>A</code>.</p>
         </div>
 
         <div class="card">
           <div class="card-header-row">
             <div>
-              <h3>Bagian A: Lengkapi 5 Blok Kunci Diagram Baku</h3>
-              <p class="muted">Pilih simbol dan label ringkas yang tepat untuk setiap blok kosong, lalu periksa validasinya.</p>
+              <h3>Bagian A: Lengkapi 5 Kotak Kosong pada Diagram</h3>
+              <p class="muted">Pilih isi yang tepat untuk 5 bagian kosong di bawah ini, lalu klik <strong>Cek Rancangan</strong>.</p>
             </div>
             <div class="action-group">
               <button type="button" class="btn btn-secondary btn-sm" id="redesign-reset-btn">Reset Isian</button>
-              <button type="button" class="btn btn-primary btn-sm" id="redesign-check-btn">Periksa Rancangan</button>
+              <button type="button" class="btn btn-primary btn-sm" id="redesign-check-btn">Cek Rancangan</button>
             </div>
           </div>
 
@@ -283,30 +283,30 @@
             <div id="std-svg-wrap" class="svg-canvas-wrap"></div>
             <div class="kop-side">
               <div class="inspector-box">
-                <div class="inspector-title">Isi 5 Blok Kunci Simbol Baku</div>
+                <div class="inspector-title">Isi 5 Kotak Kosong Simbol Baku</div>
                 <div id="redesign-slots-form" class="kop-slots-form"></div>
                 <div id="redesign-feedback" class="feedback-box hidden" aria-live="polite"></div>
               </div>
 
               <div class="inspector-box">
-                <div class="inspector-title">Bagian B: Simulator Penelusuran Prosedur</div>
-                <div class="segmented" style="margin-bottom: 0.75rem;" role="tablist" aria-label="Skenario Penelusuran">
-                  <button type="button" class="seg-btn active" data-sim-scenario="pass">Skenario 1: Lolos Langsung</button>
-                  <button type="button" class="seg-btn" data-sim-scenario="revisi">Skenario 2: Revisi via Konektor A</button>
+                <div class="inspector-title">Bagian B: Simulasi Jalannya Prosedur</div>
+                <div class="segmented" style="margin-bottom: 0.75rem;" role="tablist" aria-label="Pilih Skenario Simulasi">
+                  <button type="button" class="seg-btn active" data-sim-scenario="pass">Skenario 1: Langsung Lolos</button>
+                  <button type="button" class="seg-btn" data-sim-scenario="revisi">Skenario 2: Revisi lewat Konektor A</button>
                 </div>
 
                 <div class="sim-controls">
                   <button type="button" class="btn btn-primary btn-sm" id="std-step-btn">Langkah Berikutnya</button>
-                  <button type="button" class="btn btn-success btn-sm" id="std-play-btn">Jalankan Otomatis</button>
+                  <button type="button" class="btn btn-success btn-sm" id="std-play-btn">Putar Otomatis</button>
                   <button type="button" class="btn btn-secondary btn-sm" id="std-sim-reset-btn">Reset Simulasi</button>
                 </div>
 
                 <div class="sim-step-card">
                   <div class="sim-step-meta">
-                    <span class="badge badge-info" id="std-sim-symbol">Siap Menelusuri</span>
+                    <span class="badge badge-info" id="std-sim-symbol">Siap Mulai</span>
                     <span class="badge badge-neutral" id="std-sim-status">Status: Menunggu</span>
                   </div>
-                  <p id="std-sim-narration" class="narration-text">Lengkapi 5 blok di atas terlebih dahulu, lalu tekan <strong>Langkah Berikutnya</strong> atau <strong>Jalankan Otomatis</strong>.</p>
+                  <p id="std-sim-narration" class="narration-text">Lengkapi 5 kotak kosong di atas dulu, lalu tekan <strong>Langkah Berikutnya</strong> atau <strong>Putar Otomatis</strong>.</p>
                 </div>
               </div>
             </div>
@@ -319,19 +319,19 @@
         </div>
       </section>
 
-      <!-- MODUL 6: 10 POIN CHECKLIST & AUDIT POTONGAN DIAGRAM -->
+      <!-- MODUL 6: CHECKLIST 10 POIN & LATIHAN CEK POTONGAN DIAGRAM -->
       <section class="module-panel" data-module="6" id="module-6">
         <div class="module-header">
-          <div class="module-kicker">Modul 6 • Self-Audit &amp; Latihan Temuan</div>
-          <h2>10 Poin Self-Audit Checklist &amp; Audit Potongan Diagram</h2>
-          <p class="module-lead">Gunakan 10 kriteria audit standar untuk memverifikasi kelayakan diagram alir sebelum diekspor ke PNG/PDF, lalu uji ketajaman audit Anda pada potongan kasus.</p>
+          <div class="module-kicker">Modul 6 • Cek Mandiri &amp; Latihan Teliti</div>
+          <h2>Checklist 10 Poin &amp; Latihan Cek Potongan Diagram</h2>
+          <p class="module-lead">Sebelum menyimpan diagram jadi file PNG atau PDF, pakai 10 poin checklist ini supaya tidak ada yang terlewat. Setelah itu, berlatihlah menemukan 4 kesalahan pada potongan diagram singkat.</p>
         </div>
 
         <div class="card">
           <div class="card-header-row">
             <div>
-              <h3>Bagian A: 10 Poin Self-Audit Checklist Interaktif</h3>
-              <p class="muted">Klik atau centang setiap kriteria di kiri untuk menyorot bagian terkait pada diagram referensi di kanan.</p>
+              <h3>Bagian A: Checklist 10 Poin Sebelum Simpan PNG/PDF</h3>
+              <p class="muted">Klik atau centang tiap poin di sebelah kiri untuk melihat bagian diagram yang diperiksa di sebelah kanan.</p>
             </div>
             <div class="action-group">
               <button type="button" class="btn btn-secondary btn-sm" id="chk-reset-btn">Kosongkan Centang</button>
@@ -341,7 +341,7 @@
 
           <div class="audit-meter-wrap">
             <div class="progress-meta">
-              <span id="chk-score-label">Kesiapan Ekspor PNG/PDF: 0/10 Kriteria Terpenuhi</span>
+              <span id="chk-score-label">Kesiapan Simpan PNG/PDF: 0/10 Poin Terpenuhi</span>
               <span id="chk-score-pct" class="progress-badge">0%</span>
             </div>
             <div class="progress-track">
@@ -353,8 +353,8 @@
             <div id="checklist-items-list" class="checklist-list"></div>
             <div class="kop-side">
               <div class="inspector-box">
-                <div class="inspector-title">Sorotan Diagram Referensi Baku</div>
-                <p id="chk-active-hint" class="muted" style="margin-bottom: 0.65rem;">Pilih salah satu poin checklist untuk melihat elemen yang diaudit.</p>
+                <div class="inspector-title">Bagian Diagram yang Sedang Dicek</div>
+                <p id="chk-active-hint" class="muted" style="margin-bottom: 0.65rem;">Klik salah satu poin checklist untuk melihat penjelasannya di gambar.</p>
                 <div id="chk-svg-wrap" class="svg-canvas-wrap"></div>
               </div>
             </div>
@@ -364,27 +364,27 @@
         <div class="card interactive-card">
           <div class="card-header-row">
             <div>
-              <h3>Bagian B: Latihan Audit Potongan Diagram</h3>
+              <h3>Bagian B: Temukan 4 Kesalahan pada Potongan Diagram</h3>
               <p class="muted">Kasus: <em>"Diagram dimulai langsung dari simbol jajar genjang bertuliskan 'Susun tata letak simbol di Draw.io', lalu dihubungkan garis lurus tanpa kepala panah menuju simbol belah ketupat bertuliskan 'Cetak PDF Final', lalu berhenti."</em></p>
             </div>
             <div class="action-group">
               <button type="button" class="btn btn-secondary btn-sm" id="snippet-reset-btn">Reset Pilihan</button>
-              <button type="button" class="btn btn-primary btn-sm" id="snippet-check-btn">Periksa 4 Temuan</button>
+              <button type="button" class="btn btn-primary btn-sm" id="snippet-check-btn">Cek 4 Temuan</button>
             </div>
           </div>
 
           <div class="bug-lab-grid">
             <div class="bug-diagram-col">
               <div class="bug-diagram-header">
-                <span id="snippet-badge" class="badge badge-danger">Potongan Bermasalah</span>
-                <button type="button" class="btn btn-chip hidden" id="snippet-toggle-preview">Tampilkan Perbaikan</button>
+                <span id="snippet-badge" class="badge badge-danger">Potongan Masih Salah</span>
+                <button type="button" class="btn btn-chip hidden" id="snippet-toggle-preview">Lihat Perbaikan</button>
               </div>
               <div id="snippet-svg-wrap" class="svg-canvas-wrap"></div>
             </div>
 
             <div class="bug-control-col">
               <div class="inspector-box">
-                <div class="inspector-title">Centang Tepat 4 Pelanggaran Kaidah Baku</div>
+                <div class="inspector-title">Centang Tepat 4 Kesalahan pada Gambar</div>
                 <div id="snippet-options-list" class="snippet-options-list"></div>
                 <div id="snippet-feedback" class="feedback-box hidden" aria-live="polite"></div>
               </div>
@@ -398,23 +398,23 @@
         </div>
       </section>
 
-      <!-- MODUL 7: EVALUASI AKHIR -->
+      <!-- MODUL 7: KUIS AKHIR -->
       <section class="module-panel" data-module="7" id="module-7">
         <div class="module-header">
-          <div class="module-kicker">Modul 7 • Evaluasi Pemahaman Materi</div>
-          <h2>Evaluasi Akhir Simbol Baku &amp; Kaidah Flowchart</h2>
-          <p class="module-lead">Uji penguasaan seluruh materi: pengertian &amp; 5 jenis flowchart, katalog 10 simbol baku, kaidah penyusunan profesional, serta audit prosedur Lab PPLG. Minimal skor <strong>6 dari 8</strong> untuk lulus.</p>
+          <div class="module-kicker">Modul 7 • Uji Pemahaman Akhir</div>
+          <h2>Kuis Akhir: Simbol Baku &amp; Aturan Flowchart</h2>
+          <p class="module-lead">Saatnya menguji semua materi yang sudah kamu pelajari: jenis flowchart, 10 simbol baku, aturan kerapian, hingga cara mengecek kesalahan diagram. Jawab 8 soal berikut—minimal benar <strong>6 dari 8</strong> untuk lulus!</p>
         </div>
 
         <div class="card interactive-card">
           <div class="card-header-row">
             <div>
-              <h3>Kuis Evaluasi Akhir (8 Soal)</h3>
-              <p class="muted">Pilih satu jawaban terbaik pada setiap pertanyaan, lalu klik <strong>Nilai Jawaban Kuis</strong>.</p>
+              <h3>Soal Evaluasi (8 Pilihan Ganda)</h3>
+              <p class="muted">Pilih satu jawaban paling tepat pada setiap nomor, lalu klik <strong>Cek Nilai Kuis</strong>.</p>
             </div>
             <div class="action-group">
               <button type="button" class="btn btn-secondary btn-sm" id="final-quiz-reset">Ulangi Kuis</button>
-              <button type="button" class="btn btn-primary btn-sm" id="final-quiz-submit">Nilai Jawaban Kuis</button>
+              <button type="button" class="btn btn-primary btn-sm" id="final-quiz-submit">Cek Nilai Kuis</button>
             </div>
           </div>
 
@@ -425,7 +425,7 @@
         <div id="completion-banner" class="completion-banner hidden">
           <div class="completion-icon">🏆</div>
           <div>
-            <h3>Selamat! Materi Simbol Baku &amp; Kaidah Flowchart Telah Dikuasai</h3>
+            <h3>Keren! Kamu Sudah Menguasai Simbol Baku &amp; Aturan Flowchart</h3>
             <p id="completion-summary"></p>
           </div>
         </div>
