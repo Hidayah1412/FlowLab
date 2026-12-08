@@ -578,7 +578,7 @@
       // Nodes
       svg += drawTerminator('start', 210, 50, 126, 36, ['MULAI'], state);
       svg += drawPreparation('prep', 210, 119, 224, 52, labelFor('slot1', '??? (Preparation)'), state);
-      svg += drawIO('io', 210, 192, 210, 44, labelFor('slot2', '??? (Input/Output)'), state);
+      svg += drawIO('io', 210, 192, 210, 44, labelFor('slot2', 'INPUT draf prosedur'), state);
       svg += drawProcess('proc', 210, 260, 200, 44, ['Buat diagram alir'], state);
 
       svg += drawOnPageConnector('conn-in', 76, 335, 18, slotValues.slot4 ? 'A' : '?', state);
@@ -588,7 +588,7 @@
       svg += drawProcess('revisi', 460, 504, 152, 46, ['Perbaiki diagram'], state);
       svg += drawOnPageConnector('conn-out', 460, 396, 18, slotValues.slot4 ? 'A' : '?', state);
 
-      svg += drawDocument('doc', 210, 556, 202, 54, labelFor('slot5', '??? (Document)'), state);
+      svg += drawDocument('doc', 210, 556, 202, 54, labelFor('slot5', 'Cetak dokumen PDF'), state);
       svg += drawTerminator('end', 210, 648, 126, 36, ['SELESAI'], state);
 
       return '<svg viewBox="0 0 ' + w + ' ' + h + '" width="' + w + '" height="' + h + '" role="img" aria-label="Flowchart Simbol Baku Lab PPLG">' + svg + '</svg>';

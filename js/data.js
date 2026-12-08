@@ -3,13 +3,13 @@
 
   window.FlowLabData = {
     modules: [
-      { id: 1, shortTitle: 'Konsep & 5 Jenis', fullTitle: 'Apa Itu Flowchart, Fungsi & 5 Jenisnya' },
-      { id: 2, shortTitle: '10 Simbol Baku', fullTitle: 'Katalog 10 Simbol Baku Flowchart' },
-      { id: 3, shortTitle: 'Aturan Kerapian', fullTitle: '5 Aturan Kerapian & Tata Letak Flowchart' },
-      { id: 4, shortTitle: 'Klinik 8 Kesalahan', fullTitle: 'Temukan & Perbaiki 8 Kesalahan Flowchart (Lab PPLG)' },
-      { id: 5, shortTitle: 'Rancang & Simulasi', fullTitle: 'Lengkapi Diagram Baku & Simulasi Alur Kerja' },
-      { id: 6, shortTitle: 'Checklist & Cek Mini', fullTitle: 'Checklist 10 Poin & Latihan Cek Potongan Diagram' },
-      { id: 7, shortTitle: 'Kuis Akhir', fullTitle: 'Kuis Akhir: Simbol Baku & Aturan Flowchart' }
+      { id: 1, session: 1, duration: '~20 menit', shortTitle: 'Konsep & 5 Jenis', fullTitle: 'Apa Itu Flowchart, Fungsi & 5 Jenisnya' },
+      { id: 2, session: 1, duration: '~30 menit', shortTitle: '10 Simbol Baku', fullTitle: 'Katalog 10 Simbol Baku Flowchart' },
+      { id: 3, session: 1, duration: '~25 menit', shortTitle: 'Aturan Kerapian', fullTitle: '5 Aturan Kerapian & Tata Letak Flowchart' },
+      { id: 4, session: 2, duration: '~25 menit', shortTitle: 'Klinik 8 Kesalahan', fullTitle: 'Temukan & Perbaiki 8 Kesalahan Flowchart (Lab PPLG)' },
+      { id: 5, session: 2, duration: '~15 menit', shortTitle: 'Rancang & Simulasi', fullTitle: 'Lengkapi Diagram Baku & Simulasi Alur Kerja' },
+      { id: 6, session: 2, duration: '~20 menit', shortTitle: 'Checklist & Cek Mini', fullTitle: 'Checklist 10 Poin & Latihan Cek Potongan Diagram' },
+      { id: 7, session: 2, duration: '~15 menit', shortTitle: 'Kuis Akhir', fullTitle: 'Kuis Akhir: Simbol Baku & Aturan Flowchart' }
     ],
 
     functionsPplg: [
@@ -79,33 +79,33 @@
     typeClassificationItems: [
       {
         id: 'tc-schematic',
-        scenario: 'Bagan alur perangkat PC, proyektor, dan printer di laboratorium',
+        scenario: 'Bagan perangkat PC, proyektor, dan printer di laboratorium',
         category: 'schematic',
-        reason: 'Karena menggambarkan hubungan alat fisik (PC, proyektor, printer) agar mudah dipahami, jenis yang paling pas adalah Schematic Flowchart.'
+        reason: 'Menggambarkan hubungan alat fisik (PC, proyektor, printer) agar mudah dipahami sehingga termasuk Schematic Flowchart.'
       },
       {
         id: 'tc-document',
-        scenario: 'Alur perpindahan berkas cetak formulir persetujuan desain antarmuka dari desainer ke koordinator proyek hingga arsip',
+        scenario: 'Perpindahan formulir persetujuan desain dari desainer ke koordinator proyek',
         category: 'document',
-        reason: 'Karena melacak perjalanan berkas/formulir dari satu peran ke peran lain, ini termasuk Document Flowchart.'
+        reason: 'Melacak perjalanan berkas/formulir antar-peran dari desainer sampai arsip adalah Document Flowchart.'
       },
       {
         id: 'tc-system',
-        scenario: 'Alur kerja sistem manajemen arsip LMS sekolah secara keseluruhan',
+        scenario: 'Alur kerja sistem manajemen arsip LMS sekolah secara menyeluruh',
         category: 'system',
-        reason: 'Karena membahas gambaran besar seluruh sistem LMS beserta database dan berkasnya, ini adalah System Flowchart.'
+        reason: 'Membahas gambaran besar sistem LMS beserta database dan berkasnya termasuk System Flowchart.'
       },
       {
         id: 'tc-program',
-        scenario: 'Diagram alir rinci modul unggah berkas pada aplikasi web',
+        scenario: 'Langkah detail internal modul unggah berkas di aplikasi web',
         category: 'program',
-        reason: 'Karena membahas langkah detail di dalam satu fitur aplikasi (unggah berkas), ini termasuk Program Flowchart.'
+        reason: 'Merinci langkah di dalam satu fitur aplikasi (unggah berkas) termasuk Program Flowchart.'
       },
       {
         id: 'tc-process',
-        scenario: 'Prosedur pembuatan, peninjauan, dan revisi dokumen flowchart di Lab PPLG',
+        scenario: 'SOP pembuatan, peninjauan, dan revisi flowchart di Lab PPLG',
         category: 'process',
-        reason: 'Karena berisi urutan langkah kerja operasional (SOP) di lab, ini termasuk Process Flowchart.'
+        reason: 'Berisi urutan langkah kerja operasional (SOP) di lab termasuk Process Flowchart.'
       }
     ],
 
@@ -205,51 +205,45 @@
     symbolQuiz: [
       {
         id: 'sq1',
-        instruction: 'Siapkan perangkat komputer, templat Draw.io & panduan simbol sebelum mulai menggambar',
-        answer: 'preparation',
-        explain: 'Ini adalah langkah persiapan awal sebelum aktivitas inti, jadi memakai simbol Preparation (Segi Enam).'
+        instruction: 'Menerima masukan draf prosedur dari guru sebelum digambar',
+        answer: 'io',
+        choices: ['io', 'process', 'document', 'preparation'],
+        explain: 'Menerima bahan atau masukan data memakai Input / Output (Jajar Genjang).'
       },
       {
         id: 'sq2',
-        instruction: 'Jalankan audit checklist (memanggil daftar pengecekan terpisah yang rinciannya ada di dokumen lain)',
-        answer: 'predefined',
-        explain: 'Memanggil sub-prosedur yang detailnya sudah ditulis di tempat lain memakai simbol Predefined Process (kotak bergaris tepi ganda).'
+        instruction: 'Mengecek "Sesuai standar?" dengan dua arah jalur Ya dan Tidak',
+        answer: 'decision',
+        choices: ['decision', 'process', 'terminator', 'onpage'],
+        explain: 'Titik pertanyaan atau pengecekan bercabang Ya/Tidak memakai simbol Decision (Belah Ketupat).'
       },
       {
         id: 'sq3',
-        instruction: 'Cetak dokumen PDF laporan akhir prosedur',
-        answer: 'document',
-        explain: 'Hasil akhir berupa satu dokumen cetak atau file PDF memakai simbol Document (bagian bawah bergelombang).'
+        instruction: 'Siapkan perangkat komputer, templat Draw.io & panduan sebelum mulai',
+        answer: 'preparation',
+        choices: ['preparation', 'process', 'io', 'predefined'],
+        explain: 'Langkah persiapan awal sebelum pekerjaan inti dimulai memakai simbol Preparation (Segi Enam).'
       },
       {
         id: 'sq4',
-        instruction: 'Menyambungkan panah revisi ke langkah bagian atas di halaman yang sama supaya garis tidak menabrak simbol lain',
-        answer: 'onpage',
-        explain: 'Penyambung di halaman yang sama memakai On-page Connector (lingkaran kecil berlabel huruf, misalnya A).'
+        instruction: 'Memanggil prosedur "Jalankan audit checklist" yang detailnya ada di dokumen terpisah',
+        answer: 'predefined',
+        choices: ['predefined', 'process', 'preparation', 'decision'],
+        explain: 'Memanggil sub-prosedur terpisah memakai Predefined Process (persegi panjang bergaris tepi ganda).'
       },
       {
         id: 'sq5',
-        instruction: 'Menyambungkan alur diagram yang lanjut ke halaman dokumen berikutnya',
-        answer: 'offpage',
-        explain: 'Penyambung ke halaman berbeda memakai Off-page Connector (segilima ke bawah berlabel angka, misalnya 1).'
+        instruction: 'Mencetak hasil akhir berupa satu file "Cetak dokumen PDF"',
+        answer: 'document',
+        choices: ['document', 'io', 'process', 'terminator'],
+        explain: 'Keluaran berupa satu dokumen cetak atau file PDF memakai simbol Document (berdasar gelombang).'
       },
       {
         id: 'sq6',
-        instruction: 'Sesuai standar? (punya cabang jalur Ya dan Tidak)',
-        answer: 'decision',
-        explain: 'Titik pertanyaan atau pengecekan yang bercabang memakai simbol Decision (Belah Ketupat).'
-      },
-      {
-        id: 'sq7',
-        instruction: 'INPUT draf prosedur yang diterima dari guru atau pengguna',
-        answer: 'io',
-        explain: 'Menerima bahan atau masukan data memakai simbol Input / Output (Jajar Genjang).'
-      },
-      {
-        id: 'sq8',
-        instruction: 'Menandai titik MULAI dan SELESAI pada diagram alir',
-        answer: 'terminator',
-        explain: 'Titik awal dan titik akhir diagram selalu memakai simbol Terminator (Oval / Kapsul).'
+        instruction: 'Menyambungkan panah revisi ke langkah atas di halaman yang sama agar garis tidak bersilangan',
+        answer: 'onpage',
+        choices: ['onpage', 'offpage', 'decision', 'terminator'],
+        explain: 'Menyambung alur di halaman yang sama memakai On-page Connector (lingkaran berlabel huruf, bukan Off-page).'
       }
     ],
 
@@ -294,10 +288,10 @@
     layoutQuiz: [
       {
         id: 'lq1',
-        caseTitle: 'Kasus A: Teks di dalam kotak Process tertulis panjang seperti ini: "Siswa duduk di lab lalu membuka komputer dan menyiapkan lembar kerja serta membaca panduan simbol baku flowchart yang dibagikan guru di meja masing-masing."',
+        caseTitle: 'Kasus 1: Kotak Process diisi kalimat 21 kata: "Siswa duduk di lab lalu membuka komputer dan menyiapkan lembar kerja serta membaca panduan simbol baku..."',
         options: [
           { id: 'ok', text: 'Sudah rapi dan sesuai aturan' },
-          { id: 'concise', text: 'Melanggar aturan Tulisan Singkat & Jelas (terlalu panjang seperti paragraf, seharusnya 3–5 kata)' },
+          { id: 'concise', text: 'Melanggar aturan Tulisan Singkat & Jelas (seharusnya 3–5 kata saja)' },
           { id: 'cross', text: 'Melanggar aturan Bebas Garis Bersilangan' }
         ],
         correct: 'concise',
@@ -305,7 +299,7 @@
       },
       {
         id: 'lq2',
-        caseTitle: 'Kasus B: Panah kembali dari kotak "Perbaiki diagram" ditarik panjang ke atas sampai memotong dan menabrak simbol lain di jalur tengah.',
+        caseTitle: 'Kasus 2: Panah kembali dari "Perbaiki diagram" ditarik panjang ke atas hingga memotong dan menabrak 3 simbol di jalur utama.',
         options: [
           { id: 'ok', text: 'Sudah rapi dan sesuai aturan' },
           { id: 'dir', text: 'Melanggar aturan Arah Aliran Konsisten' },
@@ -316,36 +310,14 @@
       },
       {
         id: 'lq3',
-        caseTitle: 'Kasus C: Dari belah ketupat "Sesuai standar?" ada satu panah ke bawah dan satu panah ke kanan, tapi keduanya kosong tanpa tulisan Ya atau Tidak.',
+        caseTitle: 'Kasus 3: Dari belah ketupat "Sesuai standar?" ada 2 panah keluar, tapi keduanya polos tanpa label tulisan.',
         options: [
-          { id: 'decision', text: 'Melanggar aturan Label Cabang Decision (tidak ada label Ya / Tidak)' },
+          { id: 'decision', text: 'Melanggar aturan Label Cabang Decision (wajib diberi tulisan Ya dan Tidak)' },
           { id: 'grid', text: 'Melanggar aturan Ukuran Seragam & Grid' },
           { id: 'ok', text: 'Sudah rapi dan sesuai aturan' }
         ],
         correct: 'decision',
-        explain: 'Setiap jalur keluar dari belah ketupat Decision wajib diberi label yang tegas (misalnya Ya dan Tidak).'
-      },
-      {
-        id: 'lq4',
-        caseTitle: 'Kasus D: Diagram diawali Oval "MULAI", alurnya lurus dari atas ke bawah sejajar pakai Grid & Snap, tiap simbol berisi 3 kata, dan ditutup Oval "SELESAI".',
-        options: [
-          { id: 'concise', text: 'Melanggar aturan Tulisan Singkat & Jelas' },
-          { id: 'ok', text: 'Sudah rapi dan memenuhi semua aturan tata letak' },
-          { id: 'decision', text: 'Melanggar aturan Label Cabang Decision' }
-        ],
-        correct: 'ok',
-        explain: 'Mantap! Diagram tersebut sudah rapi: alurnya konsisten dari atas ke bawah, sejajar Grid & Snap, singkat 3 kata, dan lengkap pakai Terminator.'
-      },
-      {
-        id: 'lq5',
-        caseTitle: 'Kasus E: Ukuran kotak-kotaknya ada yang besar sekali dan ada yang kecil, posisinya miring tidak sejajar, lalu berhenti di kotak Process tanpa Oval SELESAI.',
-        options: [
-          { id: 'ok', text: 'Sudah rapi dan sesuai aturan' },
-          { id: 'grid-term', text: 'Melanggar aturan Ukuran Seragam, Grid & Snap, serta tidak ditutup Terminator SELESAI' },
-          { id: 'concise', text: 'Hanya melanggar batas 3–5 kata' }
-        ],
-        correct: 'grid-term',
-        explain: 'Simbol harus seragam, sejajar memakai Grid & Snap, serta selalu diawali dan diakhiri dengan simbol Terminator.'
+        explain: 'Setiap jalur keluar dari belah ketupat Decision wajib diberi label yang tegas (Ya dan Tidak).'
       }
     ],
 
@@ -354,12 +326,12 @@
         id: 'v1',
         num: 1,
         shortTitle: '1. Tanpa MULAI & SELESAI',
-        title: 'Kesalahan 1: Awal & Akhir Tidak Pakai Terminator',
-        draftIssue: 'Di bagian paling atas dan paling bawah tidak ada simbol Terminator (oval/kapsul), jadi pembaca tidak tahu di mana alur mulai dan berakhir.',
+        title: 'Kesalahan 1: Awal & Akhir Tanpa Simbol Terminator',
+        draftIssue: 'Bagian paling atas dan paling bawah tidak memakai simbol Terminator (oval/kapsul) sebagai penanda batas mulai dan selesai.',
         options: [
-          { id: 'a', text: 'Tambahkan simbol Terminator (Oval/Kapsul) bertuliskan MULAI di atas dan SELESAI di bawah.', correct: true },
-          { id: 'b', text: 'Tambahkan simbol Document bertuliskan MULAI di paling atas.', correct: false },
-          { id: 'c', text: 'Ganti langkah pertama menjadi Off-page Connector angka 1.', correct: false }
+          { id: 'a', text: 'Tambahkan Terminator (Oval) MULAI di awal dan SELESAI di akhir.', correct: true },
+          { id: 'b', text: 'Tambahkan simbol Document bertuliskan MULAI di atas.', correct: false },
+          { id: 'c', text: 'Ganti langkah pertama dengan Off-page Connector angka 1.', correct: false }
         ],
         fixExplain: 'Betul! Setiap flowchart wajib dibuka dengan Terminator MULAI dan ditutup dengan Terminator SELESAI.'
       },
@@ -368,91 +340,91 @@
         num: 2,
         shortTitle: '2. Garis Masuk Mengambang',
         title: 'Kesalahan 2: Garis Masuk Pertama Mengambang dari Atas',
-        draftIssue: 'Garis panah (Flowline) paling atas terlihat mengambang begitu saja tanpa jelas berasal dari simbol mana.',
+        draftIssue: 'Garis panah (Flowline) paling atas mengambang dari atas tanpa simbol asal yang jelas.',
         options: [
-          { id: 'a', text: 'Biarkan mengambang di atas asal sudah ada kepala panahnya.', correct: false },
-          { id: 'b', text: 'Sambungkan garis masuk pertama langsung dari simbol Terminator MULAI.', correct: true },
-          { id: 'c', text: 'Hapus semua garis panah di bagian tengah diagram.', correct: false }
+          { id: 'a', text: 'Biarkan mengambang asal sudah ada kepala panahnya.', correct: false },
+          { id: 'b', text: 'Sambungkan garis masuk pertama dari simbol Terminator MULAI.', correct: true },
+          { id: 'c', text: 'Hapus semua garis panah di bagian tengah.', correct: false }
         ],
-        fixExplain: 'Tepat! Garis tidak boleh mengambang tanpa asal; garis pertama harus tersambung rapi dari simbol MULAI.'
+        fixExplain: 'Tepat! Flowline tidak boleh mengambang tanpa asal; garis pertama harus keluar dari Terminator MULAI.'
       },
       {
         id: 'v3',
         num: 3,
         shortTitle: '3. Persiapan & Teks 21 Kata',
-        title: 'Kesalahan 3: Langkah Persiapan Pakai Process & Paragraf 21 Kata',
-        draftIssue: 'Langkah persiapan memakai kotak Process (seharusnya Preparation segi enam) dan tulisannya sepanjang 21 kata: "Siswa duduk di lab lalu membuka komputer dan menyiapkan lembar kerja serta membaca panduan simbol baku flowchart yang dibagikan guru di meja masing-masing".',
+        title: 'Kesalahan 3: Persiapan Pakai Process & Paragraf 21 Kata',
+        draftIssue: 'Langkah persiapan memakai kotak Process (seharusnya Preparation heksagon) dan teksnya 21 kata: "Siswa duduk di lab lalu membuka komputer dan menyiapkan lembar kerja serta membaca panduan simbol baku flowchart yang dibagikan guru di meja masing-masing".',
         options: [
-          { id: 'a', text: 'Biarkan kotak Process dan tambahkan lebih banyak kalimat penjelasan.', correct: false },
-          { id: 'b', text: 'Ganti ke simbol Preparation (Segi Enam) dan singkat teksnya jadi 3–5 kata: "Siapkan perangkat & panduan".', correct: true },
-          { id: 'c', text: 'Ganti ke simbol Decision (Belah Ketupat).', correct: false }
+          { id: 'a', text: 'Tetap pakai kotak Process dan tambah kalimat penjelasan.', correct: false },
+          { id: 'b', text: 'Ubah ke Preparation (Segi Enam) dengan teks singkat: "Siapkan perangkat & panduan".', correct: true },
+          { id: 'c', text: 'Ubah ke simbol Decision (Belah Ketupat).', correct: false }
         ],
-        fixExplain: 'Keren! Persiapan alat dan panduan harus memakai Preparation (Segi Enam) dengan kalimat singkat "Siapkan perangkat & panduan".'
+        fixExplain: 'Keren! Persiapan awal memakai Preparation (Segi Enam) dengan frasa singkat 3–5 kata.'
       },
       {
         id: 'v4',
         num: 4,
         shortTitle: '4. Terima Draf Pakai Process',
-        title: 'Kesalahan 4: "Terima draf narasi prosedur dari guru" Pakai Process',
-        draftIssue: 'Aktivitas menerima draf narasi dari guru digambar memakai persegi panjang Process, padahal ini kegiatan menerima masukan (input).',
+        title: 'Kesalahan 4: "Terima draf narasi prosedur" Pakai Process',
+        draftIssue: 'Menerima draf narasi prosedur dari guru digambar memakai Process, padahal ini aktivitas masukan (input).',
         options: [
-          { id: 'a', text: 'Ganti ke simbol Input/Output (Jajar Genjang) dengan teks "INPUT draf prosedur".', correct: true },
-          { id: 'b', text: 'Ganti ke simbol Terminator bertuliskan "DRAF".', correct: false },
-          { id: 'c', text: 'Ganti ke lingkaran On-page Connector.', correct: false }
+          { id: 'a', text: 'Ubah ke Input/Output (Jajar Genjang): "INPUT draf prosedur".', correct: true },
+          { id: 'b', text: 'Ubah ke Terminator bertuliskan "DRAF".', correct: false },
+          { id: 'c', text: 'Ubah ke lingkaran On-page Connector.', correct: false }
         ],
-        fixExplain: 'Benar! Menerima masukan data atau bahan harus memakai simbol Input/Output (Jajar Genjang).'
+        fixExplain: 'Benar! Menerima masukan data atau bahan memakai simbol Input/Output (Jajar Genjang).'
       },
       {
         id: 'v5',
         num: 5,
         shortTitle: '5. Gambar Ulang Pakai I/O',
-        title: 'Kesalahan 5: "Gambar ulang flowchart di aplikasi Draw.io" Pakai Jajar Genjang',
-        draftIssue: 'Kegiatan menggambar ulang di Draw.io malah memakai simbol Jajar Genjang (Input/Output), padahal ini aktivitas kerja nyata.',
+        title: 'Kesalahan 5: "Gambar ulang di Draw.io" Pakai Jajar Genjang',
+        draftIssue: 'Aktivitas menggambar ulang di Draw.io justru memakai Jajar Genjang (Input/Output), padahal ini pengolahan kerja nyata.',
         options: [
-          { id: 'a', text: 'Ganti ke simbol Document karena hasilnya berupa gambar.', correct: false },
-          { id: 'b', text: 'Ganti ke simbol Process (Persegi Panjang) dengan teks singkat "Buat diagram alir".', correct: true },
-          { id: 'c', text: 'Ganti ke simbol Off-page Connector.', correct: false }
+          { id: 'a', text: 'Ubah ke simbol Document karena hasilnya gambar.', correct: false },
+          { id: 'b', text: 'Ubah ke Process (Persegi Panjang): "Buat diagram alir".', correct: true },
+          { id: 'c', text: 'Ubah ke Off-page Connector.', correct: false }
         ],
-        fixExplain: 'Tepat! Aktivitas pengerjaan langsung seperti membuat diagram alir wajib memakai kotak Process (Persegi Panjang).'
+        fixExplain: 'Tepat! Aktivitas pengerjaan langsung wajib memakai kotak Process (Persegi Panjang).'
       },
       {
         id: 'v6',
         num: 6,
         shortTitle: '6. Checklist Pakai Process Biasa',
         title: 'Kesalahan 6: "Flowchart Standards Checklist" Pakai Process Biasa',
-        draftIssue: 'Langkah "Jalankan prosedur pemeriksaan standar (Flowchart Standards Checklist)" memakai kotak Process biasa, padahal ia memanggil daftar prosedur pengecekan terpisah.',
+        draftIssue: 'Langkah pemeriksaan standar memakai Process biasa, padahal memanggil prosedur audit terpisah.',
         options: [
-          { id: 'a', text: 'Ganti ke simbol Predefined Process (bergaris tepi ganda) dengan teks "Jalankan audit checklist".', correct: true },
-          { id: 'b', text: 'Ganti ke simbol Preparation (Segi Enam).', correct: false },
-          { id: 'c', text: 'Hapus saja langkah pengecekan supaya diagram lebih pendek.', correct: false }
+          { id: 'a', text: 'Ubah ke Predefined Process (garis tepi ganda): "Jalankan audit checklist".', correct: true },
+          { id: 'b', text: 'Ubah ke simbol Preparation (Segi Enam).', correct: false },
+          { id: 'c', text: 'Hapus langkah pengecekan supaya lebih pendek.', correct: false }
         ],
-        fixExplain: 'Mantap! Kalau memanggil prosedur lain yang rinciannya sudah dibuat terpisah, simbolnya adalah Predefined Process (garis tepi ganda).'
+        fixExplain: 'Mantap! Pemanggilan prosedur terpisah memakai Predefined Process (garis tepi ganda).'
       },
       {
         id: 'v7',
         num: 7,
         shortTitle: '7. Decision Polos & Garis Nabrak',
-        title: 'Kesalahan 7: Belah Ketupat Tanpa Label & Garis Revisi Menabrak',
-        draftIssue: 'Panah keluar dari belah ketupat ("Apakah sudah sesuai standar?") tidak ada tulisan Ya/Tidak, dan panah balik untuk revisi ditarik melintang menabrak kotak-kotak di atasnya.',
+        title: 'Kesalahan 7: Decision Tanpa Label & Loop Revisi Menabrak',
+        draftIssue: 'Cabang Decision ("Apakah sudah sesuai standar?") tanpa label Ya/Tidak, dan panah balik revisi menabrak simbol di atasnya.',
         options: [
-          { id: 'a', text: 'Biarkan garis menabrak kotak lain asalkan warnanya merah.', correct: false },
-          { id: 'b', text: 'Tambahkan label "Ya" dan "Tidak" pada Decision, lalu pakai On-page Connector lingkaran "A" untuk jalur revisi.', correct: true },
-          { id: 'c', text: 'Ubah belah ketupat jadi Jajar Genjang supaya tidak perlu label.', correct: false }
+          { id: 'a', text: 'Biarkan menabrak asalkan garisnya berwarna merah.', correct: false },
+          { id: 'b', text: 'Beri label "Ya" & "Tidak", lalu pakai On-page Connector "A" untuk loop revisi.', correct: true },
+          { id: 'c', text: 'Ubah Decision jadi Jajar Genjang tanpa label.', correct: false }
         ],
-        fixExplain: 'Sempurna! Decision wajib berlabel Ya/Tidak, dan jalur kembali di halaman sama pakai On-page Connector huruf A agar tidak menabrak simbol lain.'
+        fixExplain: 'Sempurna! Decision wajib berlabel Ya/Tidak, dan loop revisi di halaman sama memakai On-page Connector A.'
       },
       {
         id: 'v8',
         num: 8,
         shortTitle: '8. Cetak PDF Pakai Process',
-        title: 'Kesalahan 8: "Cetak dokumen PDF Flowchart Final" Pakai Process Biasa',
-        draftIssue: 'Keluaran berupa file PDF memakai kotak Process biasa (seharusnya simbol Document yang bawahnya bergelombang), lalu diagram berhenti begitu saja tanpa penutup SELESAI.',
+        title: 'Kesalahan 8: "Cetak PDF Flowchart Final" Pakai Process & Tanpa SELESAI',
+        draftIssue: 'Keluaran PDF memakai Process biasa (seharusnya Document berdasar gelombang) dan berhenti tanpa Terminator SELESAI.',
         options: [
-          { id: 'a', text: 'Ganti ke simbol Document (berdasar gelombang) "Cetak dokumen PDF" dan tutup dengan Terminator SELESAI.', correct: true },
-          { id: 'b', text: 'Ganti ke simbol Preparation tanpa Terminator SELESAI.', correct: false },
+          { id: 'a', text: 'Ubah ke simbol Document "Cetak dokumen PDF" dan tutup dengan Terminator SELESAI.', correct: true },
+          { id: 'b', text: 'Ubah ke Preparation tanpa Terminator SELESAI.', correct: false },
           { id: 'c', text: 'Tarik panah dari cetak PDF kembali ke MULAI.', correct: false }
         ],
-        fixExplain: 'Betul! Keluaran berbentuk file PDF/dokumen cetak memakai simbol Document, dan di bagian akhir ditutup dengan Terminator SELESAI.'
+        fixExplain: 'Betul! Keluaran dokumen tunggal memakai Document, dan di bagian akhir ditutup Terminator SELESAI.'
       }
     ],
 
@@ -465,16 +437,6 @@
           'Preparation: Siapkan perangkat & panduan',
           'Process: Siswa duduk lalu siapkan lembar kerja',
           'Document: Siapkan perangkat & panduan'
-        ]
-      },
-      {
-        id: 'slot2',
-        label: 'Kotak 3 — Terima Draf (Jajar Genjang)',
-        correct: 'Input/Output: INPUT draf prosedur',
-        choices: [
-          'Process: INPUT draf prosedur',
-          'Input/Output: INPUT draf prosedur',
-          'Decision: INPUT draf prosedur'
         ]
       },
       {
@@ -496,16 +458,6 @@
           'Off-page Connector: 1',
           'Terminator: SELESAI'
         ]
-      },
-      {
-        id: 'slot5',
-        label: 'Kotak 8 — Hasil File PDF (Dasar Gelombang)',
-        correct: 'Document: Cetak dokumen PDF',
-        choices: [
-          'Input/Output: Cetak dokumen PDF',
-          'Process: Cetak dokumen PDF',
-          'Document: Cetak dokumen PDF'
-        ]
       }
     ],
 
@@ -513,9 +465,9 @@
       {
         id: 'chk-1',
         num: 1,
-        text: 'Diagram sudah punya judul jelas dan jenis flowchart-nya sesuai kebutuhan.',
+        text: 'Diagram punya judul jelas dan jenis flowchart-nya sesuai kebutuhan.',
         highlightNodes: ['title-banner'],
-        hint: 'Pastikan judul kegiatan & jenis flowchart (misal: Process Flowchart) ditulis jelas di bagian atas.'
+        hint: 'Pastikan judul kegiatan & jenis flowchart (misal: Process Flowchart) ditulis jelas di atas.'
       },
       {
         id: 'chk-2',
@@ -529,12 +481,12 @@
         num: 3,
         text: 'Simbol Preparation, Input/Output, Process, dan Document dipakai sesuai fungsinya.',
         highlightNodes: ['prep', 'io', 'proc', 'doc'],
-        hint: 'Segi enam untuk persiapan, jajar genjang untuk input, persegi panjang untuk proses, gelombang untuk file PDF.'
+        hint: 'Segi enam untuk persiapan, jajar genjang untuk input, persegi panjang untuk proses, gelombang untuk PDF.'
       },
       {
         id: 'chk-4',
         num: 4,
-        text: 'Langkah yang memanggil prosedur terpisah sudah memakai simbol Predefined Process (garis tepi ganda).',
+        text: 'Langkah yang memanggil prosedur terpisah memakai Predefined Process (garis tepi ganda).',
         highlightNodes: ['predef'],
         hint: 'Langkah "Jalankan audit checklist" memakai kotak persegi panjang bergaris tepi ganda.'
       },
@@ -555,7 +507,7 @@
       {
         id: 'chk-7',
         num: 7,
-        text: 'Tidak ada garis panah yang saling bersilangan atau menabrak simbol (pakai On-page Connector bila perlu).',
+        text: 'Tidak ada garis panah bersilangan/menabrak simbol (pakai On-page Connector bila perlu).',
         highlightNodes: ['conn-in', 'conn-out', 'revisi'],
         hint: 'Jalur balik revisi memakai pasangan lingkaran On-page Connector A supaya rapi.'
       },
@@ -569,7 +521,7 @@
       {
         id: 'chk-9',
         num: 9,
-        text: 'Tulisan di dalam setiap simbol singkat, padat (3–5 kata), dan gampang dibaca.',
+        text: 'Tulisan di dalam simbol singkat, padat (3–5 kata), dan gampang dibaca.',
         highlightNodes: ['prep', 'io', 'proc', 'predef', 'dec', 'revisi', 'doc'],
         hint: 'Pakai kata kerja singkat 3–5 kata, hindari menulis kalimat panjang seperti paragraf.'
       },
@@ -585,39 +537,39 @@
     snippetAuditOptions: [
       {
         id: 'sa-1',
-        text: 'Tidak ada simbol Terminator (MULAI dan SELESAI) -> Tambahkan oval/kapsul di awal dan akhir.',
+        text: 'Tidak ada simbol Terminator (MULAI & SELESAI) -> Tambah oval di awal dan akhir.',
         isViolation: true,
-        explain: 'Benar! Potongan diagram langsung masuk ke jajar genjang dan berhenti tanpa Terminator MULAI maupun SELESAI.'
+        explain: 'Benar! Potongan diagram langsung masuk ke jajar genjang dan berhenti tanpa MULAI maupun SELESAI.'
       },
       {
         id: 'sa-2',
-        text: 'Jajar genjang (Input/Output) salah dipakai untuk aktivitas menyusun tata letak -> Ganti dengan persegi panjang (Process).',
+        text: 'Jajar genjang (I/O) salah dipakai untuk menyusun tata letak -> Ganti ke Process.',
         isViolation: true,
         explain: 'Benar! Menyusun tata letak simbol adalah aktivitas kerja (Process), bukan menerima/mengirim data.'
       },
       {
         id: 'sa-3',
-        text: 'Garis penghubung tidak memiliki kepala anak panah -> Gunakan Flowline berpanah.',
+        text: 'Garis penghubung tidak punya kepala anak panah -> Pakai Flowline berpanah.',
         isViolation: true,
         explain: 'Benar! Garis lurus tanpa panah bikin pembaca tidak tahu ke mana arah urutan langkahnya.'
       },
       {
         id: 'sa-4',
-        text: 'Belah ketupat (Decision) salah dipakai untuk keluaran cetak PDF -> Ganti dengan simbol Document.',
+        text: 'Belah ketupat (Decision) salah dipakai untuk cetak PDF -> Ganti ke simbol Document.',
         isViolation: true,
-        explain: 'Benar! "Cetak PDF Final" bukan pertanyaan bercabang, melainkan hasil dokumen cetak—seharusnya pakai simbol Document.'
+        explain: 'Benar! "Cetak PDF Final" adalah hasil dokumen cetak, bukan pertanyaan bercabang.'
       },
       {
         id: 'sa-5',
-        text: 'Harusnya ditambahkan Off-page Connector angka 1 di antara kedua kotak tersebut.',
+        text: 'Harusnya ditambah Off-page Connector angka 1 di antara kedua kotak tersebut.',
         isViolation: false,
-        explain: 'Keliru: kedua langkah berada di halaman yang sama dan berurutan langsung, tidak butuh penyambung antar-halaman.'
+        explain: 'Keliru: kedua langkah berada di halaman yang sama dan berurutan langsung.'
       },
       {
         id: 'sa-6',
-        text: 'Tulisan "Susun tata letak simbol di Draw.io" wajib dipanjangkan menjadi satu paragraf penuh.',
+        text: 'Tulisan "Susun tata letak simbol di Draw.io" wajib dipanjangkan jadi satu paragraf.',
         isViolation: false,
-        explain: 'Justru terbalik! Aturan kerapian menganjurkan tulisan singkat 3–5 kata saja, bukan paragraf panjang.'
+        explain: 'Justru terbalik! Aturan kerapian menganjurkan tulisan singkat 3–5 kata saja.'
       }
     ],
 

@@ -1,7 +1,7 @@
 (function () {
   'use strict';
 
-  var STORAGE_KEY = 'flowlab_v3';
+  var STORAGE_KEY = 'flowlab_studio_v4';
   var DATA = window.FlowLabData;
   var SVG = window.FlowLabSVG;
 
@@ -99,20 +99,49 @@
   function renderNavigation() {
     var nav = document.getElementById('module-nav');
     nav.innerHTML = '';
-    DATA.modules.forEach(function (m) {
-      var isDone = state.completedModules.indexOf(m.id) !== -1;
-      var isActive = state.activeModule === m.id;
-      var btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'nav-item' + (isActive ? ' active' : '') + (isDone ? ' done' : '');
-      btn.innerHTML =
-        '<span class="nav-num">' + (isDone ? '✓' : m.id) + '</span>' +
-        '<span class="nav-label">' + m.shortTitle + '</span>' +
-        (isDone ? '<span class="nav-check">Selesai</span>' : '');
-      btn.addEventListener('click', function () {
-        switchModule(m.id);
+
+    var sessions = [
+      { id: 1, label: 'Pertemuan 1 • 4 JP', cls: 'is-s1' },
+      { id: 2, label: 'Pertemuan 2 • 4 JP', cls: 'is-s2' }
+    ];
+
+    sessions.forEach(function (ses) {
+      var sesModules = DATA.modules.filter(function (m) { return m.session === ses.id; });
+      var sesDone = sesModules.filter(function (m) {
+        return state.completedModules.indexOf(m.id) !== -1;
+      }).length;
+
+      var group = document.createElement('div');
+      group.className = 'nav-session-group ' + ses.cls;
+
+      var head = document.createElement('div');
+      head.className = 'nav-session-head';
+      head.innerHTML =
+        '<span class="nav-session-title">' + ses.label + '</span>' +
+        '<span class="nav-session-count">' + sesDone + '/' + sesModules.length + '</span>';
+      group.appendChild(head);
+
+      var flowList = document.createElement('div');
+      flowList.className = 'nav-flow-list';
+
+      sesModules.forEach(function (m) {
+        var isDone = state.completedModules.indexOf(m.id) !== -1;
+        var isActive = state.activeModule === m.id;
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'nav-item' + (isActive ? ' active' : '') + (isDone ? ' done' : '');
+        btn.innerHTML =
+          '<span class="nav-num">' + (isDone ? '✓' : m.id) + '</span>' +
+          '<span class="nav-label">' + m.shortTitle + '</span>' +
+          (isDone ? '<span class="nav-check">Beres</span>' : '');
+        btn.addEventListener('click', function () {
+          switchModule(m.id);
+        });
+        flowList.appendChild(btn);
       });
-      nav.appendChild(btn);
+
+      group.appendChild(flowList);
+      nav.appendChild(group);
     });
   }
 
@@ -354,12 +383,14 @@
       var choicesDiv = document.createElement('div');
       choicesDiv.className = 'symbol-quiz-choices';
 
-      DATA.symbols.forEach(function (sym) {
-        if (sym.id === 'flowline') return; // Pilihan bentuk node/konektor
+      var choiceIds = Array.isArray(q.choices) ? q.choices : DATA.symbols.map(function (s) { return s.id; });
+      choiceIds.forEach(function (symId) {
+        var sym = DATA.symbols.find(function (s) { return s.id === symId; });
+        if (!sym) return;
         var btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'choice-pill';
-        btn.textContent = sym.name;
+        btn.textContent = sym.name + ' (' + sym.shape.split(' ')[0] + ')';
         if (chosen === sym.id) {
           btn.classList.add(chosen === q.answer ? 'selected-correct' : 'selected-wrong');
         }
@@ -386,9 +417,9 @@
     if (answeredCount === DATA.symbolQuiz.length) {
       if (correctCount === DATA.symbolQuiz.length) {
         markModuleDone(2);
-        setFeedback(fbEl, 'success', '<strong>Keren! 8/8 simbol berhasil kamu tebak dengan benar.</strong> Modul 2 selesai!');
+        setFeedback(fbEl, 'success', '<strong>Keren! 6/6 simbol berhasil kamu tebak dengan benar.</strong> Modul 2 selesai!');
       } else {
-        setFeedback(fbEl, 'info', 'Skor Tebak Simbol kamu: <strong>' + correctCount + '/8</strong>. Perbaiki pilihan yang masih merah supaya Modul 2 selesai.');
+        setFeedback(fbEl, 'info', 'Skor Cek Pemahaman kamu: <strong>' + correctCount + '/6</strong>. Perbaiki pilihan yang masih merah supaya Modul 2 selesai.');
       }
     } else {
       hideFeedback(fbEl);
@@ -482,9 +513,9 @@
     if (answered === DATA.layoutQuiz.length) {
       if (correct === DATA.layoutQuiz.length) {
         markModuleDone(3);
-        setFeedback(fbEl, 'success', '<strong>Mantap! Semua 5 kasus tata letak terjawab benar.</strong> Modul 3 selesai!');
+        setFeedback(fbEl, 'success', '<strong>Mantap! Semua 3 kasus kerapian terjawab benar.</strong> Pertemuan 1 beres—lanjut ke Pertemuan 2!');
       } else {
-        setFeedback(fbEl, 'info', 'Skor Cek Kerapian kamu: <strong>' + correct + '/5</strong>. Perbaiki jawaban yang masih merah supaya Modul 3 selesai.');
+        setFeedback(fbEl, 'info', 'Skor Cek Kerapian kamu: <strong>' + correct + '/3</strong>. Perbaiki jawaban yang masih merah supaya Modul 3 selesai.');
       }
     } else {
       hideFeedback(fbEl);
@@ -492,7 +523,7 @@
   }
 
   /* =========================================================
-     MODUL 4: FLOWCHART CLINIC (8 PELANGGARAN LAB PPLG)
+     MODUL 4: KLINIK FLOWCHART (8 KESALAHAN LAB PPLG)
      ========================================================= */
   var activeClinicBugId = 'v1';
   var clinicForceDraft = false;
@@ -523,7 +554,7 @@
 
     var badge = document.getElementById('clinic-diagram-badge');
     badge.className = 'badge ' + (solved && !clinicForceDraft ? 'badge-success' : 'badge-danger');
-    badge.textContent = clinicForceDraft ? 'Tampilan Draf Awal (8 Salah)' : (solved ? 'Kesalahan #' + v.num + ' Sudah Diperbaiki' : 'Masih Ada Kesalahan #' + v.num);
+    badge.textContent = clinicForceDraft ? 'Tampilan Draf Awal (8 Salah)' : (solved ? 'Kesalahan #' + v.num + ' Beres' : 'Ada Kesalahan #' + v.num);
 
     document.getElementById('clinic-title-label').textContent = v.title;
     document.getElementById('clinic-svg-wrap').innerHTML = SVG.renderClinicChart(state.solvedClinicBugs, v.num, clinicForceDraft);
@@ -553,10 +584,10 @@
             markModuleDone(4);
           }
           renderClinic();
-          setFeedback(document.getElementById('clinic-fix-feedback'), 'success', '<strong>Sip, diperbaiki!</strong> ' + v.fixExplain + ' (' + state.solvedClinicBugs.length + '/8 kesalahan beres)');
+          setFeedback(document.getElementById('clinic-fix-feedback'), 'success', '<strong>Sip, diperbaiki!</strong> ' + v.fixExplain + ' (' + state.solvedClinicBugs.length + '/8 beres)');
         } else {
           btn.classList.add('opt-wrong');
-          setFeedback(fbEl, 'error', 'Pilihan itu belum pas untuk memperbaiki kesalahan #' + v.num + '. Coba pilih opsi lain ya!');
+          setFeedback(fbEl, 'error', 'Pilihan itu belum pas untuk memperbaiki kesalahan #' + v.num + '. Coba opsi lain ya!');
         }
       });
       optList.appendChild(btn);
@@ -591,9 +622,9 @@
   }
 
   /* =========================================================
-     MODUL 5: PERANCANGAN ULANG & SIMULASI ALUR
+     MODUL 5: PERANCANGAN ULANG (3 KOTAK KUNCI) & SIMULASI
      ========================================================= */
-  var redesignValues = { slot1: '', slot2: '', slot3: '', slot4: '', slot5: '' };
+  var redesignValues = { slot1: '', slot3: '', slot4: '' };
   var simScenario = 'pass'; // 'pass' | 'revisi'
   var simStepIdx = -1;
 
@@ -639,7 +670,7 @@
 
       var optEmpty = document.createElement('option');
       optEmpty.value = '';
-      optEmpty.textContent = '-- Pilih blok standar --';
+      optEmpty.textContent = '-- Pilih simbol & label --';
       sel.appendChild(optEmpty);
 
       slot.choices.forEach(function (ch) {
@@ -679,10 +710,10 @@
     if (okCount === DATA.redesignSlots.length) {
       state.redesignSolved = true;
       saveState();
-      setFeedback(fb, 'success', '<strong>Mantap! Semua 5 kotak sudah pas.</strong> Sekarang coba jalankan simulasi di bawah sampai mencapai SELESAI.');
+      setFeedback(fb, 'success', '<strong>Mantap! Semua 3 kotak kunci sudah pas.</strong> Sekarang coba jalankan simulasi di bawah sampai mencapai SELESAI.');
       return true;
     } else {
-      setFeedback(fb, 'error', '<strong>Benar ' + okCount + '/5 kotak.</strong> Ingat lagi bentuknya: persiapan = segi enam, masukan = jajar genjang, panggil checklist = garis ganda, konektor halaman sama = huruf A, file PDF = dasar gelombang.');
+      setFeedback(fb, 'error', '<strong>Benar ' + okCount + '/3 kotak.</strong> Ingat bentuknya: persiapan = segi enam, panggil checklist = garis ganda, konektor halaman sama = huruf A.');
       return false;
     }
   }
@@ -707,14 +738,14 @@
     } else {
       symBadge.textContent = 'Siap Mulai';
       statBadge.textContent = 'Status: Menunggu';
-      narr.innerHTML = 'Lengkapi 5 kotak kosong di atas dulu, lalu tekan <strong>Langkah Berikutnya</strong> atau <strong>Putar Otomatis</strong>.';
+      narr.innerHTML = 'Lengkapi 3 kotak kunci di atas dulu, lalu tekan <strong>Langkah Berikutnya</strong> atau <strong>Putar Otomatis</strong>.';
     }
   }
 
   function bindModule5Events() {
     document.getElementById('redesign-reset-btn').addEventListener('click', function () {
       clearSimTimer();
-      redesignValues = { slot1: '', slot2: '', slot3: '', slot4: '', slot5: '' };
+      redesignValues = { slot1: '', slot3: '', slot4: '' };
       state.redesignSolved = false;
       saveState();
       simStepIdx = -1;
@@ -908,13 +939,6 @@
       renderChecklistSection();
     });
 
-    document.getElementById('chk-check-all-btn').addEventListener('click', function () {
-      state.checklistChecked = DATA.checklistItems.map(function (c) { return c.id; });
-      saveState();
-      renderChecklistSection();
-      checkModule6Completion();
-    });
-
     document.getElementById('snippet-reset-btn').addEventListener('click', function () {
       snippetSelectedIds = [];
       snippetPreviewFixed = false;
@@ -1060,8 +1084,20 @@
   }
 
   /* =========================================================
-     BOOT & RESET
+     ZOOM KANVAS & RESET
      ========================================================= */
+  function bindZoomButtons() {
+    document.querySelectorAll('[data-zoom-target]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var targetId = btn.getAttribute('data-zoom-target');
+        var wrap = document.getElementById(targetId);
+        if (!wrap) return;
+        var isZoomed = wrap.classList.toggle('is-zoomed');
+        btn.textContent = isZoomed ? '🔎 Perkecil' : '🔍 Perbesar';
+      });
+    });
+  }
+
   function resetAllProgress() {
     clearSimTimer();
     try {
@@ -1098,7 +1134,7 @@
     });
     renderClinic();
 
-    redesignValues = { slot1: '', slot2: '', slot3: '', slot4: '', slot5: '' };
+    redesignValues = { slot1: '', slot3: '', slot4: '' };
     simScenario = 'pass';
     simStepIdx = -1;
     document.querySelectorAll('[data-sim-scenario]').forEach(function (b) {
@@ -1132,6 +1168,7 @@
     });
 
     document.getElementById('btn-reset-all').addEventListener('click', resetAllProgress);
+    bindZoomButtons();
 
     renderModule1Theory();
     bindModule1Events();
