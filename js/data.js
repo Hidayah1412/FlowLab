@@ -290,9 +290,9 @@
         id: 'lq1',
         caseTitle: 'Kasus 1: Kotak Process diisi kalimat 21 kata: "Siswa duduk di lab lalu membuka komputer dan menyiapkan lembar kerja serta membaca panduan simbol baku..."',
         options: [
-          { id: 'ok', text: 'Sudah rapi dan sesuai aturan' },
-          { id: 'concise', text: 'Melanggar aturan Tulisan Singkat & Jelas (seharusnya 3–5 kata saja)' },
-          { id: 'cross', text: 'Melanggar aturan Bebas Garis Bersilangan' }
+          { id: 'ok', text: 'Sudah rapi karena menjelaskan langkah kerja secara lengkap dan rinci bagi pembaca' },
+          { id: 'concise', text: 'Melanggar aturan tulisan singkat karena teks terlalu panjang berbentuk paragraf' },
+          { id: 'cross', text: 'Melanggar aturan bebas garis bersilangan karena kotak Process terlalu lebar' }
         ],
         correct: 'concise',
         explain: 'Tulisan di dalam simbol sebaiknya singkat dan jelas (3–5 kata kerja), bukan paragraf panjang.'
@@ -301,9 +301,9 @@
         id: 'lq2',
         caseTitle: 'Kasus 2: Panah kembali dari "Perbaiki diagram" ditarik panjang ke atas hingga memotong dan menabrak 3 simbol di jalur utama.',
         options: [
-          { id: 'ok', text: 'Sudah rapi dan sesuai aturan' },
-          { id: 'dir', text: 'Melanggar aturan Arah Aliran Konsisten' },
-          { id: 'cross', text: 'Melanggar aturan Bebas Garis Bersilangan (seharusnya pakai On-page Connector)' }
+          { id: 'dir', text: 'Melanggar aturan arah aliran karena panah revisi selalu dilarang mengarah ke atas' },
+          { id: 'ok', text: 'Sudah sesuai aturan asalkan garis panah revisi dibedakan memakai warna merah' },
+          { id: 'cross', text: 'Melanggar aturan bebas garis bersilangan sehingga perlu diganti On-page Connector' }
         ],
         correct: 'cross',
         explain: 'Supaya garis tidak menabrak simbol lain di halaman yang sama, gunakan pasangan lingkaran On-page Connector.'
@@ -312,9 +312,9 @@
         id: 'lq3',
         caseTitle: 'Kasus 3: Dari belah ketupat "Sesuai standar?" ada 2 panah keluar, tapi keduanya polos tanpa label tulisan.',
         options: [
-          { id: 'decision', text: 'Melanggar aturan Label Cabang Decision (wajib diberi tulisan Ya dan Tidak)' },
-          { id: 'grid', text: 'Melanggar aturan Ukuran Seragam & Grid' },
-          { id: 'ok', text: 'Sudah rapi dan sesuai aturan' }
+          { id: 'decision', text: 'Melanggar aturan kejelasan cabang karena panah Decision belum diberi label Ya/Tidak' },
+          { id: 'grid', text: 'Melanggar aturan keselarasan grid karena posisi belah ketupat tidak simetris di tengah' },
+          { id: 'ok', text: 'Sudah sesuai aturan karena pembaca bisa menebak sendiri arah cabang dari simbol berikutnya' }
         ],
         correct: 'decision',
         explain: 'Setiap jalur keluar dari belah ketupat Decision wajib diberi label yang tegas (Ya dan Tidak).'
